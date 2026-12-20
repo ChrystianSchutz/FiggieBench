@@ -1,0 +1,157 @@
+# Preflight gate for `openrouter-official-40.yaml`: the same five models, the same
+# settings, one deal. Run this first and read `provider-outcomes.csv` before paying for
+# the full run.
+#
+# Pass criteria, per model: >= 95% usable responses, no `truncated` outcomes, and a
+# p95 latency the full run can live with. A model that fails is fixed or removed before
+# scaling up; P&L from this run means nothing (one deal, five blocks).
+#
+# How the models are configured -- the reasoning set-up shared with the full run:
+#
+#   * No binding token cap on reasoning. `max_output_tokens` is a 32k safety ceiling
+#     only; earlier pilots showed a tight completion cap is what produces empty answers
+#     (the model spends the whole allowance thinking and never writes the JSON).
+#   * Speed is steered, not truncated: each model's own reasoning control (`effort`, or a
+#     thinking budget for Qwen, which stops thinking and then answers) plus the prompt's
+#     "Pace" section (prompt version 1.1).
+#   * `temperature: null` leaves each reasoning model at its provider default; low
+#     temperatures are a known cause of repetitive thinking loops in these models.
+#   * Every model is pinned to its own lab's endpoint on OpenRouter (`only`, no
+#     fallbacks), not to the cheapest host. DeepSeek V4 Flash has no DeepSeek-operated
+#     endpoint on OpenRouter, so it runs on Together (full precision, structured outputs).
+#     Z.AI's GLM endpoint does not support JSON-schema outputs, so GLM uses `json_object`.
+#     `require_parameters: true` is deliberately absent: on 2026-09-13 every one of these
+#     single-endpoint routes answered it with HTTP 404 "No endpoints found that can
+#     handle the requested parameters", while the same request without it was served
+#     by the pinned provider with valid JSON.
+#   * Timeouts are 240s and not retried: a reasoning model that runs out a generous
+#     timeout is thinking, and a retry repeats the wait for the same result.
+#
+#   uv run figgiebench run configs/benchmark/openrouter-official-preflight.yaml \
+#       -o results/openrouter-official-preflight
+
+name: openrouter-official-preflight
+seed_start: 20260913
+deals: 1
+seat_rotation: true
+concurrency: 20
+
+notes: >
+  Reliability gate for five inexpensive reasoning models on their official OpenRouter
+  endpoints, each seated with the exact Bayesian fundamentalist. Twelve decisions per
+  game spread over the whole four-minute round, so both belief checkpoints are reached.
+
+market:
+  scheduler: round_robin
+  # 12 decisions over 4 seats is three rounds of the table; 20s spacing spreads them
+  # across the 240s round so "time remaining" and the 0.5 belief checkpoint are real.
+  round_robin_interval_ms: 20000
+  max_decisions: 12
+  recent_events_window: 8
+
+agents:
+  - id: muse-spark-1.3-contributor
+    type: llm
+    params: &agent
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 32000
+      temperature: null
+      provider: &openrouter
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 240
+        retry_attempts: 2
+        retry_timeouts: false
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [meta], allow_fallbacks: false, data_collection: allow}
+        extra_headers:
+          HTTP-Referer: https://github.com/ChrystianSchutz/FiggieBench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: mercury-2.5
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: inception/mercury-2.5
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [inception], allow_fallbacks: false, data_collection: allow}
+
+  - id: glm-5.3-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: z-ai/glm-5.3-flash
+        structured_output: json_object
+        extra_body:
+          # GLM defaults to `max`. `low` gave ~150 reasoning tokens in the preflight;
+          # `high` buys real thinking without the `max` latency seen in earlier pilots.
+          reasoning: {effort: high, exclude: true}
+          provider: {only: [z-ai], allow_fallbacks: false, data_collection: allow}
+
+  - id: deepseek-v4-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: deepseek/deepseek-v4-flash-0731
+        extra_body:
+          # `low` on Together produced zero reasoning tokens and 35/36 passes in the
+          # preflight, i.e. no thinking at all; `high` is the model's own default.
+          reasoning: {effort: high, exclude: true}
+          provider: {only: [together], allow_fallbacks: false, data_collection: allow}
+
+  - id: qwen3.8-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: qwen/qwen3.8-flash
+        # Alibaba rate-limits upstream under concurrency (HTTP 429); retries are transport-only.
+        retry_attempts: 4
+        extra_body:
+          # Qwen takes a thinking budget rather than an effort label. At the budget it
+          # stops thinking and answers, so this bounds latency without truncating.
+          reasoning: {max_tokens: 8000, exclude: true}
+          provider: {only: [alibaba], allow_fallbacks: false, data_collection: allow}
+
+  - id: fundamentalist
+    type: fundamentalist
+
+populations:
+  # Each table seats the Bayesian anchor and three of the five models, in a rotating
+  # window, so every model plays three tables against varied model opponents.
+  - name: t1
+    agents: [fundamentalist, muse-spark-1.3-contributor, mercury-2.5, glm-5.3-flash]
+  - name: t2
+    agents: [fundamentalist, mercury-2.5, glm-5.3-flash, deepseek-v4-flash]
+  - name: t3
+    agents: [fundamentalist, glm-5.3-flash, deepseek-v4-flash, qwen3.8-flash]
+  - name: t4
+    agents: [fundamentalist, deepseek-v4-flash, qwen3.8-flash, muse-spark-1.3-contributor]
+  - name: t5
+    agents: [fundamentalist, qwen3.8-flash, muse-spark-1.3-contributor, mercury-2.5]
+
+evaluation:
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  belief_checkpoints: [0.0, 0.5]
+
+budget:
+  # 20 games x 9 model decisions = 180 calls.
+  max_cost_usd: 0.6
+  max_calls: 220
+  max_consecutive_provider_failures: 8

@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint and types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --dev --frozen
+      - name: ruff (lint)
+        run: uv run ruff check --output-format=github .
+      - name: ruff (format)
+        run: uv run ruff format --check .
+      - name: mypy (strict)
+        run: uv run mypy
+
+  test:
+    name: tests (py${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.12", "3.13"]
+        include:
+          # The runner writes artefacts and the subscription provider shells out to a
+          # CLI, so one Windows job guards the path handling those depend on.
+          - os: windows-latest
+            python-version: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --all-extras --dev --frozen
+      # No pull request may reach a paid provider: tests that need a model use the
+      # stub client, and anything that would call one carries the `llm` marker.
+      - name: unit, property and golden tests
+        run: uv run pytest -m "not llm and not integration" --cov --cov-report=xml
+      - name: integration tests
+        run: uv run pytest -m "not llm" tests/integration
+      - name: upload coverage
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  tournament:
+    name: deterministic tournament
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --dev --frozen
+      - name: validate the shipped configs
+        run: |
+          for config in configs/benchmark/*.yaml; do
+            uv run figgiebench validate "$config"
+          done
+      # The model path with a scripted provider: no API key, no spend, but every
+      # step around a model call still runs.
+      - name: play the stub-model demo
+        run: uv run figgiebench run configs/benchmark/stub-demo.yaml -o results/ci-stub -q
+      # A baseline-only run: it exercises the runner, the artefact writer and the
+      # evaluation end to end, and the result is reproducible from the seeds alone.
+      - name: play the baseline tournament
+        run: uv run figgiebench run configs/benchmark/baselines.yaml -o results/ci -q
+      - name: leaderboard
+        run: uv run figgiebench leaderboard results/ci
+      - name: replay a stored game against its recorded balances
+        run: uv run figgiebench replay results/ci
+      - name: same seeds, same results
+        run: |
+          uv run figgiebench run configs/benchmark/baselines.yaml -o results/ci-again -q
+          diff results/ci/leaderboard.csv results/ci-again/leaderboard.csv
+      - name: upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-tournament
+          path: results/ci
+          retention-days: 7
+
+  build:
+    name: build the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv build
+      - name: keep private experiments and credentials out of distributions
+        run: python scripts/check_release_artifacts.py dist
+      - name: play the documented example from the installed wheel
+        run: |
+          wheel_env="$RUNNER_TEMP/figgiebench-wheel"
+          uv venv "$wheel_env" --python 3.13
+          uv pip install --python "$wheel_env/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$wheel_env/bin/python" -I - <<'PY'
+          import os
+          from pathlib import Path
+          import figgiebench
+
+          checkout = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          assert not Path(figgiebench.__file__).resolve().is_relative_to(checkout)
+          guide = (checkout / "docs/solver-library.md").read_text(encoding="utf-8")
+          example = guide.split("```python\n", 1)[1].split("\n```", 1)[0]
+          scope = {}
+          exec(compile(example, "docs/solver-library.md", "exec"), scope)
+          assert len(scope["result"].decisions) == 96
+          assert all(d.accepted is not False for d in scope["result"].decisions)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

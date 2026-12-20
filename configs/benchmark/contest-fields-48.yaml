@@ -1,0 +1,37 @@
+name: contest-fields-48
+seed_start: 81228001
+deals: 384
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - {id: control, type: flow_contest, params: {strength: 1.0, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25, fitted: true}}
+  - {id: treatment, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: noise, type: noise}
+  - {id: seller, type: seller}
+  - {id: tilt, type: tilt}
+  - {id: fundamentalist, type: fundamentalist}
+  - {id: bottom_feeder, type: bottom_feeder}
+  - {id: hoarder, type: hoarder}
+  - {id: counterparty, type: counterparty_maker}
+  - {id: consensus, type: consensus_trader}
+  - {id: maker, type: adaptive, params: {flow_weight: 0.0}}
+populations:
+  - {name: retail-control, agents: [control, noise, seller, tilt]}
+  - {name: retail-treatment, agents: [treatment, noise, seller, tilt]}
+  - {name: informed-control, agents: [control, fundamentalist, bottom_feeder, hoarder]}
+  - {name: informed-treatment, agents: [treatment, fundamentalist, bottom_feeder, hoarder]}
+  - {name: makers-control, agents: [control, counterparty, consensus, maker]}
+  - {name: makers-treatment, agents: [treatment, counterparty, consensus, maker]}
+notes: >
+  Frozen v5 (control) versus v6 (treatment), CPU only. Use the same 384 fresh deals
+  across three opponent groups and both horizons (32 and 48 turns). Average each
+  policy over rotations, fields and horizons within seed. Primary statistic is the
+  mean paired difference in net chips, v6 minus v5. Report a 95% deal bootstrap
+  interval with 10000 draws and seed 20261212. Field breakdowns are descriptive.
+  Do not retune. Preserve both match results independently of this comparison.

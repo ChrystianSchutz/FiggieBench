@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+\providecommand{\studyfigure}{../results/solver-study-20261122/research/held-out-effects.pdf}
+\title{Inventory inference and liquidity provision in Figgie\\[3pt]
+  \large Paired policy experiments in two trading engines}
+\author{FiggieBench}
+\date{22 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compared trading policies in four-player Figgie, a market in which a hidden
+goal suit and a discontinuous majority bonus determine card values. Across 64
+held-out deals and four fixed opponent fields, an inventory-aware taker gained
+44.75 chips per game over a fundamentalist (97.5\% interval 38.34 to 51.39).
+In an independent simulator, stock SharkLive earned 50.45 chips more than the
+taker in direct competition. Changing the shared operation allowance within
+that simulator narrowed the gap by 19.75 chips (95\% interval 4.78 to 35.48).
+On 64 fresh deals, a hybrid that also posts quotes earned 10.74 more chips than
+the taker (97.5\% interval 7.16 to 14.30). Removing the SharkLive lineup from
+this mixture gave +1.49 chips; an earlier estimate of $-7.42$ under the same
+omission did not reproduce in sign.
+\end{abstract}
+
+\section*{Policies and design}
+The taker counts hidden allocations consistent with the player's hand, fixed
+hand sizes and public evidence that another seat could deliver an offered card.
+For an executable order it estimates the change in terminal settlement from a
+one-card transfer with that counterparty. Its valuation includes the majority
+payout and tie handling. The adaptive maker can also post a limit order; the
+hybrid adjusts the weight given to resting orders as it observes fills and
+taking opportunities. These are policies for strategic play; their inventory
+calculation alone cannot establish optimal play against arbitrary opponents.
+
+We screened each eligible family separately and froze its winner before
+confirmation. The selected hybrid led the three hybrid variants; the
+adaptive maker scored 54.13 chips in development versus 54.05 for that hybrid.
+For each field $f$ and deal $s$, we substituted
+one focal policy while keeping the opponents, hands and schedule fixed. Let
+$P_{a,s,f,r}$ be focal net chips for policy $a$ in cyclic rotation $r$. For
+the prespecified fields $F$, the primary contrast is
+\[
+ \widehat{\Delta}_{a,b}=\frac{1}{S}\sum_{s=1}^{S}
+ \frac{1}{|F|}\sum_{f\in F}\frac{1}{4}\sum_{r=1}^{4}
+       (P_{a,s,f,r}-P_{b,s,f,r}).
+\]
+We bootstrapped the $S$ paired deal means 10,000 times. Each two-contrast
+primary family uses 97.5\% percentile intervals (Bonferroni adjustment).
+Other intervals are pointwise 95\% unless labeled otherwise. Direct-table comparisons measure shared
+market outcomes and have a different interpretation from substitutions.
+
+\newpage
+\section*{Held-out effects and sensitivity to opponents}
+\begin{center}
+\includegraphics[width=\linewidth]{\studyfigure}
+\end{center}
+The taker gained chips over the reference on 63 of 64 deal averages. Under
+each of four leave-one-field-out analyses, its mean advantage stayed between
+37.82 and 50.70 chips. In a separate factorial experiment on 48 fresh deals,
+including the majority term added 10.80 chips (6.55 to 15.08). Combining public
+inventory constraints with counterparty-specific valuation added 5.08
+(2.90 to 7.36). This second effect combines two changes.
+
+The hybrid earned 5.43 more chips than the taker on 48 new deals. Omitting
+the SharkLive field reversed the sign to $-7.42$; omitting any single deal
+left the advantage between 4.97 and 6.22. Against the simpler adaptive maker
+the hybrid averaged $-0.06$ ($-2.65$ to 2.52). Additional model complexity
+therefore has little empirical support in the equally weighted confirmation
+mixture. Opponent frequencies in other markets remain unknown.
+
+\newpage
+\section*{Transfer to the independent simulator}
+In the original Shark simulator all four seats had 20 operations per turn
+and a 240-tick clock. On 32 deals with four rotations each, mean profits were
++36.30 (SharkLive), +34.67 (Shark), $-14.15$ (taker) and $-56.82$ (adaptive
+maker). Of the 50.45-chip SharkLive advantage over the taker, 47.79 chips came
+from trading cash flow. A search over eight Shark configurations selected a
+protected maker on development deals. Against stock SharkLive it earned 4.03
+fewer chips in held-out substitutions (97.5\% interval for the challenger
+$-9.69$ to 1.21).
+
+The cross-engine comparison simultaneously changes the simulator, schedules,
+deal generator, tie rules and opposition. To isolate one factor, a post-review
+control retained the four native policies, deals, schedules and settlement,
+then allowed only one operation per turn for every seat. The taker still
+trailed SharkLive by 30.70 chips. The paired change of +19.75 estimates the
+effect of the common allowance for this lineup.
+
+\section*{Audit, limits and replication}
+The pre-review study comprised 18,385 games. The two review controls brought
+the count to 22,033 across three tracks: 20,224 algorithmic
+FiggieBench games, 1,792 upstream games and 17 live CLI games. We counted each distinct
+scheduled game once. After independent review we completed all 24 assignments
+for 176 previously studied direct-table deals. All 18 pointwise intervals for
+the difference between cyclic and exhaustive assignment included zero. These
+additional rotations reuse the original experimental units.
+
+The live harness obtained 258 usable decisions from Codex and Claude. The
+longer diagnostic covers eight games on two deals; it establishes transport
+and legality while leaving substantial uncertainty about relative skill. Other
+limits include four-player play, fixed opponent sets, known rules, and the
+absence of held-out human competition. The original hybrid--maker estimate
+was $-0.06$ [$-2.65$, 2.52]. The prospective replication on the next
+page qualifies this observation. Stock SharkLive performed best by mean profit
+in the original native lineup.
+
+The local replication kit contains 1,024 field/deal contrast rows, a standalone
+analysis script, version information and file hashes. It reproduces the six
+primary estimates and the figure using the CSV alone. The companion protocols
+and results identify the configurations, seeds, replay checks and review
+responses. The independent opponent implementation is pinned to upstream
+revision \texttt{b4750bca9c1d}.
+
+\newpage
+\section*{Prospective replication: does the opponent mix explain the win?}
+The earlier holdout suggested that removing the SharkLive field could reverse
+the hybrid's edge. Before inspecting new outcomes we fixed 64 fresh deals,
+three policies, four fields and four hand rotations. The 3,072 additional
+games bring the combined count to 25,105. The earlier and new deals are
+analyzed separately. Let $q$ be the share of games against the entire
+SharkLive/pickoff/seller lineup; the other three lineups split $1-q$ equally.
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{../results/solver-composition/analysis/composition.pdf}
+\end{center}
+At $q=.25$ the hybrid beat the taker by 10.74 chips [7.16, 14.30], versus
+5.43 in the original sample. It gained on 49 of 64 deal averages. Its advantage
+over the adaptive maker was 4.20 [1.43, 6.96], compared with $-0.06$ previously.
+Both intervals here have nominal 97.5\% coverage. The second interval extends
+beyond the prespecified equivalence margin of five chips: practical equivalence
+was not established. The estimate is favorable to the hybrid, but its lower
+bound also permits a small practical gain. The margin was set after the
+original holdout and before this replication.
+
+With $q=0$, the hybrid--taker estimate was +1.49 (endpoint interval $-2.35$
+to 5.33), compared with $-7.42$ previously. Thus the negative sign failed to
+replicate. At $q=1$ the estimate was +38.50 [31.50, 45.67]. Interpolating two
+Bonferroni-adjusted endpoint intervals gives a simultaneous envelope: its
+lower bound becomes positive above approximately 6.93\% SharkLive-lineup
+exposure. The point estimate stays positive across this specified path.
+Other mixtures can favor the taker: in the informed field alone the hybrid
+trailed by 7.23 chips.
+
+In an exploratory breakdown of the SharkLive lineup, the hybrid's +38.50
+corresponded to changes of $-22.49$ for SharkLive, $-8.00$ for the pickoff
+trader and $-8.02$ for the seller. The pickoff trader's cash flow improved
+by 10.59 chips but its majority payout fell by 13.00. These are differences
+between whole markets; they do not identify bilateral transfers.
+
+Separately, exhaustive tests compared all 451 four-seat terminal allocations
+for both legal goal sizes against the engine's settlement. Every feasible
+named transfer agreed under standard payouts and under a second payout
+schedule. A separate inference test covered all 286 private hand histograms
+and four possible offered suits. For each of these 1,144 cases an independent
+inclusion--exclusion calculation agreed with the solver's goal probabilities
+after two distinct opponents had each shown ownership of that suit.
+
+\small
+\textbf{Sources.} DiSilvio, Luo and Ozerov, \href{https://arxiv.org/abs/2110.00879}
+{arXiv:2110.00879}; \href{https://github.com/RasmusCodes/figgie-bot/tree/b4750bca9c1dd00f0c8c1232652ce764aa3d1126}
+{RasmusCodes, Figgie Bot}; FiggieBench study protocols and code, version 0.5.0.
+\end{document}

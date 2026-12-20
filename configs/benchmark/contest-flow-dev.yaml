@@ -1,0 +1,24 @@
+name: contest-flow-dev
+seed_start: 81215001
+deals: 64
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 32
+  recent_events_window: 8
+agents:
+  - {id: control, type: contest}
+  - {id: treatment, type: flow_contest}
+  - {id: consensus, type: consensus_trader}
+  - {id: rival, type: contest}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+populations:
+  - {name: baseline, agents: [control, consensus, rival, hybrid]}
+  - {name: flow, agents: [treatment, consensus, rival, hybrid]}
+notes: >
+  Development only, no API or subscription calls. Compare the focal player's
+  mean net chips and Brier score over the same seeds and rotations.
+  Keep the other Contest policy fixed as a common opponent.

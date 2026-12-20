@@ -1,0 +1,19 @@
+# First-party standard, short-context text. Recheck before a funded run.
+# https://developers.openai.com/api/docs/pricing
+# https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+checked: 2026-11-28
+models:
+  gpt-6.2-astra:
+    input_usd_per_1m: 8
+    cached_input_usd_per_1m: 0.40
+    cache_write_usd_per_1m: 10
+    output_usd_per_1m: 40
+  gpt-6.2-sol:
+    input_usd_per_1m: 2
+    cached_input_usd_per_1m: 0.10
+    cache_write_usd_per_1m: 2.50
+    output_usd_per_1m: 10
+  gemini-4-neon:
+    input_usd_per_1m: 3
+    cached_input_usd_per_1m: 0.15
+    output_usd_per_1m: 15

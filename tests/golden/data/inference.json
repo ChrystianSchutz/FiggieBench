@@ -1,0 +1,314 @@
+{
+  "balanced": {
+    "deck_posterior": [
+      0.0789473684,
+      0.1052631579,
+      0.1052631579,
+      0.0789473684,
+      0.1052631579,
+      0.1052631579,
+      0.0631578947,
+      0.0631578947,
+      0.0842105263,
+      0.0631578947,
+      0.0631578947,
+      0.0842105263
+    ],
+    "goal_probabilities": {
+      "clubs": 0.2894736842,
+      "diamonds": 0.2105263158,
+      "hearts": 0.2105263158,
+      "spades": 0.2894736842
+    },
+    "hand": {
+      "clubs": 3,
+      "diamonds": 2,
+      "hearts": 2,
+      "spades": 3
+    },
+    "valuations": {
+      "clubs": {
+        "ev_buy": 19.061,
+        "ev_hold": 20.2549,
+        "ev_sell": 14.1072,
+        "ev_terminal_card": 2.8947,
+        "holding": 3,
+        "marginal_majority_ev": 16.1663,
+        "p_goal": 0.289474,
+        "p_majority": 0.033655,
+        "p_majority_tie": 0.157955,
+        "suit": "clubs"
+      },
+      "diamonds": {
+        "ev_buy": 11.6057,
+        "ev_hold": 4.5982,
+        "ev_sell": 2.493,
+        "ev_terminal_card": 2.1053,
+        "holding": 2,
+        "marginal_majority_ev": 9.5004,
+        "p_goal": 0.210526,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.012924,
+        "suit": "diamonds"
+      },
+      "hearts": {
+        "ev_buy": 11.6057,
+        "ev_hold": 4.5982,
+        "ev_sell": 2.493,
+        "ev_terminal_card": 2.1053,
+        "holding": 2,
+        "marginal_majority_ev": 9.5004,
+        "p_goal": 0.210526,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.012924,
+        "suit": "hearts"
+      },
+      "spades": {
+        "ev_buy": 19.061,
+        "ev_hold": 20.2549,
+        "ev_sell": 14.1072,
+        "ev_terminal_card": 2.8947,
+        "holding": 3,
+        "marginal_majority_ev": 16.1663,
+        "p_goal": 0.289474,
+        "p_majority": 0.033655,
+        "p_majority_tie": 0.157955,
+        "suit": "spades"
+      }
+    }
+  },
+  "extreme": {
+    "deck_posterior": [
+      0.2603550296,
+      0.325443787,
+      0.325443787,
+      0.0,
+      0.0177514793,
+      0.0177514793,
+      0.0,
+      0.0118343195,
+      0.0147928994,
+      0.0,
+      0.0118343195,
+      0.0147928994
+    ],
+    "goal_probabilities": {
+      "clubs": 0.9112426036,
+      "diamonds": 0.0266272189,
+      "hearts": 0.0266272189,
+      "spades": 0.0355029586
+    },
+    "hand": {
+      "clubs": 1,
+      "diamonds": 0,
+      "hearts": 0,
+      "spades": 9
+    },
+    "valuations": {
+      "clubs": {
+        "ev_buy": 10.3111,
+        "ev_hold": 9.1124,
+        "ev_sell": 9.1124,
+        "ev_terminal_card": 9.1124,
+        "holding": 1,
+        "marginal_majority_ev": 1.1987,
+        "p_goal": 0.911243,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "clubs"
+      },
+      "diamonds": {
+        "ev_buy": 0.2663,
+        "ev_hold": 0.0,
+        "ev_sell": 0.2663,
+        "ev_terminal_card": 0.2663,
+        "holding": 0,
+        "marginal_majority_ev": 0.0,
+        "p_goal": 0.026627,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "diamonds"
+      },
+      "hearts": {
+        "ev_buy": 0.2663,
+        "ev_hold": 0.0,
+        "ev_sell": 0.2663,
+        "ev_terminal_card": 0.2663,
+        "holding": 0,
+        "marginal_majority_ev": 0.0,
+        "p_goal": 0.026627,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "hearts"
+      },
+      "spades": {
+        "ev_buy": 0.355,
+        "ev_hold": 6.7456,
+        "ev_sell": 0.355,
+        "ev_terminal_card": 0.355,
+        "holding": 9,
+        "marginal_majority_ev": 0.0,
+        "p_goal": 0.035503,
+        "p_majority": 0.035503,
+        "p_majority_tie": 0.0,
+        "suit": "spades"
+      }
+    }
+  },
+  "goal_heavy": {
+    "deck_posterior": [
+      0.0250536865,
+      0.0701503221,
+      0.0901932713,
+      0.1503221188,
+      0.1503221188,
+      0.1932712956,
+      0.0701503221,
+      0.0250536865,
+      0.0901932713,
+      0.0573957181,
+      0.0204984707,
+      0.0573957181
+    ],
+    "goal_probabilities": {
+      "clubs": 0.1853972799,
+      "diamonds": 0.1853972799,
+      "hearts": 0.1352899069,
+      "spades": 0.4939155333
+    },
+    "hand": {
+      "clubs": 5,
+      "diamonds": 1,
+      "hearts": 2,
+      "spades": 2
+    },
+    "valuations": {
+      "clubs": {
+        "ev_buy": 1.8965,
+        "ev_hold": 28.2681,
+        "ev_sell": 3.9413,
+        "ev_terminal_card": 1.854,
+        "holding": 5,
+        "marginal_majority_ev": 0.0425,
+        "p_goal": 0.185397,
+        "p_majority": 0.184547,
+        "p_majority_tie": 0.000851,
+        "suit": "clubs"
+      },
+      "diamonds": {
+        "ev_buy": 2.2692,
+        "ev_hold": 1.854,
+        "ev_sell": 1.854,
+        "ev_terminal_card": 1.854,
+        "holding": 1,
+        "marginal_majority_ev": 0.4153,
+        "p_goal": 0.185397,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "diamonds"
+      },
+      "hearts": {
+        "ev_buy": 7.6233,
+        "ev_hold": 2.97,
+        "ev_sell": 1.6171,
+        "ev_terminal_card": 1.3529,
+        "holding": 2,
+        "marginal_majority_ev": 6.2704,
+        "p_goal": 0.13529,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.008808,
+        "suit": "hearts"
+      },
+      "spades": {
+        "ev_buy": 24.8482,
+        "ev_hold": 10.5704,
+        "ev_sell": 5.6312,
+        "ev_terminal_card": 4.9392,
+        "holding": 2,
+        "marginal_majority_ev": 19.9091,
+        "p_goal": 0.493916,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.02307,
+        "suit": "spades"
+      }
+    }
+  },
+  "long_spades": {
+    "deck_posterior": [
+      0.1705426357,
+      0.219269103,
+      0.219269103,
+      0.0121816168,
+      0.073089701,
+      0.073089701,
+      0.0099667774,
+      0.0465116279,
+      0.0598006645,
+      0.0099667774,
+      0.0465116279,
+      0.0598006645
+    ],
+    "goal_probabilities": {
+      "clubs": 0.6090808416,
+      "diamonds": 0.1162790698,
+      "hearts": 0.1162790698,
+      "spades": 0.1583610188
+    },
+    "hand": {
+      "clubs": 2,
+      "diamonds": 1,
+      "hearts": 1,
+      "spades": 6
+    },
+    "valuations": {
+      "clubs": {
+        "ev_buy": 29.895,
+        "ev_hold": 12.9668,
+        "ev_sell": 6.876,
+        "ev_terminal_card": 6.0908,
+        "holding": 2,
+        "marginal_majority_ev": 23.8042,
+        "p_goal": 0.609081,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.026173,
+        "suit": "clubs"
+      },
+      "diamonds": {
+        "ev_buy": 1.4381,
+        "ev_hold": 1.1628,
+        "ev_sell": 1.1628,
+        "ev_terminal_card": 1.1628,
+        "holding": 1,
+        "marginal_majority_ev": 0.2753,
+        "p_goal": 0.116279,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "diamonds"
+      },
+      "hearts": {
+        "ev_buy": 1.4381,
+        "ev_hold": 1.1628,
+        "ev_sell": 1.1628,
+        "ev_terminal_card": 1.1628,
+        "holding": 1,
+        "marginal_majority_ev": 0.2753,
+        "p_goal": 0.116279,
+        "p_majority": 0.0,
+        "p_majority_tie": 0.0,
+        "suit": "hearts"
+      },
+      "spades": {
+        "ev_buy": 1.5836,
+        "ev_hold": 25.5814,
+        "ev_sell": 1.6252,
+        "ev_terminal_card": 1.5836,
+        "holding": 6,
+        "marginal_majority_ev": 0.0,
+        "p_goal": 0.158361,
+        "p_majority": 0.158361,
+        "p_majority_tie": 0.0,
+        "suit": "spades"
+      }
+    }
+  }
+}

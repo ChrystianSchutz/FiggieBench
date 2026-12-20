@@ -1,0 +1,70 @@
+# Pilot: one model against the algorithmic baselines.
+#
+# This is a *pilot*, not a publishable result. 30 deals is enough to estimate variance
+# and per-game cost so you can size the real run; it is not enough to rank anything.
+# Check the projected spend before starting:
+#
+#   uv run figgiebench estimate configs/benchmark/frontier-pilot.yaml
+#   uv run figgiebench run configs/benchmark/frontier-pilot.yaml
+#
+# Requires ANTHROPIC_API_KEY. Swap the provider block for any OpenAI-compatible
+# endpoint -- hosted or a local vLLM/llama.cpp/LM Studio server -- to benchmark
+# something else; nothing below the provider block changes.
+
+name: frontier-pilot
+seed_start: 30000
+deals: 30
+seat_rotation: true
+concurrency: 4
+
+notes: >
+  Pilot run sizing the frontier comparison. The model sits at one seat against the
+  Bayesian fundamentalist, the order-flow bottom-feeder and a spread market maker, so
+  results can be interpreted within that matchup. Use beliefs, cash flow, settlement
+  and action diagnostics together; beating a baseline alone does not identify the
+  mechanism of the gain.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  # 15 decisions per seat per game. Raise once the pilot has told you what a game costs.
+  max_decisions: 60
+  recent_events_window: 12
+
+agents:
+  - id: opus5-rules
+    type: llm
+    params:
+      track: rules_only
+      max_output_tokens: 900
+      belief_mode: always
+      reasoning_effort: medium
+      provider:
+        type: anthropic
+        model: claude-opus-5
+        api_key_env: ANTHROPIC_API_KEY
+
+  - id: fundamentalist
+    type: fundamentalist
+    params:
+      valuation: reference
+
+  - id: bottom_feeder
+    type: bottom_feeder
+
+  - id: spread
+    type: spread
+
+populations:
+  - name: fundamental
+    agents: [opus5-rules, fundamentalist, bottom_feeder, spread]
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+
+# Hard stops. The run ends cleanly at the first limit reached and still writes complete
+# artefacts for the games it finished.
+budget:
+  max_cost_usd: 25.0
+  max_calls: 5000

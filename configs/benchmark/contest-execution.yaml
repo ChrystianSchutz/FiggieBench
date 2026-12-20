@@ -1,0 +1,92 @@
+name: contest-execution
+seed_start: 81225001
+deals: 48
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 32
+  recent_events_window: 8
+agents:
+  - {id: consensus, type: consensus_trader}
+  - {id: rival, type: contest}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+  - {id: e00, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e01, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e02, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e03, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e04, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e05, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1, sale_pressure: 0.8, offer_weight: 0.55}}
+  - {id: e06, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e07, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e08, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e09, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e10, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e11, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 0.55}}
+  - {id: e12, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e13, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e14, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e15, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e16, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e17, type: flow_contest, params: {fitted: true, strength: 1, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 0.55}}
+  - {id: e18, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e19, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e20, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e21, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e22, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e23, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1, sale_pressure: 0.8, offer_weight: 0.55}}
+  - {id: e24, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e25, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e26, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e27, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e28, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e29, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.16, sale_pressure: 0.8, offer_weight: 0.55}}
+  - {id: e30, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: e31, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: e32, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.25, offer_weight: 0.55}}
+  - {id: e33, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 1.25}}
+  - {id: e34, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 0}}
+  - {id: e35, type: flow_contest, params: {fitted: true, strength: 1.45, bid_scale: 1.33, sale_pressure: 0.8, offer_weight: 0.55}}
+populations:
+  - {name: table-e00, agents: [e00, consensus, rival, hybrid]}
+  - {name: table-e01, agents: [e01, consensus, rival, hybrid]}
+  - {name: table-e02, agents: [e02, consensus, rival, hybrid]}
+  - {name: table-e03, agents: [e03, consensus, rival, hybrid]}
+  - {name: table-e04, agents: [e04, consensus, rival, hybrid]}
+  - {name: table-e05, agents: [e05, consensus, rival, hybrid]}
+  - {name: table-e06, agents: [e06, consensus, rival, hybrid]}
+  - {name: table-e07, agents: [e07, consensus, rival, hybrid]}
+  - {name: table-e08, agents: [e08, consensus, rival, hybrid]}
+  - {name: table-e09, agents: [e09, consensus, rival, hybrid]}
+  - {name: table-e10, agents: [e10, consensus, rival, hybrid]}
+  - {name: table-e11, agents: [e11, consensus, rival, hybrid]}
+  - {name: table-e12, agents: [e12, consensus, rival, hybrid]}
+  - {name: table-e13, agents: [e13, consensus, rival, hybrid]}
+  - {name: table-e14, agents: [e14, consensus, rival, hybrid]}
+  - {name: table-e15, agents: [e15, consensus, rival, hybrid]}
+  - {name: table-e16, agents: [e16, consensus, rival, hybrid]}
+  - {name: table-e17, agents: [e17, consensus, rival, hybrid]}
+  - {name: table-e18, agents: [e18, consensus, rival, hybrid]}
+  - {name: table-e19, agents: [e19, consensus, rival, hybrid]}
+  - {name: table-e20, agents: [e20, consensus, rival, hybrid]}
+  - {name: table-e21, agents: [e21, consensus, rival, hybrid]}
+  - {name: table-e22, agents: [e22, consensus, rival, hybrid]}
+  - {name: table-e23, agents: [e23, consensus, rival, hybrid]}
+  - {name: table-e24, agents: [e24, consensus, rival, hybrid]}
+  - {name: table-e25, agents: [e25, consensus, rival, hybrid]}
+  - {name: table-e26, agents: [e26, consensus, rival, hybrid]}
+  - {name: table-e27, agents: [e27, consensus, rival, hybrid]}
+  - {name: table-e28, agents: [e28, consensus, rival, hybrid]}
+  - {name: table-e29, agents: [e29, consensus, rival, hybrid]}
+  - {name: table-e30, agents: [e30, consensus, rival, hybrid]}
+  - {name: table-e31, agents: [e31, consensus, rival, hybrid]}
+  - {name: table-e32, agents: [e32, consensus, rival, hybrid]}
+  - {name: table-e33, agents: [e33, consensus, rival, hybrid]}
+  - {name: table-e34, agents: [e34, consensus, rival, hybrid]}
+  - {name: table-e35, agents: [e35, consensus, rival, hybrid]}
+notes: >
+  CPU training only. e00 reproduces v5. Rank the fitted policies by mean net profit on
+  all 48 deals and all rotations. Break ties by ascending agent ID. Evaluate only the
+  winner against e00 on new paired deals. If e00 wins, keep v5 unchanged.

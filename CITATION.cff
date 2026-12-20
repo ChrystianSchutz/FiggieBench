@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this repository and the exact experiment commit."
+title: "FiggieBench: language-model agents in a hidden-information market"
+type: software
+authors:
+  - family-names: Schutz
+    given-names: Chrystian
+repository-code: "https://github.com/ChrystianSchutz/FiggieBench"
+license: MIT
+version: "0.5.0"

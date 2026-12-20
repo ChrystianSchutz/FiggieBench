@@ -1,0 +1,54 @@
+# Same checks CI runs, minus the tournament. Install with:
+#
+#   uv run pre-commit install
+default_language_version:
+  python: python3.12
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=512]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.18.2
+    hooks:
+      - id: mypy
+        # mypy needs the project's own dependencies to check it in strict mode, so the
+        # hook environment mirrors the runtime ones rather than stubbing them out.
+        additional_dependencies:
+          - pydantic>=2.9
+          - numpy>=2.1
+          - types-pyyaml>=6.0
+          - typer>=0.15
+          - httpx>=0.28
+          - orjson>=3.10
+          - tenacity>=9.0
+          - pytest>=8.3
+        args: [--config-file=pyproject.toml]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest (unit, property and golden)
+        entry: uv run pytest -m "not llm and not integration" -q
+        language: system
+        pass_filenames: false
+        types: [python]

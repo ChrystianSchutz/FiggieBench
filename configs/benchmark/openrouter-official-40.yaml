@@ -1,0 +1,131 @@
+# Five inexpensive reasoning models on their official OpenRouter endpoints, each table
+# anchored by the exact Bayesian fundamentalist: 5 tables x 2 deals x 4 seatings = 40
+# games, 36 model decisions per game.
+#
+# Run `openrouter-official-preflight.yaml` first; the model settings here are identical
+# and are explained there. Ten rotation blocks is an exploratory sample: read valid-call
+# rates, latency and trades per game before any P&L column.
+#
+#   uv run figgiebench run configs/benchmark/openrouter-official-40.yaml \
+#       -o results/openrouter-official-40
+#
+# Games are written as they finish. If the run is interrupted, rerun the same command
+# with `--resume`; spend already on record counts against the budget below.
+
+name: openrouter-official-40
+seed_start: 20260914
+deals: 2
+seat_rotation: true
+concurrency: 20
+
+notes: >
+  Exploratory comparison of five inexpensive reasoning models (Muse Spark 1.3
+  Contributor, Mercury 2.5, GLM 5.3 Flash, DeepSeek V4 Flash 0731, Qwen 3.8 Flash) on
+  the rules-only track, each against the Bayesian fundamentalist and two other models.
+
+market:
+  scheduler: round_robin
+  # 48 decisions over 4 seats is twelve rounds of the table, spread across the 240s round.
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+
+agents:
+  - id: muse-spark-1.3-contributor
+    type: llm
+    params: &agent
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 32000
+      temperature: null
+      provider: &openrouter
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 240
+        retry_attempts: 2
+        retry_timeouts: false
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [meta], allow_fallbacks: false, data_collection: allow}
+        extra_headers:
+          HTTP-Referer: https://github.com/ChrystianSchutz/FiggieBench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: mercury-2.5
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: inception/mercury-2.5
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [inception], allow_fallbacks: false, data_collection: allow}
+
+  - id: glm-5.3-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: z-ai/glm-5.3-flash
+        structured_output: json_object
+        extra_body:
+          reasoning: {effort: high, exclude: true}
+          provider: {only: [z-ai], allow_fallbacks: false, data_collection: allow}
+
+  - id: deepseek-v4-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: deepseek/deepseek-v4-flash-0731
+        extra_body:
+          reasoning: {effort: high, exclude: true}
+          provider: {only: [together], allow_fallbacks: false, data_collection: allow}
+
+  - id: qwen3.8-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: qwen/qwen3.8-flash
+        # Alibaba rate-limits upstream under concurrency (HTTP 429); retries are transport-only.
+        retry_attempts: 4
+        extra_body:
+          reasoning: {max_tokens: 8000, exclude: true}
+          provider: {only: [alibaba], allow_fallbacks: false, data_collection: allow}
+
+  - id: fundamentalist
+    type: fundamentalist
+
+populations:
+  - name: t1
+    agents: [fundamentalist, muse-spark-1.3-contributor, mercury-2.5, glm-5.3-flash]
+  - name: t2
+    agents: [fundamentalist, mercury-2.5, glm-5.3-flash, deepseek-v4-flash]
+  - name: t3
+    agents: [fundamentalist, glm-5.3-flash, deepseek-v4-flash, qwen3.8-flash]
+  - name: t4
+    agents: [fundamentalist, deepseek-v4-flash, qwen3.8-flash, muse-spark-1.3-contributor]
+  - name: t5
+    agents: [fundamentalist, qwen3.8-flash, muse-spark-1.3-contributor, mercury-2.5]
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+  belief_checkpoints: [0.0, 0.5]
+
+budget:
+  # 40 games x 36 model decisions = 1,440 calls. Together with the preflight this
+  # stays inside the $5 allowance for the whole experiment.
+  max_cost_usd: 3.8
+  max_calls: 1600
+  max_consecutive_provider_failures: 12

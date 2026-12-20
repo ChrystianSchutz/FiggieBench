@@ -1,0 +1,107 @@
+# Four inexpensive OpenRouter models over 16 paired deals / 64 seat-rotated games.
+# This is a reliability-aware pilot, not a publication-sized benchmark.
+#
+# It replaces `openrouter-cheap-64.yaml`, whose run produced zero trades: every model
+# in it was a reasoning model given a 500-token completion allowance and no reasoning
+# control, so the thinking consumed the whole budget and the answer came back empty.
+# Three things changed, each of them a finding from that run and the pilot before it:
+#
+#   1. Every model gets a completion allowance large enough for the answer *and* an
+#      explicit cap on the reasoning that precedes it. A cap the harness can state is
+#      worth more than an `effort` label each provider maps differently.
+#   2. `provider.data_collection: allow` is set, because a key whose default policy
+#      excludes training-data endpoints gets HTTP 404 "0 endpoints available" rather
+#      than a model. That silently voided one seat for a whole run.
+#   3. `~z-ai/glm-flash-latest` is not in the lineup. It failed its preflight gate
+#      twice, spending its entire allowance on reasoning at low effort.
+#
+# Beliefs are asked for at checkpoints rather than at every decision: one calibration
+# measurement per player per half-round is enough, and it makes the ordinary action
+# JSON much smaller and much likelier to fit.
+
+name: openrouter-reasoning-safe-64
+seed_start: 20260907
+deals: 16
+seat_rotation: true
+concurrency: 16
+
+notes: >
+  A 64-game pilot over four inexpensive OpenRouter models with model-specific reasoning
+  budgets. Sixteen rotation blocks is exploratory, not a ranking: read valid-call rates
+  and trades per game first, and treat the P&L column as a health check on the harness
+  until every seat clears 95% usable responses.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 48
+  recent_events_window: 8
+
+agents:
+  # The first entry carries the anchors every other seat merges: the same prompt track,
+  # the same allowance and the same provider settings, so a difference in the results
+  # is a difference between models rather than between configurations.
+  - id: muse-spark-1.3-contributor
+    type: llm
+    params: &agent
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 4096
+      temperature: 0.2
+      provider: &openrouter
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 90
+        retry_attempts: 2
+        extra_body:
+          reasoning: {max_tokens: 1024, exclude: true}
+          provider: {data_collection: allow, allow_fallbacks: true}
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: mercury-2.5-preview
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: inception/mercury-2.5-preview
+
+  - id: qwen3.8-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: qwen/qwen3.8-flash
+
+  - id: glm-5.3-flash
+    type: llm
+    params:
+      <<: *agent
+      provider:
+        <<: *openrouter
+        model: z-ai/glm-5.3-flash
+
+populations:
+  - name: cheap-models
+    agents:
+      - muse-spark-1.3-contributor
+      - mercury-2.5-preview
+      - qwen3.8-flash
+      - glm-5.3-flash
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+
+budget:
+  max_cost_usd: 3.0
+  max_calls: 3072
+  max_games: 64

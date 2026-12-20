@@ -1,0 +1,70 @@
+name: subscription-four-20261128
+seed_start: 62113120
+deals: 10
+seat_rotation: true
+concurrency: 3
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - id: astra
+    type: llm
+    params: &assisted
+      track: assisted
+      reasoning_effort: medium
+      event_window: 8
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      provider: &codex
+        type: subscription
+        backend: codex
+        model: gpt-6.2-astra
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 360
+        extra_args: [--disable, shell_tool, --disable, apps, --disable, multi_agent, -c, 'web_search="disabled"', -c, 'forced_login_method="chatgpt"']
+  - id: sol
+    type: llm
+    params:
+      <<: *assisted
+      provider: {<<: *codex, model: gpt-6.2-sol}
+  - id: opus
+    type: llm
+    params:
+      <<: *assisted
+      provider: &claude
+        type: subscription
+        backend: claude
+        model: claude-opus-5-5
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 360
+        extra_args: [--strict-mcp-config, --disable-slash-commands]
+  - id: fable
+    type: llm
+    params:
+      <<: *assisted
+      provider: {<<: *claude, model: claude-fable-5-2}
+populations:
+  - name: four-subscriptions
+    agents: [astra, sol, opus, fable]
+budget:
+  max_calls: 2497
+  max_consecutive_provider_failures: 1
+preflight:
+  enabled: true
+  seed_start: 62113110
+  deals: 3
+  concurrency: 3
+  quality: {min_valid_call_rate: 0.95, min_calls_per_model: 144, max_p95_latency_ms: 300000, require_known_cost: false}
+notes: >
+  Authorized subscription seats only. Zero incremental API spend. Stop if access
+  requires credits or the selected model is unavailable. Each model plays 144
+  qualification decisions and 480 final decisions plus one separate smoke decision.
+  Medium reasoning, single-position CLI. Net profit per seat averaged across the
+  four rotations within each fresh deal is primary. Report all entrants with
+  whole-deal uncertainty. No reuse of qualification profits, past API results or
+  previous CLI rankings. Dollar prices per subscription call remain unknown.

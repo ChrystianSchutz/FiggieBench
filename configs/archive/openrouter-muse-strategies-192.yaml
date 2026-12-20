@@ -1,0 +1,158 @@
+# Three Muse strategy tracks, each evaluated on the same 16 deals and four seat
+# rotations against the same three inexpensive OpenRouter opponents.
+
+name: openrouter-muse-strategies-192
+seed_start: 20260905
+deals: 16
+seat_rotation: true
+concurrency: 64
+
+notes: >
+  Compare Muse Spark Contributor with no strategy guidance, with public strategy notes,
+  and with strategy plus exact computed posterior/value assistance. Each track gets 64
+  games against identical DeepSeek, Qwen and GLM opponents. Reasoning is kept minimal
+  and excluded from responses so the 2,000-token completion ceiling leaves ample room
+  for the required JSON decision. Muse explicitly allows a data-collecting provider.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 32
+  recent_events_window: 8
+
+agents:
+  - id: muse-rules-only
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body:
+          reasoning: {effort: minimal, exclude: true}
+          provider: {data_collection: allow, allow_fallbacks: true}
+        extra_headers: &openrouter_headers
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: muse-strategy
+    type: llm
+    params:
+      track: strategy
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body:
+          reasoning: {effort: minimal, exclude: true}
+          provider: {data_collection: allow, allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+  - id: muse-assisted
+    type: llm
+    params:
+      track: assisted
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body:
+          reasoning: {effort: minimal, exclude: true}
+          provider: {data_collection: allow, allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+  - id: deepseek-v4-flash-latest
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: "~deepseek/deepseek-v4-flash-latest"
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body: &reasoning_settings
+          reasoning: {effort: minimal, exclude: true}
+          provider: {allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+  - id: qwen3.7-flash
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: qwen/qwen3.7-flash
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body: *reasoning_settings
+        extra_headers: *openrouter_headers
+
+  - id: glm-flash-latest
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 2000
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: "~z-ai/glm-flash-latest"
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_body: *reasoning_settings
+        extra_headers: *openrouter_headers
+
+populations:
+  - name: muse-rules-only
+    agents: [muse-rules-only, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+  - name: muse-strategy
+    agents: [muse-strategy, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+  - name: muse-assisted
+    agents: [muse-assisted, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+
+budget:
+  # 3 populations * 16 deals * 4 rotations * 32 model decisions.
+  max_cost_usd: 5.0
+  max_calls: 6144
+  max_games: 192

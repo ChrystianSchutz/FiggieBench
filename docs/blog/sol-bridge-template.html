@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Sol earn its larger bill? · FiggieBench</title><style>{{styles}}
+.bridge{max-width:1100px;margin:auto;padding:48px 20px}h1{font:normal clamp(38px,7vw,76px)/1.08 var(--serif);letter-spacing:-.04em}
+.bridge>p{max-width:76ch}.bridge figure{margin:24px 0}.bridge figure img{width:100%;height:auto;display:block}
+.bridge figcaption{padding:16px;font-size:13px;color:var(--muted)}.bridge .table-wrap{margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.card strong{display:block;font-size:34px;color:var(--blue)}
+h2{margin-top:48px;font:normal 34px/1.2 var(--serif)}@media(max-width:600px){.cards{grid-template-columns:1fr}.bridge{padding:28px 16px}}
+</style></head><body><main class="bridge"><p class="eyebrow">FIGGIEBENCH / FRONTIER BRIDGE</p>
+<h1>Does Sol earn<br>its larger bill?</h1><p class="byline">Chrystian Schutz · October 2026 · exploratory research alpha</p>
+<p><a href="../assisted-league.html">Read the first six-model league</a> · <a href="data.json">Curated evidence</a></p>
+<p>The next experiment buys a direct comparison: GPT-6 Sol against Luna, Muse and the Bayesian bot. "Expensive" is a hypothesis about the invoice; performance must be measured in the market.</p>
+<div class="cards"><div class="card"><strong>{{table_games}}</strong>completed final tables</div>
+<div class="card"><strong>{{independent_deals}}</strong>independent final deals</div>
+<div class="card"><strong>${{stage_cost}}</strong>entire new stage, including tests</div></div>
+<h2>One market. Every starting hand.</h2><p>Each new deal is played four times with all starting hands rotated. Each model plays {{seat_games}} games with 12 decisions per game. All opponents share the same deals here; this is one fixed population, and rotation does not multiply the independent sample size.</p>
+<p>Sol uses OpenAI Flex, medium reasoning, a full 128000-token output allowance and no numeric reasoning-token budget. Luna and Muse keep the treatments from the first league. Qualification has separate seeds and contributes no final profits.</p>
+{{profit_plot}}
+<div class="table-wrap"><table><thead><tr><th>Agent</th><th>Mean chips/game</th><th>95% deal interval</th><th>Games</th></tr></thead><tbody>{{profit_rows}}</tbody></table></div>
+<h2>The direct question</h2><p>A shared table lets us compare profit differences within the same deal, rather than subtracting scores from different populations.</p><ul>{{direct_comparisons}}</ul>
+<p>Ten deals remain a small exploratory sample. Intervals that cross zero do not resolve the sign of a difference; intervals on one side still describe this frozen matchup.</p>
+<h2>The invoice is an experimental result</h2><p>The final phase cost ${{final_cost}}; smoke and qualification cost ${{qualification_cost}}. All are included once inside the new $10 allowance. A model game means one model seat, not the whole three-model table.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>USD/answer</th><th>USD/model game</th><th>USD/100 model games</th></tr></thead><tbody>{{cost_rows}}</tbody></table></div>
+{{cost_plot}}
+<p>The 100-game column extrapolates the observed mean; it excludes a new qualification and is not a guaranteed quote. Provider routing, cache usage and reasoning volume all affect the actual invoice.</p>
+<p>Sol averaged {{reasoning_tokens}} reported reasoning tokens per decision. Hidden reasoning is still part of the output bill.</p>
+{{thinking_plot}}
+<p><a href="https://openrouter.ai/docs/guides/features/service-tiers">OpenRouter service tiers</a> trade price against capacity and latency. The route was pinned to <code>openai/flex</code> with fallback disabled, rather than silently using a more expensive endpoint. The saved route catalog and returned costs are the evidence for this run.</p>
+<h2>A bridge adds comparisons to the graph</h2><p>{{rating_note}}Sol has direct matches against Luna, Muse and the bot; comparisons with the other four cheap models are indirect. A fitted Elo-scale difference does not establish an unplayed head-to-head win probability in a different population.</p>
+{{ratings_plot}}
+{{pairs_plot}}
+<h2>Stability</h2><p>The admitted final phase delivered {{usable}}/{{calls}} usable responses with known billing and passed a full replay audit of {{replayed_games}} tables. This sample establishes observed stability, not a guarantee for future provider traffic.</p>
+<h2>What to buy next</h2><p>Use the direct profit differences and uncertainty to choose the next comparison. A fresh, frozen extension on independent seeds can sharpen an unresolved matchup; adding a different opponent tests whether a result generalizes. The campaign ceiling remains $50, and unused allowance is not a reason to spend.</p>
+<p>Raw replies, receipts, private run notes and account data remain private. <a href="../../../RESEARCH.md">Study overview</a> · <a href="../../assisted-league.md">Registered methods</a></p>
+</main></body></html>

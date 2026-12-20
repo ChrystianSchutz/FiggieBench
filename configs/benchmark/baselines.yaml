@@ -1,0 +1,90 @@
+# Algorithm-only reference tournament.
+#
+# Runs no models and costs nothing, which makes it the right thing to run in CI and
+# the right thing to run first: it establishes what the algorithmic baselines score
+# against each other, which is the yardstick every model result is read against.
+#
+#   uv run figgiebench run configs/benchmark/baselines.yaml
+
+name: baselines
+seed_start: 20000
+deals: 60
+seat_rotation: true
+concurrency: 8
+
+notes: >
+  Reference run for the algorithmic baselines. Reproduces the qualitative findings of
+  DiSilvio et al. (2021): the Bayesian fundamentalist is the strongest strategy in
+  every mix, the order-flow bottom-feeder limits its edge, and the chartist diverges
+  in this small reflexive market.
+
+rules:
+  num_players: 4
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 240
+  recent_events_window: 20
+
+agents:
+  - id: fundamentalist
+    type: fundamentalist
+    params:
+      valuation: reference
+  - id: fundamentalist_paper
+    type: fundamentalist
+    params:
+      valuation: paper
+      paper_ratio: 2.0
+  - id: bottom_feeder
+    type: bottom_feeder
+    params:
+      window: 4
+  - id: spread
+    type: spread
+  - id: pickoff
+    type: pickoff
+  - id: seller
+    type: seller
+  - id: tilt
+    type: tilt
+  - id: hoarder
+    type: hoarder
+  - id: chartist
+    type: chartist
+  - id: noise
+    type: noise
+  - id: noise_b
+    type: noise
+  - id: random
+    type: random
+
+populations:
+  # Population 1 -- naive. Tests whether an agent can exploit weak counterparties.
+  - name: naive
+    agents: [fundamentalist, noise, seller, tilt]
+
+  # Population 2 -- liquidity. A coherent market that is hard to pick off.
+  - name: liquidity
+    agents: [fundamentalist, spread, pickoff, seller]
+
+  # Population 3 -- fundamental. Strong algorithmic opposition.
+  - name: fundamental
+    agents: [fundamentalist, fundamentalist_paper, bottom_feeder, spread]
+
+  # Population 4 -- control. The chartist is expected to lose; if it does not, the
+  # market model has lost the reflexivity the prior work found.
+  - name: control
+    agents: [chartist, noise, noise_b, random]
+
+  # Population 5 -- majority pressure. Does anyone reprice scarce inventory?
+  - name: majority
+    agents: [fundamentalist, hoarder, spread, seller]
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+
+budget:
+  max_games: null

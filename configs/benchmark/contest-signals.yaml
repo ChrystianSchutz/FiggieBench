@@ -1,0 +1,24 @@
+name: contest-signals
+seed_start: 81221001
+deals: 192
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 32
+  recent_events_window: 8
+agents:
+  - {id: control, type: flow_contest, params: {strength: 1.8, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: treatment, type: flow_contest, params: {fitted: true, strength: 1.0, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: consensus, type: consensus_trader}
+  - {id: rival, type: contest}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+populations:
+  - {name: baseline, agents: [control, consensus, rival, hybrid]}
+  - {name: flow, agents: [treatment, consensus, rival, hybrid]}
+notes: >
+  Fresh comparison of learned order signals against f11, no API or subscription calls. Compare the focal player's
+  mean net chips and Brier score over the same seeds and rotations.
+  Keep the other Contest policy fixed as a common opponent.

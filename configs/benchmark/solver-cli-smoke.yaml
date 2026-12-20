@@ -1,0 +1,52 @@
+# One position per CLI. Models see the assisted private observation and public tape.
+name: solver-cli-smoke
+seed_start: 58112200
+deals: 1
+seat_rotation: false
+concurrency: 1
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 60000
+  max_decisions: 4
+agents:
+  - id: sol
+    type: llm
+    params: &assisted
+      track: assisted
+      reasoning_effort: medium
+      belief_mode: always
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-6.2-sol
+        batch_size: 1
+        concurrency: 1
+        timeout_s: 150
+        extra_args: [--disable, shell_tool, --disable, apps, --disable, multi_agent, -c, 'web_search="disabled"', -c, 'forced_login_method="chatgpt"']
+  - id: opus
+    type: llm
+    params:
+      <<: *assisted
+      provider:
+        type: subscription
+        backend: claude
+        model: opus
+        batch_size: 1
+        concurrency: 1
+        timeout_s: 150
+        extra_args: [--strict-mcp-config, --disable-slash-commands]
+  - id: fundamentalist
+    type: fundamentalist
+  - id: spread
+    type: spread
+populations:
+  - name: route-check
+    agents: [sol, opus, fundamentalist, spread]
+budget:
+  max_calls: 3
+  max_games: 1
+  max_consecutive_provider_failures: 1
+notes: >
+  Subscription CLI diagnostic only. No API providers. Use OAuth accounts with project
+  dotenv loading disabled. Admit the rotated pilot only after one usable decision from
+  each CLI, without tool use. Resolve the Claude model from its response before the pilot.

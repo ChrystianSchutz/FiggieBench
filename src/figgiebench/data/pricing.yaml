@@ -1,0 +1,76 @@
+# Token prices, USD per million tokens.
+#
+# Provider-reported charges take priority; these rates provide a fallback estimate
+# when token counts are available. A missing model reports cost as *unknown*, not
+# as zero, so an unpriced model can never top the profit-per-dollar table by accident.
+#
+# Before publishing results, re-check every rate against the provider's own pricing
+# page and record the date you checked in `checked` below. Anthropic rates come from
+# https://claude.com/pricing ; other providers are left blank deliberately rather than
+# filled in from memory.
+
+checked: 2026-10-03
+source: https://platform.claude.com/docs/en/about-claude/pricing
+notes: >
+  Anthropic first-party API rates. These also apply to Claude on Microsoft Foundry.
+  Amazon Bedrock and Google Vertex AI are partner-operated and priced separately.
+  Cached input is charged at roughly a tenth of the input rate under standard prompt
+  caching; where a model publishes a specific cache-read rate it is used instead.
+  Writing a prompt into the cache is charged at a premium over the base input rate
+  (1.25x for the standard five-minute TTL), so cache writes are priced separately --
+  charging them at the read rate would understate a cached run's cost tenfold.
+
+models:
+  claude-opus-5-5:
+    input_usd_per_1m: 4.00
+    output_usd_per_1m: 20.00
+    cached_input_usd_per_1m: 0.20
+    cache_write_usd_per_1m: 5.00
+
+  claude-opus-5:
+    input_usd_per_1m: 5.00
+    output_usd_per_1m: 25.00
+    cached_input_usd_per_1m: 0.50
+    cache_write_usd_per_1m: 6.25
+
+  claude-opus-4-8:
+    input_usd_per_1m: 5.00
+    output_usd_per_1m: 25.00
+    cached_input_usd_per_1m: 0.50
+    cache_write_usd_per_1m: 6.25
+
+  claude-sonnet-5:
+    input_usd_per_1m: 2.00
+    output_usd_per_1m: 10.00
+    cached_input_usd_per_1m: 0.20
+    cache_write_usd_per_1m: 2.50
+
+  claude-sonnet-4-6:
+    input_usd_per_1m: 3.00
+    output_usd_per_1m: 15.00
+    cached_input_usd_per_1m: 0.30
+    cache_write_usd_per_1m: 3.75
+
+  claude-haiku-4-5:
+    input_usd_per_1m: 1.00
+    output_usd_per_1m: 5.00
+    cached_input_usd_per_1m: 0.10
+    cache_write_usd_per_1m: 1.25
+
+  claude-fable-5-1:
+    input_usd_per_1m: 10.00
+    output_usd_per_1m: 50.00
+    cached_input_usd_per_1m: 0.25
+    cache_write_usd_per_1m: 12.50
+
+# Add the models you actually benchmark, with rates copied from the provider's
+# pricing page on the day you check them. Example shape:
+#
+#   your-provider/some-model:
+#     input_usd_per_1m: 0.00
+#     output_usd_per_1m: 0.00
+#     cached_input_usd_per_1m: 0.00     # omit if the provider publishes no discount
+#     cache_write_usd_per_1m: 0.00      # omit if the provider does not bill writes
+#
+# Locally served models have no per-token price. Leave them out: the run will report
+# their cost as unknown, which is the truth, and the electricity is not in scope.

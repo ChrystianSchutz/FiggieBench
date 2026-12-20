@@ -1,0 +1,38 @@
+# Local prompt/scratch notes (not part of the project)
+PROMPT.md
+DO_NOT_COMMIT_SCRATCHPAD.md
+RUN_*.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.playwright-mcp/
+.coverage
+coverage.xml
+htmlcov/
+
+# Benchmark outputs (regenerate from configs + seeds)
+results/**
+!results/.gitkeep
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+name: reservation-holdout
+seed_start: 72120000
+deals: 128
+seat_rotation: true
+require_clean_git: false
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 2500
+  max_decisions: 96
+agents:
+  - {id: reservation, type: reservation_maker, params: {gate: online, flow_weight: 0.0}}
+  - {id: counterparty, type: counterparty_maker}
+  - {id: consensus, type: consensus_trader}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+  - {id: maker, type: adaptive, params: {flow_weight: 0.0}}
+  - {id: noise, type: noise}
+  - {id: seller, type: seller}
+  - {id: tilt, type: tilt}
+  - {id: fundamentalist, type: fundamentalist}
+  - {id: bottom_feeder, type: bottom_feeder}
+  - {id: hoarder, type: hoarder}
+populations:
+  - {name: direct-hybrid, agents: [hybrid, counterparty, consensus, maker]}
+  - {name: direct-reservation, agents: [reservation, counterparty, consensus, maker]}
+  - {name: retail-hybrid, agents: [hybrid, noise, seller, tilt]}
+  - {name: retail-reservation, agents: [reservation, noise, seller, tilt]}
+  - {name: informed-hybrid, agents: [hybrid, fundamentalist, bottom_feeder, hoarder]}
+  - {name: informed-reservation, agents: [reservation, fundamentalist, bottom_feeder, hoarder]}
+notes: >
+  CPU-only held-out evaluation of the frozen Reservation Maker (offline, no model
+  calls). Holdout seeds 72120000-72120127, reserved on 2026-12-09 after development
+  on 71120000-71120063 and never seen during development.

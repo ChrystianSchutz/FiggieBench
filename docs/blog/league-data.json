@@ -1,0 +1,698 @@
+{
+  "names": [
+    "luna",
+    "mercury",
+    "muse",
+    "deepseek",
+    "glm",
+    "mimo"
+  ],
+  "coverage": [
+    [
+      20,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      20,
+      8,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      20,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      20,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      8,
+      20,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      8,
+      8,
+      20
+    ]
+  ],
+  "experiments": [
+    {
+      "name": "alternate-route-smoke",
+      "id": "_league-20261004/alternate-smoke",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "5ae13797f2e98b0e7e3ec5b2876d4cc086b35bf900c3b4cc684597105ab65d0d",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.004010985,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00100274625,
+          "usd_per_12_call_seat_game": 0.012032955,
+          "mean_output_tokens": 1869.5,
+          "mean_reasoning_tokens": 1810.75,
+          "p95_seconds": 21.10130852999864,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00604818,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.001512045,
+          "usd_per_12_call_seat_game": 0.01814454,
+          "mean_output_tokens": 7439.5,
+          "mean_reasoning_tokens": 5952.75,
+          "p95_seconds": 152.69436217500476,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "friendli"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.01747425,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0043685625,
+          "usd_per_12_call_seat_game": 0.052422750000000004,
+          "mean_output_tokens": 8283.75,
+          "mean_reasoning_tokens": 6494.0,
+          "p95_seconds": 178.31092800499172,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ],
+      "journal_sha256": "12b49ea3f46354fcffbcbe1b7437c15a2aee263c2da3e81acd8e14e4103765f4",
+      "void_games": 0,
+      "completed_games": 4,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "951204d9affa0156d223f8e743e29a21b50516e4",
+      "git_dirty": false,
+      "config_hash": "aa45332b8d63f1a4a9f83dfaa7d41f9b299ec175359d7ff2caf494dcc6c4c1a7",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 6,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.2059540250338614,
+          "outcomes": {
+            "provider_error": 6
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 4,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.183691860010731,
+          "outcomes": {
+            "provider_error": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 5,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.1805752400076017,
+          "outcomes": {
+            "provider_error": 5
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "calls": 2,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.766323085030308,
+          "outcomes": {
+            "provider_error": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7366994000039995,
+          "outcomes": {
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7307861999724992,
+          "outcomes": {
+            "provider_error": 1
+          }
+        }
+      ],
+      "journal_sha256": "c6acab4d39433b49b8d3d87f41d55bfb127917a3b57eaef358162cccdb9b9fc7",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v2/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "e2bf47502ce3834883b58c0fc73966c0673c453e80c3b6fe1cf66a7009dea15d",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.012982025,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0008654683333333333,
+          "usd_per_12_call_seat_game": 0.010385619999999998,
+          "mean_output_tokens": 1553.3333333333333,
+          "mean_reasoning_tokens": 1500.5333333333333,
+          "p95_seconds": 24.57650939996818,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.00677077,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00045138466666666663,
+          "usd_per_12_call_seat_game": 0.005416615999999999,
+          "mean_output_tokens": 2573.0,
+          "mean_reasoning_tokens": 2489.0666666666666,
+          "p95_seconds": 8.581982099992455,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 16,
+          "usable": 16,
+          "known_cost_usd": 0.012376326,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.000773520375,
+          "usd_per_12_call_seat_game": 0.0092822445,
+          "mean_output_tokens": 2986.0625,
+          "mean_reasoning_tokens": 2924.75,
+          "p95_seconds": 69.47533277502225,
+          "outcomes": {
+            "ok": 16
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0161018816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0040254704,
+          "usd_per_12_call_seat_game": 0.0483056448,
+          "mean_output_tokens": 9235.0,
+          "mean_reasoning_tokens": 9149.75,
+          "p95_seconds": 84.80164375001331,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "calls": 3,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 2.116521550016478,
+          "outcomes": {
+            "rate_limited": 3
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00099904,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00049952,
+          "usd_per_12_call_seat_game": 0.0059942400000000005,
+          "mean_output_tokens": 1024.0,
+          "mean_reasoning_tokens": 972.0,
+          "p95_seconds": 20.67870363499096,
+          "outcomes": {
+            "ok": 2
+          }
+        }
+      ],
+      "journal_sha256": "2ad001273b761edbf2f3fe9e515606769b4b16cbd8ccb9ba6cb2b2a800ee3c01",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v3/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "6aa5df73bf03c7a54773837cdfeb772da8e62418",
+      "git_dirty": false,
+      "config_hash": "c201266ec9e762983f0e53fcc0609c8fc2c6967e4fa0a4ece6d467ca3547e1b1",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 27,
+          "usable": 27,
+          "known_cost_usd": 0.019331675,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007159879629629629,
+          "usd_per_12_call_seat_game": 0.008591855555555555,
+          "mean_output_tokens": 1307.2592592592594,
+          "mean_reasoning_tokens": 1266.4814814814815,
+          "p95_seconds": 24.32975878002471,
+          "outcomes": {
+            "ok": 27
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 29,
+          "usable": 25,
+          "known_cost_usd": 0.011268828,
+          "unknown_cost_calls": 4,
+          "usd_per_call": null,
+          "usd_per_12_call_seat_game": null,
+          "mean_output_tokens": 2212.6206896551726,
+          "mean_reasoning_tokens": 2148.9310344827586,
+          "p95_seconds": 120.26476319999202,
+          "outcomes": {
+            "ok": 25,
+            "malformed_json": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 31,
+          "usable": 31,
+          "known_cost_usd": 0.022226304,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007169775483870967,
+          "usd_per_12_call_seat_game": 0.00860373058064516,
+          "mean_output_tokens": 2739.7741935483873,
+          "mean_reasoning_tokens": 2693.032258064516,
+          "p95_seconds": 65.52714754999033,
+          "outcomes": {
+            "ok": 31
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00477288,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00119322,
+          "usd_per_12_call_seat_game": 0.01431864,
+          "mean_output_tokens": 5681.25,
+          "mean_reasoning_tokens": 4890.25,
+          "p95_seconds": 94.5499021800031,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "calls": 4,
+          "usable": 3,
+          "known_cost_usd": 0.01178702,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002946755,
+          "usd_per_12_call_seat_game": 0.03536106,
+          "mean_output_tokens": 5543.5,
+          "mean_reasoning_tokens": 5483.75,
+          "p95_seconds": 225.34646545002465,
+          "outcomes": {
+            "ok": 3,
+            "timeout": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0041625416,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0010406354,
+          "usd_per_12_call_seat_game": 0.0124876248,
+          "mean_output_tokens": 3121.0,
+          "mean_reasoning_tokens": 3058.5,
+          "p95_seconds": 48.89212970999942,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ],
+      "journal_sha256": "2b9409b282edc19b51f6fc727322da58b9f14de5d61407227c8d0df93cc2ccd7",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-80-preflight",
+      "id": "league-six-80/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "40a82becdc8689302a0d5b8ae0399d68b0773390",
+      "git_dirty": false,
+      "config_hash": "ef7a70837002b85ed611c16689794edecfb9e2693456b1aed8236f511ab980b1",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00293785,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007344625,
+          "usd_per_12_call_seat_game": 0.00881355,
+          "mean_output_tokens": 1434.75,
+          "mean_reasoning_tokens": 1376.0,
+          "p95_seconds": 15.365613225003472,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 3,
+          "usable": 2,
+          "known_cost_usd": 0.00093302,
+          "unknown_cost_calls": 1,
+          "usd_per_call": null,
+          "usd_per_12_call_seat_game": null,
+          "mean_output_tokens": 1786.0,
+          "mean_reasoning_tokens": 1721.0,
+          "p95_seconds": 109.28318102002376,
+          "outcomes": {
+            "ok": 2,
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 5,
+          "usable": 4,
+          "known_cost_usd": 0.0030285999999999998,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006057199999999999,
+          "usd_per_12_call_seat_game": 0.007268639999999999,
+          "mean_output_tokens": 2322.4,
+          "mean_reasoning_tokens": 2265.8,
+          "p95_seconds": 52.37427647999721,
+          "outcomes": {
+            "ok": 4,
+            "unavailable_model": 1
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00438993,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002194965,
+          "usd_per_12_call_seat_game": 0.02633958,
+          "mean_output_tokens": 11240.0,
+          "mean_reasoning_tokens": 9094.0,
+          "p95_seconds": 195.71347997001138,
+          "outcomes": {
+            "ok": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.00104232,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00104232,
+          "usd_per_12_call_seat_game": 0.01250784,
+          "mean_output_tokens": 1635.0,
+          "mean_reasoning_tokens": 1565.0,
+          "p95_seconds": 15.308303300000262,
+          "outcomes": {
+            "ok": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.0028620816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0028620816,
+          "usd_per_12_call_seat_game": 0.0343449792,
+          "mean_output_tokens": 10183.0,
+          "mean_reasoning_tokens": 10127.0,
+          "p95_seconds": 150.05002379999496,
+          "outcomes": {
+            "ok": 1
+          }
+        }
+      ],
+      "journal_sha256": "7991bcd2877a03e746f044f121deac60a427d0a7b70076701bf8457d644e3f6c",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    }
+  ],
+  "coverage_is_planned": true,
+  "budget_allowance_usd": 10,
+  "known_call_cost_usd": 0.1655065078,
+  "unknown_cost_calls": 5,
+  "unknown_cost_reserved_usd": 0.5,
+  "primary_metric": "seat-rotated mean chip profit; ratings secondary",
+  "design": {
+    "independent_deals": 20,
+    "table_games": 160,
+    "seat_games_per_model": 80,
+    "final_calls": 5760
+  },
+  "source_config_hash": "6e6b0743b5f942648aa4917757e712c38d707878c751aef2d0968546c4a039d8",
+  "quality_passed": false,
+  "quality": null,
+  "summary": null,
+  "ratings": null
+}

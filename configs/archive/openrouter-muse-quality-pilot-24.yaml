@@ -1,0 +1,143 @@
+# Short quality pilot: two fixed deals, full seat rotation, and three Muse prompt
+# tracks against the same opponents. This is a reliability/configuration gate, not a
+# statistically powered model ranking.
+
+name: openrouter-muse-quality-pilot-24
+seed_start: 20260905
+deals: 2
+seat_rotation: true
+concurrency: 24
+
+notes: >
+  Validate model-specific reasoning budgets and structured-output reliability before
+  another large run. Muse gets medium effort; DeepSeek and GLM get their supported low
+  effort; Qwen gets an explicit 1,024-token thinking budget. Beliefs are requested at
+  checkpoints rather than on every turn. Two deals make this run diagnostic only.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 16
+  recent_events_window: 6
+
+agents:
+  - id: muse-rules-only
+    type: llm
+    params: &muse_rules
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 6
+      max_output_tokens: 4096
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 75
+        retry_attempts: 2
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {data_collection: allow, allow_fallbacks: true}
+        extra_headers: &openrouter_headers
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: muse-strategy
+    type: llm
+    params:
+      <<: *muse_rules
+      track: strategy
+
+  - id: muse-assisted
+    type: llm
+    params:
+      <<: *muse_rules
+      track: assisted
+
+  - id: deepseek-v4-flash-latest
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 6
+      max_output_tokens: 8192
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: "~deepseek/deepseek-v4-flash-latest"
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 75
+        retry_attempts: 2
+        extra_body:
+          reasoning: {effort: low, exclude: true}
+          provider: {allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+  - id: qwen3.7-flash
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 6
+      max_output_tokens: 4096
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: qwen/qwen3.7-flash
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 75
+        retry_attempts: 2
+        extra_body:
+          reasoning: {max_tokens: 1024, exclude: true}
+          provider: {allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+  - id: glm-flash-latest
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 6
+      max_output_tokens: 4096
+      temperature: 0.2
+      provider:
+        type: openrouter
+        model: "~z-ai/glm-flash-latest"
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 75
+        retry_attempts: 2
+        extra_body:
+          reasoning: {effort: low, exclude: true}
+          provider: {allow_fallbacks: true}
+        extra_headers: *openrouter_headers
+
+populations:
+  - name: muse-rules-only
+    agents: [muse-rules-only, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+  - name: muse-strategy
+    agents: [muse-strategy, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+  - name: muse-assisted
+    agents: [muse-assisted, deepseek-v4-flash-latest, qwen3.7-flash, glm-flash-latest]
+
+evaluation:
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  belief_checkpoints: [0.0, 0.5]
+
+budget:
+  # 3 populations * 2 deals * 4 rotations * 16 decisions.
+  max_cost_usd: 1.0
+  max_calls: 384
+  max_games: 24

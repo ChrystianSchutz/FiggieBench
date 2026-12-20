@@ -1,0 +1,62 @@
+# Cheap diagnostic; preflight uses disjoint seeds and the same model settings.
+# The total $2.40 allowance includes preflight. Compare assisted in a separate run.
+name: openrouter-luna-assisted
+seed_start: 20261003
+deals: 10
+seat_rotation: true
+concurrency: 2
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - id: luna
+    type: llm
+    params:
+      track: assisted
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 8192
+      temperature: null
+      provider:
+        type: openrouter
+        model: openai/gpt-6-luna
+        api_key_env: OPENROUTER_API_KEY
+        base_url: https://openrouter.ai/api/v1
+        structured_output: json_schema
+        concurrency: 2
+        timeout_s: 120
+        retry_attempts: 2
+        retry_timeouts: false
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [openai], allow_fallbacks: false, require_parameters: true}
+  - {id: fundamentalist, type: fundamentalist}
+  - {id: seller, type: seller}
+  - {id: noise, type: noise}
+  - {id: spread, type: spread}
+  - {id: bottom_feeder, type: bottom_feeder}
+populations:
+  - name: naive
+    agents: [luna, fundamentalist, seller, noise]
+  - name: informed
+    agents: [luna, fundamentalist, spread, bottom_feeder]
+evaluation: {bootstrap_samples: 10000, confidence_level: 0.95}
+budget:
+  max_cost_usd: 2.4
+  max_call_cost_usd: 0.12
+  max_calls: 1300
+  max_consecutive_provider_failures: 3
+preflight:
+  enabled: true
+  seed_start: 20262003
+  deals: 3
+  max_cost_usd: 0.4
+  quality: {min_valid_call_rate: 0.95, min_calls_per_model: 100, max_p95_latency_ms: 90000}
+notes: >
+  Assisted-condition diagnostic of the corrected harness with GPT-6 Luna through OpenRouter's OpenAI
+  route. Ten independent deals, two opponent populations, four seat rotations.
+  Insufficient sample size for a public model-performance ranking.

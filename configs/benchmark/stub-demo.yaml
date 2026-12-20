@@ -1,0 +1,57 @@
+# The model path, end to end, without a model.
+#
+# The `stub` provider replays a fixed script of decisions instead of calling anyone, so
+# this run exercises everything the harness does around a model call -- prompt
+# construction, schema-constrained parsing, belief recording, illegal-action accounting,
+# cost telemetry, artefacts -- for free and in about a second:
+#
+#   uv run figgiebench run configs/benchmark/stub-demo.yaml -o results/stub-demo
+#
+# It is a plumbing demonstration, not a simulated player: the script repeats its last
+# entry once exhausted, so the "model" is a very stubborn one and its P&L means nothing.
+# To watch something actually think, point the provider block at a local server
+# (`type: openai_compatible`, `base_url: http://localhost:11434/v1`) or at a subscription
+# CLI (`type: subscription`), neither of which costs API credit.
+
+name: stub-demo
+seed_start: 1
+deals: 4
+seat_rotation: true
+concurrency: 1
+
+market:
+  scheduler: round_robin
+  max_decisions: 40
+  recent_events_window: 8
+
+agents:
+  - id: stub_model
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      provider:
+        type: stub
+        model: stub-model-v1
+        # Scripted decisions, in order. The last one repeats.
+        responses:
+          - '{"action": {"type": "bid", "suit": "hearts", "price": 6}, "belief": {"spades": 0.1, "clubs": 0.1, "hearts": 0.7, "diamonds": 0.1}}'
+          - '{"action": {"type": "buy", "suit": "hearts", "price": null}, "belief": {"spades": 0.1, "clubs": 0.1, "hearts": 0.7, "diamonds": 0.1}}'
+          - '{"action": {"type": "offer", "suit": "spades", "price": 9}, "belief": {"spades": 0.05, "clubs": 0.1, "hearts": 0.8, "diamonds": 0.05}}'
+          - '{"action": {"type": "pass", "suit": null, "price": null}, "belief": {"spades": 0.05, "clubs": 0.1, "hearts": 0.8, "diamonds": 0.05}}'
+
+  - id: fundamentalist
+    type: fundamentalist
+
+  - id: seller
+    type: seller
+
+  - id: noise
+    type: noise
+
+populations:
+  - name: demo
+    agents: [stub_model, fundamentalist, seller, noise]
+
+evaluation:
+  bootstrap_samples: 1000

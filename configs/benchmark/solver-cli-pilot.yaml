@@ -1,0 +1,54 @@
+# Freeze both models after the route check and run each one once per position.
+name: solver-cli-pilot
+seed_start: 58112300
+deals: 2
+seat_rotation: true
+concurrency: 3
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 15000
+  max_decisions: 16
+agents:
+  - id: sol
+    type: llm
+    params: &assisted
+      track: assisted
+      reasoning_effort: medium
+      belief_mode: always
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-6.2-sol
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 150
+        extra_args: [--disable, shell_tool, --disable, apps, --disable, multi_agent, -c, 'web_search="disabled"', -c, 'forced_login_method="chatgpt"']
+  - id: opus
+    type: llm
+    params:
+      <<: *assisted
+      provider:
+        type: subscription
+        backend: claude
+        model: claude-opus-5-5
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 150
+        extra_args: [--strict-mcp-config, --disable-slash-commands]
+  - id: solver
+    type: inventory_solver
+  - id: fundamentalist
+    type: fundamentalist
+populations:
+  - name: assisted-subscription
+    agents: [sol, opus, solver, fundamentalist]
+budget:
+  max_games: 8
+  max_calls: 65
+  max_consecutive_provider_failures: 1
+notes: >
+  Behavioral pilot. Eight rotated games on two new deals with 32 calls per model.
+  Report mean net chips, individual seed averages, legal actions, trades, latency,
+  failures, token counts, and subscription usage. Full-length algorithmic study uses
+  distinct settings. No cross-study ranks. Use PYTHON_DOTENV_DISABLED=1 and log in
+  with native CLI subscriptions. Both CLIs use their native output allowances.

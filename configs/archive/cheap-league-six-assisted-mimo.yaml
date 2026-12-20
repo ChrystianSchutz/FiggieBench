@@ -1,0 +1,423 @@
+name: cheap-league-six-assisted-v4-40
+seed_start: 20368040
+deals: 10
+seat_rotation: true
+concurrency: 16
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+- id: fundamentalist
+  type: fundamentalist
+- id: luna
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: openai/gpt-6-luna
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - openai
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.1
+            completion: 0.5
+    max_input_bytes: 50000
+- id: muse
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: meta/muse-spark-1.3-contributor
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - meta
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.1
+            completion: 0.2
+          data_collection: allow
+      retry_unavailable_models: true
+    max_input_bytes: 50000
+- id: deepseek
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 262144
+    temperature: null
+    provider:
+      type: openrouter
+      model: deepseek/deepseek-v4.1-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 2400
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - decart/fp4
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.09
+            completion: 0.18
+    max_input_bytes: 50000
+- id: glm
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: z-ai/glm-5.3-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_object
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+          effort: high
+        provider:
+          only:
+          - z-ai/fp8
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.15
+            completion: 0.5
+    max_input_bytes: 50000
+- id: mimo
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 131072
+    temperature: null
+    provider:
+      type: openrouter
+      model: xiaomi/mimo-v2.6-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 2400
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - xiaomi/fp8
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.14
+            completion: 0.28
+    max_input_bytes: 50000
+- id: jev
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    action_menu: market_grid_v2
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter_decisions
+      model: typesafe/jev-1.13
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api
+      structured_output: decisions
+      concurrency: 8
+      timeout_s: 60
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        provider:
+          only:
+          - typesafe
+          allow_fallbacks: false
+          max_price:
+            prompt: 0.042
+            completion: 0
+populations:
+- name: split-00-a
+  agents:
+  - fundamentalist
+  - luna
+  - muse
+  - deepseek
+  deal_indices:
+  - 0
+- name: split-00-b
+  agents:
+  - fundamentalist
+  - glm
+  - mimo
+  - jev
+  deal_indices:
+  - 0
+- name: split-01-a
+  agents:
+  - fundamentalist
+  - luna
+  - muse
+  - glm
+  deal_indices:
+  - 1
+- name: split-01-b
+  agents:
+  - fundamentalist
+  - deepseek
+  - mimo
+  - jev
+  deal_indices:
+  - 1
+- name: split-02-a
+  agents:
+  - fundamentalist
+  - luna
+  - muse
+  - mimo
+  deal_indices:
+  - 2
+- name: split-02-b
+  agents:
+  - fundamentalist
+  - deepseek
+  - glm
+  - jev
+  deal_indices:
+  - 2
+- name: split-03-a
+  agents:
+  - fundamentalist
+  - luna
+  - muse
+  - jev
+  deal_indices:
+  - 3
+- name: split-03-b
+  agents:
+  - fundamentalist
+  - deepseek
+  - glm
+  - mimo
+  deal_indices:
+  - 3
+- name: split-04-a
+  agents:
+  - fundamentalist
+  - luna
+  - deepseek
+  - glm
+  deal_indices:
+  - 4
+- name: split-04-b
+  agents:
+  - fundamentalist
+  - muse
+  - mimo
+  - jev
+  deal_indices:
+  - 4
+- name: split-05-a
+  agents:
+  - fundamentalist
+  - luna
+  - deepseek
+  - mimo
+  deal_indices:
+  - 5
+- name: split-05-b
+  agents:
+  - fundamentalist
+  - muse
+  - glm
+  - jev
+  deal_indices:
+  - 5
+- name: split-06-a
+  agents:
+  - fundamentalist
+  - luna
+  - deepseek
+  - jev
+  deal_indices:
+  - 6
+- name: split-06-b
+  agents:
+  - fundamentalist
+  - muse
+  - glm
+  - mimo
+  deal_indices:
+  - 6
+- name: split-07-a
+  agents:
+  - fundamentalist
+  - luna
+  - glm
+  - mimo
+  deal_indices:
+  - 7
+- name: split-07-b
+  agents:
+  - fundamentalist
+  - muse
+  - deepseek
+  - jev
+  deal_indices:
+  - 7
+- name: split-08-a
+  agents:
+  - fundamentalist
+  - luna
+  - glm
+  - jev
+  deal_indices:
+  - 8
+- name: split-08-b
+  agents:
+  - fundamentalist
+  - muse
+  - deepseek
+  - mimo
+  deal_indices:
+  - 8
+- name: split-09-a
+  agents:
+  - fundamentalist
+  - luna
+  - mimo
+  - jev
+  deal_indices:
+  - 9
+- name: split-09-b
+  agents:
+  - fundamentalist
+  - muse
+  - deepseek
+  - glm
+  deal_indices:
+  - 9
+budget:
+  max_cost_usd: 8.4
+  max_call_cost_usd: 0.12
+  max_calls: 10000
+  max_consecutive_provider_failures: 3
+preflight:
+  enabled: true
+  deals: 3
+  seed_start: 20368940
+  populations:
+  - split-00-a
+  - split-00-b
+  max_cost_usd: 3.0
+  concurrency: 8
+  max_projected_cost_usd: 8.1
+  projection_safety_factor: 1.5
+  quality:
+    min_valid_call_rate: 0.95
+    min_calls_per_model: 100
+    max_p95_latency_ms: 900000
+notes: 'Registered before any final game: Mercury Decide removed under the user''s
+  permission because the shared key''s free-model daily quota was exhausted. Mercury
+  2.5 chat had already been removed after upstream timeouts. Both qualifications/failures
+  remain in the audit; no paid Mercury replacement. Six exact qualified treatments:
+  Luna, Muse Contributor, DeepSeek V4.1 Flash, GLM 5.3 Flash, MiMo V2.6 Flash and
+  Jev 1.13. Same observation-only calculator; Jev uses market_grid_v2 with at most
+  26 legal options. Model-plus-scaffold comparison including pinned routes and quantization.
+  All ten complementary 3/3 splits of six models: one independent deal each, both
+  tables include the Bayesian bot, and all four seats are rotated. 10 independent
+  deal seeds, 80 tables, 40 seat games and 480 calls/model; every model pair shares
+  four independent deals (16 games), and each model meets the bot on all ten deals.
+  All qualifying phase charges and excluded failed-phase charges carry into the unchanged
+  $8.40 execution cap; previous $0.2871667798 known and $0.95 unknown reserves plus
+  $8.40 remain below the $10 first-stage allowance. Exact unchanged complete Luna
+  sample reused; DeepSeek/MiMo and GLM/Muse/Jev have independent replacement qualifications.
+  Never select by qualification profits. Source, prompts, dependencies, rules, market
+  and model settings must match. >=95% useful responses, no truncation or selected
+  unknown bills, p95 ceiling 900 seconds; final quality checked independently. Enabled
+  reasoning without numeric thinking caps: DeepSeek/MiMo full advertised output allowances
+  262144/131072 and 2400s deadlines; GLM high, other chats default enabled. Wall latency
+  separate from the virtual game clock. Profit primary, Elo-scaled Bradley-Terry secondary;
+  whole-deal bootstrap across both tables. Up to two receipt-verified resumptions
+  within the same dollar allowance and 10000-call cap, including archived failed calls.
+  Exploratory initial batch; a balanced extension can use ten new seeds. Expensive
+  models require a later funded bridge; no Sol or Claude calls.'

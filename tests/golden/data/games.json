@@ -1,0 +1,128 @@
+{
+  "seed_1042": {
+    "agents": [
+      "fundamentalist",
+      "bottom_feeder",
+      "noise",
+      "seller"
+    ],
+    "decisions": 200,
+    "goal_size": 10,
+    "goal_suit": "diamonds",
+    "outcomes": [
+      {
+        "final_cash": 272,
+        "final_wealth": 282,
+        "goal_cards": 1,
+        "net_profit": -68,
+        "player_id": "fundamentalist_0"
+      },
+      {
+        "final_cash": 306,
+        "final_wealth": 306,
+        "goal_cards": 0,
+        "net_profit": -44,
+        "player_id": "bottom_feeder_1"
+      },
+      {
+        "final_cash": 224,
+        "final_wealth": 384,
+        "goal_cards": 6,
+        "net_profit": 34,
+        "player_id": "noise_2"
+      },
+      {
+        "final_cash": 398,
+        "final_wealth": 428,
+        "goal_cards": 3,
+        "net_profit": 78,
+        "player_id": "seller_3"
+      }
+    ],
+    "trades": 15
+  },
+  "seed_7": {
+    "agents": [
+      "fundamentalist",
+      "spread",
+      "pickoff",
+      "tilt"
+    ],
+    "decisions": 200,
+    "goal_size": 10,
+    "goal_suit": "clubs",
+    "outcomes": [
+      {
+        "final_cash": 237,
+        "final_wealth": 377,
+        "goal_cards": 4,
+        "net_profit": 27,
+        "player_id": "fundamentalist_0"
+      },
+      {
+        "final_cash": 276,
+        "final_wealth": 306,
+        "goal_cards": 3,
+        "net_profit": -44,
+        "player_id": "spread_1"
+      },
+      {
+        "final_cash": 352,
+        "final_wealth": 382,
+        "goal_cards": 3,
+        "net_profit": 32,
+        "player_id": "pickoff_2"
+      },
+      {
+        "final_cash": 335,
+        "final_wealth": 335,
+        "goal_cards": 0,
+        "net_profit": -15,
+        "player_id": "tilt_3"
+      }
+    ],
+    "trades": 20
+  },
+  "seed_99": {
+    "agents": [
+      "random",
+      "hoarder",
+      "chartist",
+      "noise"
+    ],
+    "decisions": 200,
+    "goal_size": 10,
+    "goal_suit": "clubs",
+    "outcomes": [
+      {
+        "final_cash": 186,
+        "final_wealth": 216,
+        "goal_cards": 3,
+        "net_profit": -134,
+        "player_id": "random_0"
+      },
+      {
+        "final_cash": 266,
+        "final_wealth": 266,
+        "goal_cards": 0,
+        "net_profit": -84,
+        "player_id": "hoarder_1"
+      },
+      {
+        "final_cash": 520,
+        "final_wealth": 660,
+        "goal_cards": 4,
+        "net_profit": 310,
+        "player_id": "chartist_2"
+      },
+      {
+        "final_cash": 228,
+        "final_wealth": 258,
+        "goal_cards": 3,
+        "net_profit": -92,
+        "player_id": "noise_3"
+      }
+    ],
+    "trades": 23
+  }
+}

@@ -1,0 +1,24 @@
+# Four-seat local example: each policy holds every hand. No network calls.
+name: solver-showcase
+seed_start: 1591000
+deals: 8
+seat_rotation: true
+market:
+  scheduler: round_robin
+  max_decisions: 96
+  round_robin_interval_ms: 2500
+agents:
+  - id: inventory_taker
+    type: inventory_solver
+    params: {quote_weight: 0.0}
+  - id: adaptive_maker
+    type: adaptive
+    params: {flow_weight: 0.0}
+  - id: hybrid_maker
+    type: hybrid
+    params: {gate: online, flow_weight: 0.0}
+  - id: reference
+    type: fundamentalist
+populations:
+  - name: mixed
+    agents: [inventory_taker, adaptive_maker, hybrid_maker, reference]

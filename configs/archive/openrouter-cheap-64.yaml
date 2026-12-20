@@ -1,0 +1,118 @@
+# SUPERSEDED. Kept because `results/openrouter-cheap-64` was produced from it, and a
+# result whose config has quietly changed underneath it is not reproducible.
+#
+# Do not run this. Its 64 games printed zero trades: all four models here are reasoning
+# models, and a 500-token completion allowance with no reasoning control is spent
+# thinking, so 1,919 of 2,048 calls returned no answer at all. Use
+# `openrouter-reasoning-safe-64.yaml`, which caps reasoning explicitly and drops the
+# two seats that failed their preflight gate.
+#
+# Four inexpensive OpenRouter models over 16 paired deals / 64 seat-rotated games.
+# This is a reliability-aware pilot, not a publication-sized benchmark.
+
+name: openrouter-cheap-64
+seed_start: 20260905
+deals: 16
+seat_rotation: true
+concurrency: 32
+
+notes: >
+  A 64-game pilot comparing four inexpensive OpenRouter models. Actual provider costs,
+  token usage, retries, latency, malformed responses and transport/provider failures are
+  retained per decision. The run has hard call, game and spend limits.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 32
+  recent_events_window: 8
+
+agents:
+  - id: muse-spark-1.3-contributor
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 500
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: gemini-3.8-flash
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 500
+      provider:
+        type: openrouter
+        model: google/gemini-3.8-flash
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: mercury-2.5-preview
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 500
+      provider:
+        type: openrouter
+        model: inception/mercury-2.5-preview
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: glm-flash-latest
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 500
+      provider:
+        type: openrouter
+        model: "~z-ai/glm-flash-latest"
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 180
+        retry_attempts: 4
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+populations:
+  - name: cheap-models
+    agents:
+      - muse-spark-1.3-contributor
+      - gemini-3.8-flash
+      - mercury-2.5-preview
+      - glm-flash-latest
+
+evaluation:
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+
+budget:
+  max_cost_usd: 5.0
+  max_calls: 2048
+  max_games: 64

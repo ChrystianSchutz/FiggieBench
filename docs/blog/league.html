@@ -1,0 +1,817 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six cheap models, one honest budget · FiggieBench</title><style>
+:root{--paper:#f2f1ed;--ink:#181b20;--muted:#64717c;--panel:#fff;--line:#dde2e5;--blue:#145fd1;--teal:#087e82;--coral:#d36148;--navy:#132638;--gold:#e9b967;--wash:#e9eff6;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 'Segoe UI',system-ui,sans-serif}a{color:var(--blue);text-underline-offset:4px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:4px}header{border-bottom:1px solid var(--line);padding:19px max(24px,calc((100vw - 1140px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}header a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.03em}.brand i{display:inline-block;background:var(--blue);width:12px;height:12px;margin-right:10px;border-radius:3px}.meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}main{max-width:1140px;margin:auto;padding:66px 26px 90px}.eyebrow{color:var(--teal);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}.hero-title{font:normal clamp(42px,6.7vw,86px)/1.06 var(--serif);letter-spacing:-.047em;max-width:950px;margin:22px 0}.hero-title em{color:var(--blue)}.dek{font-size:22px;line-height:1.55;max-width:760px;color:#445363}.byline{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:25px 0}.badge{padding:3px 10px;border-radius:20px;border:1px solid var(--line);font-size:12px;background:var(--panel)}.hero{background:var(--navy);color:#fff;border-radius:24px;overflow:hidden;margin:42px 0 28px;position:relative}.hero-inner{padding:38px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}.hero h2{font:normal 37px/1.2 var(--serif);letter-spacing:-.02em;margin:14px 0}.hero p{font-size:15px;color:#b9cbd9;max-width:460px}.hero .eyebrow{color:var(--gold)}.hero-foot{border-top:1px solid #ffffff20;padding:17px 38px;font-size:12px;color:#a8becd;display:flex;gap:24px;flex-wrap:wrap}.hero svg{width:100%;height:auto}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);margin:28px 0 52px}.stat{background:var(--panel);padding:22px 24px}.stat strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}.prose{max-width:740px;margin:38px auto}.prose p{margin:20px 0}.prose h2{font:normal 36px/1.2 var(--serif);letter-spacing:-.025em;margin:68px 0 24px}.lead{font-size:21px;color:#364351}.callout{border-left:3px solid var(--blue);padding:2px 22px;margin:30px 0;background:linear-gradient(90deg,#145fd108,transparent)}.callout p{font-size:19px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;margin:36px 0;overflow:hidden;box-shadow:0 7px 24px #17263904}.fig-head{padding:25px 28px 8px;display:flex;justify-content:space-between;gap:25px;align-items:flex-start}.figure-no{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.12em;text-transform:uppercase}.fig-title{font-size:21px;font-weight:650;line-height:1.3;margin:7px 0}.fig-sub{font-size:14px;line-height:1.5;color:var(--muted);max-width:680px}.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.seg{display:inline-flex;padding:3px;background:var(--wash);border-radius:9px;gap:2px}.seg button{font-size:12px;line-height:1.4;background:transparent;border:0;color:var(--muted);padding:8px 11px;border-radius:6px;white-space:nowrap}.seg button[aria-pressed="true"]{background:var(--panel);color:var(--blue);box-shadow:0 1px 4px #00000012}.chart{padding:16px 20px 0;min-height:100px}.chart svg{width:100%;height:auto;display:block}.chart text{font-family:'Segoe UI',system-ui,sans-serif}.caption{padding:16px 28px 21px;font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin-top:18px}.legend{font-size:12px;padding:5px 28px 15px;display:flex;gap:20px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split .panel{margin:12px 0}.reading{font-size:13px;background:var(--wash);border-radius:9px;padding:13px 17px;margin:10px 28px 20px;color:#44586e}.small{font-size:13px;color:var(--muted)}.table-wrap{overflow-x:auto;margin:14px 28px 25px}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted)}.hand{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 28px}.suit-card{border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:center;background:var(--paper)}.suit-card span{font-size:30px}.suit-card input{width:58px;display:block;margin:8px auto;border:1px solid var(--line);border-radius:5px;padding:3px;text-align:center;background:var(--panel);color:var(--ink)}.red{color:var(--coral)}.presets{margin:0 28px;display:flex;gap:9px;flex-wrap:wrap}.presets button{font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;color:var(--blue)}.calc{padding:0 28px 24px}.calc label{font-size:14px;display:block;margin:15px 0 5px}.calc input[type=range]{width:100%;accent-color:var(--blue)}.calc output{font-weight:650;color:var(--blue)}.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.step{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}.step b{font-size:12px;color:var(--teal)}.step h3{margin:10px 0;font-size:20px}.step p{font-size:13px;color:var(--muted)}.sources{font-size:14px}.sources li{margin:14px 0}footer{border-top:1px solid var(--line);max-width:1088px;margin:0 auto;padding:26px 0 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px}.replay-controls{padding:15px 28px;display:flex;align-items:center;gap:14px}.replay-controls input{flex:1;accent-color:var(--blue)}.replay-controls output{font-size:12px;min-width:125px}.chart-tooltip{position:fixed;background:var(--navy);color:white;border-radius:8px;padding:10px 14px;font-size:12px;max-width:280px;z-index:100;pointer-events:none;display:none;box-shadow:0 5px 20px #0002}.prose code{font-size:13px;background:var(--wash);padding:2px 5px;border-radius:4px}details{font-size:13px;margin:20px 28px}summary{cursor:pointer;color:var(--blue)}.screen-only{display:block}
+@media(max-width:760px){main{padding:38px 16px 60px}.hero-inner{grid-template-columns:1fr;padding:26px;gap:12px}.hero h2{font-size:30px}.hero svg{max-width:440px;margin:auto}.hero-foot{padding:16px 26px}.stats{grid-template-columns:1fr 1fr}.stat{padding:16px 18px}.stat strong{font-size:28px}.dek{font-size:19px}.split{grid-template-columns:1fr;gap:8px}.fig-head{padding:21px 18px 8px;flex-direction:column;gap:7px}.fig-title{font-size:19px}.chart{padding:10px 7px 0}.caption{padding:14px 18px}.legend{padding:5px 18px 12px;gap:12px}.reading{margin:10px 18px 18px}.plan{grid-template-columns:1fr}.prose h2{font-size:29px;margin-top:48px}.hand{gap:8px;margin:18px}.suit-card{padding:9px 5px}.table-wrap{margin:10px 18px 20px}header{padding:16px}.meta{font-size:10px}footer{margin:0 16px;flex-direction:column}.hero-title{font-size:47px}.controls{margin-top:0}.replay-controls{padding:12px 18px;gap:8px}.replay-controls output{min-width:85px;font-size:10px}}
+@media(prefers-color-scheme:dark){:root{--paper:#111820;--ink:#e7edf3;--muted:#a0b0bd;--panel:#19232e;--line:#2f3c49;--wash:#263342;--blue:#80b3ff;--teal:#6bd1c5;--coral:#f29a82}.dek,.lead{color:#bbc8d4}.reading{color:#d3deea}.hero{background:#0b2338}.suit-card{background:#14202b}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media screen and (max-width:760px){.chart{overflow-x:auto;scrollbar-width:thin}.chart svg{min-width:760px}.split .chart svg{min-width:420px}.chart::after{content:'Swipe chart ↔';display:block;position:sticky;left:0;width:max-content;font-size:11px;color:var(--muted);padding:9px 12px}.hero svg{min-width:0}}
+@media print{header,.controls,.presets,.replay-controls,.screen-only{display:none}.panel{break-inside:avoid;box-shadow:none}main{padding:0}.hero{color:#181b20;background:#eee}.hero p{color:#555}}
+
+.league{max-width:1100px;margin:0 auto;padding:40px 20px}h1{font-size:clamp(36px,6vw,72px)}
+.notice{padding:18px;border-left:3px solid var(--coral);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:12px;text-align:left;
+border-bottom:1px solid var(--line)}figure img{width:100%;height:auto}
+</style><body><main class="league"><p class="eyebrow">FIGGIEBENCH / Route and quality diagnostics</p>
+<h1>Six cheap models.<br>One honest budget.</h1>
+<p>Model price lists quote tokens. This experiment measures playable decisions, game
+profit and the total cost of reaching a trustworthy comparison.</p>
+<p><a href="figgiebench.html">← Earlier Luna field report</a> ·
+<a href="../cheap-league.md">Registered league design</a> ·
+<a href="league-data.json">Curated evidence</a></p>
+<div class="notice"><strong>Recorded call charges: $0.165507.</strong>
+First-league allowance: $10 including route diagnostics. 5 calls still have unknown charges; this is a known subtotal.
+Conservative unknown-charge reserve: $0.50.<br>
+Measured charges come from saved experiment calls; unknown bills remain reserved.</div>
+<h2>The schedule buys comparisons, not just games</h2>
+<p>The registered target is 80 seat games/model,
+across 20 independently
+dealt seeds. Two tables per seed contain three models and one Bayesian bot; four rotations
+put each model in each hand. Every pair shares eight seeds.
+This is 160 table games and
+5,760 final calls. Preflight is separate and still costs money.</p>
+<figure class="panel"><img src="assets/league-coverage.svg" alt="Planned pairwise independent
+deal coverage heatmap"><figcaption>Planned coverage, not completed matches. Four rotations
+do not create four independent deals.
+Diagonal: 20 seeds/model.</figcaption></figure>
+<p class='notice'>No admitted final ranking is available. Diagnostic costs do not establish model skill. An unplayed Sol has no measured rating.</p>
+<h2>What did a decision and a game actually cost?</h2>
+<p>One 12-call seat-game means one model's contribution. A three-model table costs the
+sum of its three seats. The rows retain refusals, failed preflights and smoke tests:
+four starting-position calls are a route check, not a representative league mean.</p>
+<p>Zero-cost refusals generated no playable answer. Costs from incomplete experiments
+are standardized equivalents, not bills for completed full games. Unknown charges
+prevent complete mean prices. Per usable answer divides all charges by usable decisions.</p>
+<div class="seg" role="group" aria-label="Cost unit"><button data-unit="1"
+aria-pressed="true">One call</button>
+<button data-unit="12" aria-pressed="false">12-call game</button>
+<button data-unit="1200" aria-pressed="false">100 games</button></div>
+<div id="cost-chart" class="chart"></div>
+<figure class="panel"><img src="assets/league-cost.svg" alt="Observed standardized
+seat-game prices with provider routes and sample sizes"><figcaption>Measured means at
+the listed sample sizes; future games can reason longer. Thinking is billed as output,
+including when its text is excluded.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Pinned route</th><th>Sample</th>
+<th>Usable / calls</th><th>USD/call</th><th>USD/usable answer</th>
+<th>USD/12-call equivalent</th><th>p95</th></tr></thead>
+<tbody><tr><td>GPT-6 Luna</td><td>openai</td><td>_league-20261004/alternate-smoke</td><td>4/4</td><td>$0.001003</td><td>$0.001003</td><td>$0.012033</td><td>21.1s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>_league-20261004/alternate-smoke</td><td>4/4</td><td>$0.001512</td><td>$0.001512</td><td>$0.018145</td><td>152.7s</td></tr><tr><td>GLM 5.3 Flash</td><td>friendli</td><td>_league-20261004/alternate-smoke</td><td>4/4</td><td>$0.004369</td><td>$0.004369</td><td>$0.052423</td><td>178.3s</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>league-six-100/preflight</td><td>0/6</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>1.2s</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>league-six-100/preflight</td><td>0/4</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>1.2s</td></tr><tr><td>Muse Contributor</td><td>meta</td><td>league-six-100/preflight</td><td>0/5</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>1.2s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>deepinfra/fp8</td><td>league-six-100/preflight</td><td>0/2</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>0.8s</td></tr><tr><td>GLM 5.3 Flash</td><td>deepinfra/fp4</td><td>league-six-100/preflight</td><td>0/1</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>0.7s</td></tr><tr><td>MiMo 2.6 Flash</td><td>xiaomi/fp8</td><td>league-six-100/preflight</td><td>0/1</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>0.7s</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>league-six-100-v2/preflight</td><td>15/15</td><td>$0.000865</td><td>$0.000865</td><td>$0.010386</td><td>24.6s</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>league-six-100-v2/preflight</td><td>15/15</td><td>$0.000451</td><td>$0.000451</td><td>$0.005417</td><td>8.6s</td></tr><tr><td>Muse Contributor</td><td>meta</td><td>league-six-100-v2/preflight</td><td>16/16</td><td>$0.000774</td><td>$0.000774</td><td>$0.009282</td><td>69.5s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>deepinfra/fp8</td><td>league-six-100-v2/preflight</td><td>4/4</td><td>$0.004025</td><td>$0.004025</td><td>$0.048306</td><td>84.8s</td></tr><tr><td>GLM 5.3 Flash</td><td>deepinfra/fp4</td><td>league-six-100-v2/preflight</td><td>0/3</td><td>$0.000000</td><td>unknown/n.a.</td><td>$0.000000</td><td>2.1s</td></tr><tr><td>MiMo 2.6 Flash</td><td>xiaomi/fp8</td><td>league-six-100-v2/preflight</td><td>2/2</td><td>$0.000500</td><td>$0.000500</td><td>$0.005994</td><td>20.7s</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>league-six-100-v3/preflight</td><td>27/27</td><td>$0.000716</td><td>$0.000716</td><td>$0.008592</td><td>24.3s</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>league-six-100-v3/preflight</td><td>25/29</td><td>unknown</td><td>unknown/n.a.</td><td>unknown</td><td>120.3s</td></tr><tr><td>Muse Contributor</td><td>meta</td><td>league-six-100-v3/preflight</td><td>31/31</td><td>$0.000717</td><td>$0.000717</td><td>$0.008604</td><td>65.5s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>league-six-100-v3/preflight</td><td>4/4</td><td>$0.001193</td><td>$0.001193</td><td>$0.014319</td><td>94.5s</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>league-six-100-v3/preflight</td><td>3/4</td><td>$0.002947</td><td>$0.003929</td><td>$0.035361</td><td>225.3s</td></tr><tr><td>MiMo 2.6 Flash</td><td>xiaomi/fp8</td><td>league-six-100-v3/preflight</td><td>4/4</td><td>$0.001041</td><td>$0.001041</td><td>$0.012488</td><td>48.9s</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>league-six-80/preflight</td><td>4/4</td><td>$0.000734</td><td>$0.000734</td><td>$0.008814</td><td>15.4s</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>league-six-80/preflight</td><td>2/3</td><td>unknown</td><td>unknown/n.a.</td><td>unknown</td><td>109.3s</td></tr><tr><td>Muse Contributor</td><td>meta</td><td>league-six-80/preflight</td><td>4/5</td><td>$0.000606</td><td>$0.000757</td><td>$0.007269</td><td>52.4s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>league-six-80/preflight</td><td>2/2</td><td>$0.002195</td><td>$0.002195</td><td>$0.026340</td><td>195.7s</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>league-six-80/preflight</td><td>1/1</td><td>$0.001042</td><td>$0.001042</td><td>$0.012508</td><td>15.3s</td></tr><tr><td>MiMo 2.6 Flash</td><td>xiaomi/fp8</td><td>league-six-80/preflight</td><td>1/1</td><td>$0.002862</td><td>$0.002862</td><td>$0.034345</td><td>150.1s</td></tr></tbody></table></div>
+<h2>Thinking and transport are part of the treatment</h2>
+<p>The final attempted preflight also stopped: Meta returned model_not_found for one
+Muse request and Mercury returned a 504 gateway error with no verified charge.
+Five Mercury receipt lookups returned 404. A missing receipt is not a zero-cost proof.
+No final league games started, so this report shows diagnostics and planned coverage,
+not an Elo leaderboard. Paid repetitions stop until the route/billing issues are resolved.</p>
+<p>A useful cost safeguard is OpenRouter's automatic
+<a href="https://openrouter.ai/docs/guides/features/zero-completion-insurance">Zero Completion
+Insurance</a>.
+Its documented conditions include zero completion tokens with a blank finish reason,
+or an error finish reason; qualifying inference token charges are waived.
+Auxiliary services can still cost money. This benchmark uses none of those services.
+The policy does not prove that an individual missing receipt qualified:
+we retain unknown charges until an authenticated receipt or activity record confirms them.</p>
+<p>The initial GLM DeepInfra route refused requests upstream. The tiny Friendli test
+worked but thought longer and cost more than the earlier routed GLM pilot.
+The default GLM catalog effort is max, unlike the older successful high-effort pilot;
+the revised profile explicitly uses high with a large output allowance.
+DeepSeek V4.1 also incurred much more reasoning than the older Together route that
+reported zero reasoning tokens. Neither old prices nor zero-reasoning telemetry can
+be transferred to a new model version or provider. These different samples cannot
+isolate a causal effect of quantization or reasoning.</p>
+<h2>Why an Elo number needs opponents and uncertainty</h2>
+<p>Our secondary rating fits Bradley-Terry to within-game profit ordering, uses the
+400-point Elo scale and fixes the free Bayesian bot at 1,000. Shared deal seeds are
+bootstrapped together. We keep direct profit comparisons and pair coverage because
+multiplayer strategy can be nontransitive: A can beat B, B beat C, and C beat A.</p>
+<p>That limitation is a research topic, not an excuse to spend more. Microsoft's
+<a href="https://www.microsoft.com/en-us/research/project/trueskill-ranking-system/">TrueSkill</a>
+explicitly models multiplayer results and skill uncertainty.
+<a href="https://arxiv.org/abs/1903.01373">Alpha-Rank</a> addresses multi-agent ranking
+with nontransitive interactions. We do not implement either as a substitute for
+missing games. A scalar Elo-style league is an exploratory view of this schedule.</p>
+<h2>A small bridge to expensive models</h2>
+<p>Add Sol at the same market settings against the bot and two declared cheap bridge
+models. Ten to fifteen new independent deals, fully rotated, give 40-60 Sol games
+before deciding whether a larger comparison is worth its price. Preflight measures
+Sol's bill first; existing cheap games remain usable as their own phase. No indirect
+rating can establish an unplayed direct match. The campaign ceiling stays $50;
+$100 requires a separate decision after a meaningful result.</p>
+<p>Raw answers, prompts, local paths and account identifiers are excluded from this
+public snapshot. Source commits, config hashes, call counts and journal hashes retain
+the evidence trail. <a href="../../RESEARCH.md">Study overview</a>.</p>
+</main><script id="league-evidence" type="application/json">{
+  "names": [
+    "luna",
+    "mercury",
+    "muse",
+    "deepseek",
+    "glm",
+    "mimo"
+  ],
+  "coverage": [
+    [
+      20,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      20,
+      8,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      20,
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      20,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      8,
+      20,
+      8
+    ],
+    [
+      8,
+      8,
+      8,
+      8,
+      8,
+      20
+    ]
+  ],
+  "experiments": [
+    {
+      "name": "alternate-route-smoke",
+      "id": "_league-20261004/alternate-smoke",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "5ae13797f2e98b0e7e3ec5b2876d4cc086b35bf900c3b4cc684597105ab65d0d",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.004010985,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00100274625,
+          "usd_per_12_call_seat_game": 0.012032955,
+          "mean_output_tokens": 1869.5,
+          "mean_reasoning_tokens": 1810.75,
+          "p95_seconds": 21.10130852999864,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00604818,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.001512045,
+          "usd_per_12_call_seat_game": 0.01814454,
+          "mean_output_tokens": 7439.5,
+          "mean_reasoning_tokens": 5952.75,
+          "p95_seconds": 152.69436217500476,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "friendli"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.01747425,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0043685625,
+          "usd_per_12_call_seat_game": 0.052422750000000004,
+          "mean_output_tokens": 8283.75,
+          "mean_reasoning_tokens": 6494.0,
+          "p95_seconds": 178.31092800499172,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ],
+      "journal_sha256": "12b49ea3f46354fcffbcbe1b7437c15a2aee263c2da3e81acd8e14e4103765f4",
+      "void_games": 0,
+      "completed_games": 4,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "951204d9affa0156d223f8e743e29a21b50516e4",
+      "git_dirty": false,
+      "config_hash": "aa45332b8d63f1a4a9f83dfaa7d41f9b299ec175359d7ff2caf494dcc6c4c1a7",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 6,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.2059540250338614,
+          "outcomes": {
+            "provider_error": 6
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 4,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.183691860010731,
+          "outcomes": {
+            "provider_error": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 5,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.1805752400076017,
+          "outcomes": {
+            "provider_error": 5
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "calls": 2,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.766323085030308,
+          "outcomes": {
+            "provider_error": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7366994000039995,
+          "outcomes": {
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7307861999724992,
+          "outcomes": {
+            "provider_error": 1
+          }
+        }
+      ],
+      "journal_sha256": "c6acab4d39433b49b8d3d87f41d55bfb127917a3b57eaef358162cccdb9b9fc7",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v2/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "e2bf47502ce3834883b58c0fc73966c0673c453e80c3b6fe1cf66a7009dea15d",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.012982025,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0008654683333333333,
+          "usd_per_12_call_seat_game": 0.010385619999999998,
+          "mean_output_tokens": 1553.3333333333333,
+          "mean_reasoning_tokens": 1500.5333333333333,
+          "p95_seconds": 24.57650939996818,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.00677077,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00045138466666666663,
+          "usd_per_12_call_seat_game": 0.005416615999999999,
+          "mean_output_tokens": 2573.0,
+          "mean_reasoning_tokens": 2489.0666666666666,
+          "p95_seconds": 8.581982099992455,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 16,
+          "usable": 16,
+          "known_cost_usd": 0.012376326,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.000773520375,
+          "usd_per_12_call_seat_game": 0.0092822445,
+          "mean_output_tokens": 2986.0625,
+          "mean_reasoning_tokens": 2924.75,
+          "p95_seconds": 69.47533277502225,
+          "outcomes": {
+            "ok": 16
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0161018816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0040254704,
+          "usd_per_12_call_seat_game": 0.0483056448,
+          "mean_output_tokens": 9235.0,
+          "mean_reasoning_tokens": 9149.75,
+          "p95_seconds": 84.80164375001331,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "calls": 3,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_12_call_seat_game": 0.0,
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 2.116521550016478,
+          "outcomes": {
+            "rate_limited": 3
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00099904,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00049952,
+          "usd_per_12_call_seat_game": 0.0059942400000000005,
+          "mean_output_tokens": 1024.0,
+          "mean_reasoning_tokens": 972.0,
+          "p95_seconds": 20.67870363499096,
+          "outcomes": {
+            "ok": 2
+          }
+        }
+      ],
+      "journal_sha256": "2ad001273b761edbf2f3fe9e515606769b4b16cbd8ccb9ba6cb2b2a800ee3c01",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v3/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "6aa5df73bf03c7a54773837cdfeb772da8e62418",
+      "git_dirty": false,
+      "config_hash": "c201266ec9e762983f0e53fcc0609c8fc2c6967e4fa0a4ece6d467ca3547e1b1",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 27,
+          "usable": 27,
+          "known_cost_usd": 0.019331675,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007159879629629629,
+          "usd_per_12_call_seat_game": 0.008591855555555555,
+          "mean_output_tokens": 1307.2592592592594,
+          "mean_reasoning_tokens": 1266.4814814814815,
+          "p95_seconds": 24.32975878002471,
+          "outcomes": {
+            "ok": 27
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 29,
+          "usable": 25,
+          "known_cost_usd": 0.011268828,
+          "unknown_cost_calls": 4,
+          "usd_per_call": null,
+          "usd_per_12_call_seat_game": null,
+          "mean_output_tokens": 2212.6206896551726,
+          "mean_reasoning_tokens": 2148.9310344827586,
+          "p95_seconds": 120.26476319999202,
+          "outcomes": {
+            "ok": 25,
+            "malformed_json": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 31,
+          "usable": 31,
+          "known_cost_usd": 0.022226304,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007169775483870967,
+          "usd_per_12_call_seat_game": 0.00860373058064516,
+          "mean_output_tokens": 2739.7741935483873,
+          "mean_reasoning_tokens": 2693.032258064516,
+          "p95_seconds": 65.52714754999033,
+          "outcomes": {
+            "ok": 31
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00477288,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00119322,
+          "usd_per_12_call_seat_game": 0.01431864,
+          "mean_output_tokens": 5681.25,
+          "mean_reasoning_tokens": 4890.25,
+          "p95_seconds": 94.5499021800031,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "calls": 4,
+          "usable": 3,
+          "known_cost_usd": 0.01178702,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002946755,
+          "usd_per_12_call_seat_game": 0.03536106,
+          "mean_output_tokens": 5543.5,
+          "mean_reasoning_tokens": 5483.75,
+          "p95_seconds": 225.34646545002465,
+          "outcomes": {
+            "ok": 3,
+            "timeout": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0041625416,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0010406354,
+          "usd_per_12_call_seat_game": 0.0124876248,
+          "mean_output_tokens": 3121.0,
+          "mean_reasoning_tokens": 3058.5,
+          "p95_seconds": 48.89212970999942,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ],
+      "journal_sha256": "2b9409b282edc19b51f6fc727322da58b9f14de5d61407227c8d0df93cc2ccd7",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    },
+    {
+      "name": "cheap-league-six-80-preflight",
+      "id": "league-six-80/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "40a82becdc8689302a0d5b8ae0399d68b0773390",
+      "git_dirty": false,
+      "config_hash": "ef7a70837002b85ed611c16689794edecfb9e2693456b1aed8236f511ab980b1",
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00293785,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007344625,
+          "usd_per_12_call_seat_game": 0.00881355,
+          "mean_output_tokens": 1434.75,
+          "mean_reasoning_tokens": 1376.0,
+          "p95_seconds": 15.365613225003472,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "calls": 3,
+          "usable": 2,
+          "known_cost_usd": 0.00093302,
+          "unknown_cost_calls": 1,
+          "usd_per_call": null,
+          "usd_per_12_call_seat_game": null,
+          "mean_output_tokens": 1786.0,
+          "mean_reasoning_tokens": 1721.0,
+          "p95_seconds": 109.28318102002376,
+          "outcomes": {
+            "ok": 2,
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "calls": 5,
+          "usable": 4,
+          "known_cost_usd": 0.0030285999999999998,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006057199999999999,
+          "usd_per_12_call_seat_game": 0.007268639999999999,
+          "mean_output_tokens": 2322.4,
+          "mean_reasoning_tokens": 2265.8,
+          "p95_seconds": 52.37427647999721,
+          "outcomes": {
+            "ok": 4,
+            "unavailable_model": 1
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00438993,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002194965,
+          "usd_per_12_call_seat_game": 0.02633958,
+          "mean_output_tokens": 11240.0,
+          "mean_reasoning_tokens": 9094.0,
+          "p95_seconds": 195.71347997001138,
+          "outcomes": {
+            "ok": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.00104232,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00104232,
+          "usd_per_12_call_seat_game": 0.01250784,
+          "mean_output_tokens": 1635.0,
+          "mean_reasoning_tokens": 1565.0,
+          "p95_seconds": 15.308303300000262,
+          "outcomes": {
+            "ok": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo 2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.0028620816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0028620816,
+          "usd_per_12_call_seat_game": 0.0343449792,
+          "mean_output_tokens": 10183.0,
+          "mean_reasoning_tokens": 10127.0,
+          "p95_seconds": 150.05002379999496,
+          "outcomes": {
+            "ok": 1
+          }
+        }
+      ],
+      "journal_sha256": "7991bcd2877a03e746f044f121deac60a427d0a7b70076701bf8457d644e3f6c",
+      "void_games": 16,
+      "completed_games": 16,
+      "call_reservation_usd": 0.1
+    }
+  ],
+  "coverage_is_planned": true,
+  "budget_allowance_usd": 10,
+  "known_call_cost_usd": 0.1655065078,
+  "unknown_cost_calls": 5,
+  "unknown_cost_reserved_usd": 0.5,
+  "primary_metric": "seat-rotated mean chip profit; ratings secondary",
+  "design": {
+    "independent_deals": 20,
+    "table_games": 160,
+    "seat_games_per_model": 80,
+    "final_calls": 5760
+  },
+  "source_config_hash": "6e6b0743b5f942648aa4917757e712c38d707878c751aef2d0968546c4a039d8",
+  "quality_passed": false,
+  "quality": null,
+  "summary": null,
+  "ratings": null
+}</script>
+<script>
+const D=JSON.parse(document.getElementById('league-evidence').textContent);
+const entities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>entities[c]);
+const rows=D.experiments.flatMap(e=>e.models.map(m=>({...m,sample:e.id})))
+ .filter(m=>m.usd_per_call!==null&&m.calls>=4&&m.usd_per_call>0);
+function draw(unit){const max=Math.max(.000001,...rows.map(m=>m.usd_per_call*unit));
+ document.getElementById('cost-chart').innerHTML='<svg viewBox="0 0 900 '+(rows.length*48+30)+
+ '" role="img" aria-label="Cost per selected unit">'+rows.map((m,i)=>
+ '<text x="0" y="'+(i*48+25)+'" fill="#c3d2e7" font-size="12">'+esc(m.label+' · '+m.route+
+ ' · n='+m.calls)+'</text><rect x="320" y="'+(i*48+9)+'" height="24" width="'+
+ (m.usd_per_call*unit/max*410)+'" rx="4" fill="#82baff"/><text x="'+
+ (330+m.usd_per_call*unit/max*410)+'" y="'+(i*48+26)+'" fill="#f1f5fa" font-size="13">$'+
+ (m.usd_per_call*unit).toFixed(6)+'</text>').join('')+'</svg>';}
+document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('[data-unit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+draw(Number(b.dataset.unit));}));draw(1);
+</script></body></html>

@@ -1,0 +1,421 @@
+name: cheap-league-seven-assisted-v3-56
+seed_start: 20365040
+deals: 14
+seat_rotation: true
+concurrency: 16
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+- id: fundamentalist
+  type: fundamentalist
+- id: luna
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: openai/gpt-6-luna
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - openai
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.1
+            completion: 0.5
+    max_input_bytes: 50000
+- id: mercury_decide
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints: &id001
+    - 0.0
+    - 0.5
+    event_window: 8
+    action_menu: market_grid_v2
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter_decisions
+      model: inception/mercury-decide:free
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api
+      structured_output: decisions
+      concurrency: 8
+      timeout_s: 60
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        provider:
+          only:
+          - inception
+          allow_fallbacks: false
+          max_price:
+            prompt: 0
+            completion: 0
+      min_interval_s: 3.1
+- id: muse
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: meta/muse-spark-1.3-contributor
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - meta
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.1
+            completion: 0.2
+          data_collection: allow
+      retry_unavailable_models: true
+    max_input_bytes: 50000
+- id: deepseek
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 262144
+    temperature: null
+    provider:
+      type: openrouter
+      model: deepseek/deepseek-v4.1-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 2400
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - decart/fp4
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.09
+            completion: 0.18
+    max_input_bytes: 50000
+- id: glm
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter
+      model: z-ai/glm-5.3-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_object
+      concurrency: 8
+      timeout_s: 600
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+          effort: high
+        provider:
+          only:
+          - z-ai/fp8
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.15
+            completion: 0.5
+    max_input_bytes: 50000
+- id: mimo
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints:
+    - 0.0
+    - 0.5
+    event_window: 8
+    max_output_tokens: 131072
+    temperature: null
+    provider:
+      type: openrouter
+      model: xiaomi/mimo-v2.6-flash
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+      structured_output: json_schema
+      concurrency: 8
+      timeout_s: 2400
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        reasoning:
+          enabled: true
+          exclude: true
+        provider:
+          only:
+          - xiaomi/fp8
+          allow_fallbacks: false
+          require_parameters: true
+          max_price:
+            prompt: 0.14
+            completion: 0.28
+    max_input_bytes: 50000
+- id: jev
+  type: llm
+  params:
+    track: assisted
+    belief_mode: checkpoints
+    belief_checkpoints: *id001
+    event_window: 8
+    action_menu: market_grid_v2
+    max_output_tokens: 32768
+    temperature: null
+    provider:
+      type: openrouter_decisions
+      model: typesafe/jev-1.13
+      api_key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api
+      structured_output: decisions
+      concurrency: 8
+      timeout_s: 60
+      retry_attempts: 1
+      retry_timeouts: false
+      extra_body:
+        provider:
+          only:
+          - typesafe
+          allow_fallbacks: false
+          max_price:
+            prompt: 0.042
+            completion: 0
+populations:
+- name: split-00-a
+  agents:
+  - fundamentalist
+  - luna
+  - mercury_decide
+  - deepseek
+  deal_indices:
+  - 0
+  - 1
+- name: split-00-b
+  agents:
+  - muse
+  - glm
+  - mimo
+  - jev
+  deal_indices:
+  - 0
+  - 1
+- name: split-01-a
+  agents:
+  - fundamentalist
+  - mercury_decide
+  - muse
+  - glm
+  deal_indices:
+  - 2
+  - 3
+- name: split-01-b
+  agents:
+  - luna
+  - deepseek
+  - mimo
+  - jev
+  deal_indices:
+  - 2
+  - 3
+- name: split-02-a
+  agents:
+  - fundamentalist
+  - muse
+  - deepseek
+  - mimo
+  deal_indices:
+  - 4
+  - 5
+- name: split-02-b
+  agents:
+  - luna
+  - mercury_decide
+  - glm
+  - jev
+  deal_indices:
+  - 4
+  - 5
+- name: split-03-a
+  agents:
+  - fundamentalist
+  - deepseek
+  - glm
+  - jev
+  deal_indices:
+  - 6
+  - 7
+- name: split-03-b
+  agents:
+  - luna
+  - mercury_decide
+  - muse
+  - mimo
+  deal_indices:
+  - 6
+  - 7
+- name: split-04-a
+  agents:
+  - fundamentalist
+  - glm
+  - mimo
+  - luna
+  deal_indices:
+  - 8
+  - 9
+- name: split-04-b
+  agents:
+  - mercury_decide
+  - muse
+  - deepseek
+  - jev
+  deal_indices:
+  - 8
+  - 9
+- name: split-05-a
+  agents:
+  - fundamentalist
+  - mimo
+  - jev
+  - mercury_decide
+  deal_indices:
+  - 10
+  - 11
+- name: split-05-b
+  agents:
+  - luna
+  - muse
+  - deepseek
+  - glm
+  deal_indices:
+  - 10
+  - 11
+- name: split-06-a
+  agents:
+  - fundamentalist
+  - jev
+  - luna
+  - muse
+  deal_indices:
+  - 12
+  - 13
+- name: split-06-b
+  agents:
+  - mercury_decide
+  - deepseek
+  - glm
+  - mimo
+  deal_indices:
+  - 12
+  - 13
+budget:
+  max_cost_usd: 8.4
+  max_call_cost_usd: 0.12
+  max_calls: 10000
+  max_consecutive_provider_failures: 3
+preflight:
+  enabled: true
+  deals: 3
+  seed_start: 20365940
+  populations:
+  - split-00-a
+  - split-00-b
+  max_cost_usd: 3.0
+  concurrency: 8
+  max_projected_cost_usd: 8.1
+  projection_safety_factor: 1.5
+  quality:
+    min_valid_call_rate: 0.95
+    min_calls_per_model: 100
+    max_p95_latency_ms: 900000
+notes: 'Preregistered replacement for the unplayed six-model rules-only league. Mercury
+  2.5 removed with user approval after repeated upstream timeouts, including streaming
+  and JSON-object probes. Mercury Decide is a different model. All seven use the same
+  observation-only calculator; both decision agents choose from the disclosed market_grid_v2
+  legal menu. Model-plus-scaffold treatment, not pure model intelligence. Jev chosen
+  before inspecting diagnostic profits, conditional on known costs and >=95% useful
+  responses. 14 independent deals, 112 table games, 56 seat games and 672 calls/model;
+  every model pair shares six independent deals, each model meets the Bayesian bot
+  on six deals. Separate three-deal preflight: 24 tables, 144 calls/model, excluded
+  from ratings and included in the $8.40 cap. Previous known $0.1655065078 + $0.50
+  unknown reserve + up to $0.50 new diagnostics + failed assisted preflight $0.030602787
+  + $0.30 unknown reserve + $8.40 stays below $10. Free Mercury pacing 3.1s: 144 preflight
+  + 672 final + 96 qualification = 912 baseline requests; respect provider daily limits
+  and do not blindly repeat. DeepSeek''s 32768-output preflight produced one truncated
+  answer, so its final output allowance is now the pinned route''s advertised maximum,
+  262144. MiMo also truncated at 32768; its pinned maximum is 131072. Both receive
+  2400-second transport deadlines. Wall latency is measured separately from virtual
+  game time; operational p95 ceiling 900 seconds, frozen before final games. Staged
+  admission may reuse unchanged per-model qualifications and replace only DeepSeek
+  and MiMo''s samples against fixed bots; all qualification costs and calls carry
+  into the execution cap. Source, prompts, market, routes and selected treatments
+  must match exactly. Qualification profits are never used for selection. No numeric
+  reasoning-token cap; GLM high, other chat models default enabled. Profit primary,
+  Elo-scaled Bradley-Terry secondary; bootstrap whole deal seeds. Preflight price/quality
+  rejection halts spending before final games. Up to two receipt-verified resumptions
+  may replay interrupted tables within the same dollar cap and a 10000-call ceiling;
+  all failed calls remain counted. This sample is exploratory; expensive models require
+  a subsequent bridge.'

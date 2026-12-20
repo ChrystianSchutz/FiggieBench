@@ -1,0 +1,36 @@
+name: challenger-field-holdout
+seed_start: 53112900
+deals: 32
+seat_rotation: true
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 2500
+  max_decisions: 96
+agents:
+  - {id: counterparty, type: counterparty_maker}
+  - {id: consensus, type: consensus_trader}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+  - {id: maker, type: adaptive, params: {flow_weight: 0.0}}
+  - {id: noise, type: noise}
+  - {id: seller, type: seller}
+  - {id: tilt, type: tilt}
+  - {id: fundamentalist, type: fundamentalist}
+  - {id: bottom_feeder, type: bottom_feeder}
+  - {id: hoarder, type: hoarder}
+populations:
+  - {name: direct, agents: [counterparty, consensus, hybrid, maker]}
+  - {name: retail-counterparty, agents: [counterparty, noise, seller, tilt]}
+  - {name: retail-consensus, agents: [consensus, noise, seller, tilt]}
+  - {name: retail-hybrid, agents: [hybrid, noise, seller, tilt]}
+  - {name: retail-maker, agents: [maker, noise, seller, tilt]}
+  - {name: informed-counterparty, agents: [counterparty, fundamentalist, bottom_feeder, hoarder]}
+  - {name: informed-consensus, agents: [consensus, fundamentalist, bottom_feeder, hoarder]}
+  - {name: informed-hybrid, agents: [hybrid, fundamentalist, bottom_feeder, hoarder]}
+  - {name: informed-maker, agents: [maker, fundamentalist, bottom_feeder, hoarder]}
+notes: >
+  Fixed CPU comparison on new deals. Primary contrasts are each challenger minus hybrid
+  in net chips, equal weighting retail and informed after averaging four rotations
+  within each seed. Report 97.5% two-sided paired bootstrap intervals (10,000 draws,
+  RNG seed 1128) for the two primary contrasts. Direct competition is descriptive.
+  Do not retune on these deals.

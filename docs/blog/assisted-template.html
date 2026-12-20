@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{model_word}} agents, a ten-dollar question · FiggieBench</title><style>{{styles}}
+.league{max-width:1100px;margin:auto;padding:48px 20px}h1{font:normal clamp(38px,7vw,78px)/1.06 var(--serif);letter-spacing:-.04em}
+.league>p{max-width:74ch}.league figcaption{padding:14px 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+.league figure img{display:block}.league details{margin:22px 0}.league summary{font-weight:600}
+.bonus-pools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.bonus-state{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.handline{display:grid;grid-template-columns:65px 1fr 70px;gap:8px;padding:9px 0;align-items:center}
+.handline .cards-held{color:var(--teal);letter-spacing:3px;font-family:monospace;font-size:18px}
+.handline small{text-align:right;color:var(--muted)}#bonus-case{max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.card strong{display:block;font-size:34px;color:var(--blue)}
+.notice{padding:20px;border-left:3px solid var(--coral);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+figure img{width:100%;height:auto}.table-wrap{overflow-x:auto}h2{margin-top:52px}
+.chart svg{min-width:0!important}.chart{overflow:visible}.chart::after{content:none!important}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.seat{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.schedule{padding:24px;border:1px solid var(--line);border-radius:16px;margin:24px 0}
+select{font:inherit;color:var(--ink);background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:600px){.cards,.bonus-pools{grid-template-columns:1fr}.league{padding:28px 16px}}
+</style></head><body><main class="league"><p class="eyebrow">FIGGIEBENCH / {{status}}</p>
+<h1>{{model_word}} agents.<br>A ten-dollar question.</h1>
+<p class="byline">Chrystian Schutz · October 2026 · exploratory research alpha</p>
+<p>Can affordable models make good market decisions — and can we compare them without
+mistaking a cheap token rate for a cheap game?</p>
+<p><a href="figgiebench.html">Earlier field report</a> · <a href="../assisted-league.md">Frozen study design</a>
+· <a href="assisted-data.json">Curated evidence</a></p>
+<div class="cards"><div class="card"><strong>{{models}}</strong>distinct model treatments</div>
+<div class="card"><strong>{{seat_games_per_model}}</strong>{{sample_state}} seat games per model</div>
+<div class="card"><strong>{{independent_deals}}</strong>{{sample_state}} independent deal seeds</div></div>
+<div class="notice">Known charges across retained phases: <strong>{{known_total}}</strong>.
+{{unknown_cost_calls}} calls still have unknown charges, reserved at
+{{unknown_reserved}}. First-stage allowance: $10; current execution
+cap $8.40 includes all staged qualifications. {{projection_note}}</div>
+<h2>A ten-chip card can change settlement by sixty</h2>
+<p>The most common suit has 12 cards and pays nothing; its same-color partner is
+the goal suit. Each goal card pays 10 chips, but the player with the most also takes
+the remaining pot, shared in a tie. The value of the next card can jump when it
+changes who wins that bonus.</p>
+<div class="schedule"><label for="bonus-case">Explore one-card transfers in a ten-card goal suit </label>
+<select id="bonus-case"><option value="0">3/3/2/2: break the tie</option>
+<option value="1">4/2/2/2: already the sole winner</option>
+<option value="2">2/4/2/2: reach a tie</option>
+<option value="3">3/4/2/1: take the whole bonus</option></select>
+<div id="bonus-pools" class="bonus-pools"></div><p id="bonus-gain" aria-live="polite"></p>
+<p>Illustration, conditional on known goal holdings; no observed match and no
+recommended trade price. Real players cannot see these hidden hands.
+<a href="assets/assisted-majority-example.png">Export the 60-chip example</a>.</p></div>
+<h2>What exactly plays?</h2>
+<p>GPT-6 Luna, Muse Spark Contributor, DeepSeek V4.1 Flash and GLM 5.3 Flash
+generate JSON actions with reasoning enabled. Jev 1.13 and Solar Decide use the native
+<a href="https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request">Decisions API</a>
+to choose from a fixed legal menu. All six receive the same calculator built from
+their own hand and the visible market; none sees another player's hidden cards.</p>
+<p>This is a comparison of model-and-scaffold treatments, including routes and quantization.
+The menu itself is a difference: it offers at most 26 legal options, with fixed-price
+quotes distributed across assets, immediate trades and cancellations. It contains no
+posterior or recommended move. We retain both the raw probabilities and any bounded
+rounding normalization used for belief scoring.</p>
+<h2>Four decision models, one qualification protocol</h2>
+<p>Each model played eight rotated games on two shared independent seeds against the
+same three free bots. Jev was selected before inspecting profits; Mercury Decide
+qualified but free quota blocked launch; both Mercury models remain outside this league.
+Solar replaces MiMo after the first attempted league stopped on a thinking-only response
+despite its full published output allowance; neither failed league profits nor diagnostic
+profits were used to select the replacement, and a fresh qualification precedes new games.
+Two seeds establish a small operational
+qualification, not superiority at trading.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Usable / calls</th><th>USD / call</th>
+<th>USD / 12-call game</th><th>p95 latency</th></tr></thead><tbody>{{qualification_rows}}</tbody></table></div>
+{{stability}}
+<h2>Buy comparisons, not duplicate evidence</h2>
+<p>Each of ten seeds is played at two tables, each containing three models and the
+free Bayesian bot. Full rotation gives every model every starting hand. All ten
+complementary partitions give every model 40 games; each pair shares four independent
+deal seeds and 16 games. Four rotations of one deal remain dependent.</p>
+<div class="schedule"><label for="partition">Explore a table partition </label><select id="partition" aria-label="Table partition"></select><div id="table-pools" aria-live="polite"></div><p>Each partition uses one independent deal. Four rotations let every agent hold every starting hand; they do not turn one deal into four independent observations.</p></div>
+{{assisted_coverage}}
+{{primary}}
+<h2>The bill for a decision. The bill for a game.</h2>
+<p>A model seat-game contains 12 decisions. Each final table contains three model
+seats; the bot costs no inference. Completed final games have
+actual measured means, while short or interrupted diagnostics below show normalized
+12-call equivalents. Final game prices include failed and replayed attempts, amortized
+over completed games; qualification charges are shown separately.</p>
+{{actual_cost_note}}
+<div class="seg" role="group" aria-label="Cost unit"><button data-unit="1" aria-pressed="true">One decision</button>
+<button data-unit="12" aria-pressed="false">One model game</button><button data-unit="1200" aria-pressed="false">100 model games</button></div>
+<div id="price-chart" class="chart"></div>
+{{assisted_cost}}
+<details><summary>Audit every phase: qualification, failed attempts and final calls</summary>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Route</th><th>Phase</th><th>Usable / all</th>
+<th>USD / call</th><th>USD / usable answer</th><th>USD / game or 12-call equivalent</th></tr></thead><tbody>{{cost_rows}}</tbody></table></div>
+</details>
+<h2>Thinking can reverse the price list</h2>
+<p>A lower output-token rate can cost more per playable decision when a model emits
+many more reasoning tokens. Prices must be measured at the frozen route and settings:
+older GLM and DeepSeek samples used other versions, providers or efforts, so their
+bills do not predict this league. Reported zero reasoning tokens also do not prove
+that a provider did no internal computation.</p>
+{{cost_findings}}
+{{thinking}}
+<h2>One rating cannot describe every opponent</h2>
+<p>Elo-scale Bradley–Terry fits profit ordering within each multiplayer game. Shared
+deal seeds are bootstrapped together; direct pair scores stay visible because
+opponent interactions can be nontransitive. <a href="https://arxiv.org/abs/1903.01373">Alpha-Rank</a>
+studies that problem. A scalar rating is an exploratory view of this schedule,
+not a claim that one agent wins in every population.</p>
+<h2>The next expensive move is a bridge</h2>
+<p>Sol will play the same market against the bot, Luna and Muse on ten new independent
+deals, fully rotated: 40 final Sol games plus a separate preflight. The preflight
+measures its real bill before more spending; no Sol result or price is inferred from
+this run. The campaign ceiling stays $50. Larger spending requires evidence that
+the extra comparison will answer a worthwhile question.</p>
+<p>All real phases have private numbered run notes and frozen configurations. Public
+exports contain no raw answers, prompts, secrets or account identifiers. Source,
+config and journal hashes retain the audit trail. <a href="../../RESEARCH.md">Study overview</a>.</p>
+</main><script id="evidence" type="application/json">{{evidence_json}}</script>
+<script>
+const D=JSON.parse(document.getElementById('evidence').textContent);
+const preferred=D.experiments.filter(e=>e.is_final);
+const samples=preferred.length?preferred:D.experiments.filter(e=>e.name==='typed-decision-qualification-menu-v2');
+const rows=samples.flatMap(e=>e.models).filter(m=>m.usd_per_call!==null);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bonusCases=[[3,3,2,2],[4,2,2,2],[2,4,2,2],[3,4,2,1]];
+function settlement(hand){const most=Math.max(...hand),ties=hand.filter(n=>n===most).length;return hand.map(n=>n*10+(n===most?100/ties:0));}
+function showBonus(){const before=bonusCases[Number(document.getElementById('bonus-case').value)],after=[before[0]+1,before[1]-1,...before.slice(2)];
+const first=settlement(before),last=settlement(after);
+document.getElementById('bonus-pools').innerHTML=[before,after].map((hand,k)=>'<div class="bonus-state"><strong>'+(k?'After: B gives A one goal card':'Before the transfer')+'</strong>'+hand.map((n,i)=>'<div class="handline"><span>Player '+String.fromCharCode(65+i)+'</span><span class="cards-held" aria-label="'+n+' goal cards">'+('●'.repeat(n))+'</span><small>'+(k?last:first)[i]+' chips</small></div>').join('')+'</div>').join('');
+const gain=last[0]-first[0];document.getElementById('bonus-gain').innerHTML='The buyer gains <strong>'+gain+' chips</strong> of settlement value: 10 from the card and '+(gain-10)+' from the majority bonus, before paying for the trade.';}
+document.getElementById('bonus-case').addEventListener('change',showBonus);showBonus();
+const modelNames=Object.fromEntries(D.experiments.flatMap(e=>e.models).map(m=>[m.agent_id,m.label]));modelNames.fundamentalist='Bayesian bot';
+const select=document.getElementById('partition');
+for(let i=0;i<D.partitions.length;i+=2){const option=document.createElement('option');option.value=i;option.textContent='Partition '+(i/2+1)+' / '+(D.partitions.length/2);select.appendChild(option);}
+function showPartition(){const i=Number(select.value);document.getElementById('table-pools').innerHTML=D.partitions.slice(i,i+2).map((p,j)=>'<p><strong>Table '+(j?'B':'A')+'</strong></p><div class="seats">'+p.models.map(id=>'<span class="seat">'+esc(modelNames[id]||id)+'</span>').join('')+'</div>').join('');}
+select.addEventListener('change',showPartition);showPartition();
+const price=(m,unit)=>unit===1?m.usd_per_call:m.usd_per_game*(unit/12);
+function draw(unit){const max=Math.max(.000001,...rows.map(m=>price(m,unit)));
+const mobile=innerWidth<650, step=mobile?72:52, width=mobile?480:900;
+document.getElementById('price-chart').innerHTML='<svg viewBox="0 0 '+width+' '+(rows.length*step+20)+'" role="img" aria-label="Price per selected unit">'+rows.map((m,i)=>
+'<text x="0" y="'+(i*step+(mobile?18:26))+'" fill="var(--ink)" font-size="'+(mobile?17:13)+'">'+esc(m.label)+'</text><rect x="'+(mobile?0:270)+'" y="'+(i*step+(mobile?29:10))+'" height="26" width="'+(price(m,unit)/max*440)+'" rx="5" fill="var(--blue)"/><text x="'+(mobile?480:280+price(m,unit)/max*440)+'" text-anchor="'+(mobile?'end':'start')+'" y="'+(i*step+(mobile?18:28))+'" fill="var(--ink)" font-size="'+(mobile?17:14)+'">$'+price(m,unit).toFixed(6)+'</text>').join('')+'</svg>';}
+document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-unit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(Number(b.dataset.unit));}));draw(1);
+</script></body></html>

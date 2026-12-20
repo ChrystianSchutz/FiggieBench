@@ -1,0 +1,67 @@
+name: neon-sol-20261128
+seed_start: 62113000
+deals: 10
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - id: sol
+    type: llm
+    params: &assisted
+      track: assisted
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_input_bytes: 20000
+      max_output_tokens: 128000
+      reasoning_effort: medium
+      temperature: null
+      provider: &provider
+        type: openai
+        model: gpt-6.2-sol
+        api_key_env: OPENAI_API_KEY
+        pricing_path: configs/pricing/frontier-20261128.yaml
+        structured_output: json_schema
+        retry_attempts: 0
+        timeout_s: 600
+  - id: neon
+    type: llm
+    params:
+      <<: *assisted
+      max_output_tokens: 65536
+      provider:
+        <<: *provider
+        type: openai_compatible
+        base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+        model: gemini-4-neon
+        api_key_env: GEMINI_API_KEY
+  - {id: solver, type: inventory_solver, params: {quote_weight: 0.0}}
+  - {id: fundamentalist, type: fundamentalist}
+populations:
+  - name: neon-sol
+    agents: [neon, sol, solver, fundamentalist]
+budget:
+  max_cost_usd: 0.01
+  max_call_cost_usd: 1.50
+  max_calls: 1249
+  max_consecutive_provider_failures: 1
+preflight:
+  enabled: true
+  seed_start: 62112900
+  deals: 3
+  concurrency: 1
+  max_cost_usd: 10
+  projection_safety_factor: 1.5
+  max_projected_cost_usd: 28.50
+  quality: {min_valid_call_rate: 0.95, min_calls_per_model: 144, max_p95_latency_ms: 360000, require_known_cost: true}
+notes: >
+  Alternative to the three-model API table. Primary contrast is Neon minus Sol
+  in paired net chips averaged across four rotations per independent deal.
+  Ten exploratory deals against a fixed local taker and fundamentalist.
+  All other comparisons are secondary. No funds assigned. The nominal execution
+  limit prevents admission. See docs/frontier-refresh.md before paid use.

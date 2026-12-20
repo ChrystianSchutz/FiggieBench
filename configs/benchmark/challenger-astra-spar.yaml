@@ -1,0 +1,37 @@
+name: challenger-astra-spar
+seed_start: 54112801
+deals: 1
+seat_rotation: false
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 16
+  recent_events_window: 8
+agents:
+  - id: astra
+    type: llm
+    params:
+      track: assisted
+      reasoning_effort: medium
+      event_window: 8
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-6.2-astra
+        batch_size: 1
+        concurrency: 1
+        timeout_s: 180
+        extra_args: [--disable, shell_tool, --disable, apps, --disable, multi_agent, -c, 'web_search="disabled"', -c, 'forced_login_method="chatgpt"']
+  - {id: counterparty, type: counterparty_maker}
+  - {id: consensus, type: consensus_trader}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+populations:
+  - {name: spar, agents: [astra, counterparty, consensus, hybrid]}
+budget:
+  max_calls: 5
+  max_consecutive_provider_failures: 1
+notes: One development table. Sixteen round-robin turns schedule four Astra calls. A fifth budget slot lets the runner settle after the fourth call.

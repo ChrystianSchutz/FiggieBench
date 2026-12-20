@@ -1,0 +1,89 @@
+# Use `figgiebench production --budget-usd AMOUNT`.
+# Expensive future lineup: this file is not executed by the cheap pilot.
+# Catalog IDs/routes checked on 2026-10-03. Runtime snapshots and gates are mandatory.
+name: production-high-end
+seed_start: 20361003
+deals: 200
+seat_rotation: true
+concurrency: 8
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - id: gpt-6-sol
+    type: llm
+    params: &settings
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 8192
+      temperature: null
+      provider: &router
+        type: openrouter
+        model: openai/gpt-6-sol
+        api_key_env: OPENROUTER_API_KEY
+        base_url: https://openrouter.ai/api/v1
+        structured_output: json_schema
+        concurrency: 4
+        timeout_s: 180
+        retry_attempts: 2
+        retry_timeouts: false
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider:
+            only: [openai]
+            allow_fallbacks: false
+            require_parameters: true
+            max_price: {prompt: 2, completion: 10}
+  - id: claude-opus-5.5
+    type: llm
+    params:
+      <<: *settings
+      provider:
+        <<: *router
+        model: anthropic/claude-opus-5.5
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider:
+            only: [anthropic]
+            allow_fallbacks: false
+            require_parameters: true
+            max_price: {prompt: 4, completion: 20}
+  - id: gemini-3.1-pro
+    type: llm
+    params:
+      <<: *settings
+      provider:
+        <<: *router
+        model: google/gemini-3.1-pro-preview
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider:
+            only: [google-ai-studio]
+            allow_fallbacks: false
+            require_parameters: true
+            max_price: {prompt: 2, completion: 12}
+  - {id: fundamentalist, type: fundamentalist}
+populations:
+  - name: high-end
+    agents: [fundamentalist, gpt-6-sol, claude-opus-5.5, gemini-3.1-pro]
+budget:
+  max_cost_usd: null
+  max_call_cost_usd: 2.0
+  max_calls: 29500
+  max_consecutive_provider_failures: 3
+preflight:
+  enabled: true
+  seed_start: 20360003
+  deals: 3
+  max_cost_usd: 50
+  quality: {min_valid_call_rate: 0.95, min_calls_per_model: 100, max_p95_latency_ms: 120000}
+notes: >
+  Future rules-only comparison: 200 shared independent deals, all four seat rotations,
+  expensive API models and a Bayesian anchor at the same table. Requires an explicit
+  total budget; verifies funds/routes before spending. Google preview and undated
+  catalog aliases may change: record resolved model IDs and endpoint snapshots.

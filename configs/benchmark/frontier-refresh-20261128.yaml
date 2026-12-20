@@ -1,0 +1,74 @@
+name: frontier-refresh-20261128
+seed_start: 62112800
+deals: 10
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 48
+  recent_events_window: 8
+agents:
+  - id: astra
+    type: llm
+    params: &assisted
+      track: assisted
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_input_bytes: 20000
+      max_output_tokens: 128000
+      reasoning_effort: medium
+      temperature: null
+      provider: &openai
+        type: openai
+        model: gpt-6.2-astra
+        api_key_env: OPENAI_API_KEY
+        pricing_path: configs/pricing/frontier-20261128.yaml
+        structured_output: json_schema
+        retry_attempts: 0
+        timeout_s: 600
+  - id: neon
+    type: llm
+    params:
+      <<: *assisted
+      max_output_tokens: 65536
+      provider:
+        <<: *openai
+        type: openai_compatible
+        base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+        model: gemini-4-neon
+        api_key_env: GEMINI_API_KEY
+  - id: sol
+    type: llm
+    params:
+      <<: *assisted
+      provider:
+        <<: *openai
+        model: gpt-6.2-sol
+  - {id: fundamentalist, type: fundamentalist}
+populations:
+  - name: frontier
+    agents: [astra, neon, sol, fundamentalist]
+budget:
+  # Offline proposal. Raw run cannot admit even one reserved call.
+  max_cost_usd: 0.01
+  max_call_cost_usd: 5.60
+  max_calls: 1873
+  max_consecutive_provider_failures: 1
+preflight:
+  enabled: true
+  seed_start: 62112700
+  deals: 3
+  concurrency: 1
+  max_cost_usd: 18
+  projection_safety_factor: 1.5
+  max_projected_cost_usd: 44.40
+  quality: {min_valid_call_rate: 0.95, min_calls_per_model: 144, max_p95_latency_ms: 360000, require_known_cost: true}
+notes: >
+  Prospective API comparison with two new models and a returning Sol model on a new
+  route. Primary contrast is Astra minus Neon in paired net chips per game, averaged
+  over rotations within each independent deal. Sol comparisons are secondary.
+  Qualification and final use disjoint seeds. This planning profile has no funded
+  allocation. See docs/frontier-refresh.md for financial and route admission.

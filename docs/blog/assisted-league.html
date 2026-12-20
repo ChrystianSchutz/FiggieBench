@@ -1,0 +1,4384 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six agents, a ten-dollar question · FiggieBench</title><style>
+:root{--paper:#f2f1ed;--ink:#181b20;--muted:#64717c;--panel:#fff;--line:#dde2e5;--blue:#145fd1;--teal:#087e82;--coral:#d36148;--navy:#132638;--gold:#e9b967;--wash:#e9eff6;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 'Segoe UI',system-ui,sans-serif}a{color:var(--blue);text-underline-offset:4px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:4px}header{border-bottom:1px solid var(--line);padding:19px max(24px,calc((100vw - 1140px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}header a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.03em}.brand i{display:inline-block;background:var(--blue);width:12px;height:12px;margin-right:10px;border-radius:3px}.meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}main{max-width:1140px;margin:auto;padding:66px 26px 90px}.eyebrow{color:var(--teal);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}.hero-title{font:normal clamp(42px,6.7vw,86px)/1.06 var(--serif);letter-spacing:-.047em;max-width:950px;margin:22px 0}.hero-title em{color:var(--blue)}.dek{font-size:22px;line-height:1.55;max-width:760px;color:#445363}.byline{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:25px 0}.badge{padding:3px 10px;border-radius:20px;border:1px solid var(--line);font-size:12px;background:var(--panel)}.hero{background:var(--navy);color:#fff;border-radius:24px;overflow:hidden;margin:42px 0 28px;position:relative}.hero-inner{padding:38px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}.hero h2{font:normal 37px/1.2 var(--serif);letter-spacing:-.02em;margin:14px 0}.hero p{font-size:15px;color:#b9cbd9;max-width:460px}.hero .eyebrow{color:var(--gold)}.hero-foot{border-top:1px solid #ffffff20;padding:17px 38px;font-size:12px;color:#a8becd;display:flex;gap:24px;flex-wrap:wrap}.hero svg{width:100%;height:auto}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);margin:28px 0 52px}.stat{background:var(--panel);padding:22px 24px}.stat strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}.prose{max-width:740px;margin:38px auto}.prose p{margin:20px 0}.prose h2{font:normal 36px/1.2 var(--serif);letter-spacing:-.025em;margin:68px 0 24px}.lead{font-size:21px;color:#364351}.callout{border-left:3px solid var(--blue);padding:2px 22px;margin:30px 0;background:linear-gradient(90deg,#145fd108,transparent)}.callout p{font-size:19px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;margin:36px 0;overflow:hidden;box-shadow:0 7px 24px #17263904}.fig-head{padding:25px 28px 8px;display:flex;justify-content:space-between;gap:25px;align-items:flex-start}.figure-no{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.12em;text-transform:uppercase}.fig-title{font-size:21px;font-weight:650;line-height:1.3;margin:7px 0}.fig-sub{font-size:14px;line-height:1.5;color:var(--muted);max-width:680px}.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.seg{display:inline-flex;padding:3px;background:var(--wash);border-radius:9px;gap:2px}.seg button{font-size:12px;line-height:1.4;background:transparent;border:0;color:var(--muted);padding:8px 11px;border-radius:6px;white-space:nowrap}.seg button[aria-pressed="true"]{background:var(--panel);color:var(--blue);box-shadow:0 1px 4px #00000012}.chart{padding:16px 20px 0;min-height:100px}.chart svg{width:100%;height:auto;display:block}.chart text{font-family:'Segoe UI',system-ui,sans-serif}.caption{padding:16px 28px 21px;font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin-top:18px}.legend{font-size:12px;padding:5px 28px 15px;display:flex;gap:20px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split .panel{margin:12px 0}.reading{font-size:13px;background:var(--wash);border-radius:9px;padding:13px 17px;margin:10px 28px 20px;color:#44586e}.small{font-size:13px;color:var(--muted)}.table-wrap{overflow-x:auto;margin:14px 28px 25px}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted)}.hand{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 28px}.suit-card{border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:center;background:var(--paper)}.suit-card span{font-size:30px}.suit-card input{width:58px;display:block;margin:8px auto;border:1px solid var(--line);border-radius:5px;padding:3px;text-align:center;background:var(--panel);color:var(--ink)}.red{color:var(--coral)}.presets{margin:0 28px;display:flex;gap:9px;flex-wrap:wrap}.presets button{font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;color:var(--blue)}.calc{padding:0 28px 24px}.calc label{font-size:14px;display:block;margin:15px 0 5px}.calc input[type=range]{width:100%;accent-color:var(--blue)}.calc output{font-weight:650;color:var(--blue)}.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.step{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}.step b{font-size:12px;color:var(--teal)}.step h3{margin:10px 0;font-size:20px}.step p{font-size:13px;color:var(--muted)}.sources{font-size:14px}.sources li{margin:14px 0}footer{border-top:1px solid var(--line);max-width:1088px;margin:0 auto;padding:26px 0 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px}.replay-controls{padding:15px 28px;display:flex;align-items:center;gap:14px}.replay-controls input{flex:1;accent-color:var(--blue)}.replay-controls output{font-size:12px;min-width:125px}.chart-tooltip{position:fixed;background:var(--navy);color:white;border-radius:8px;padding:10px 14px;font-size:12px;max-width:280px;z-index:100;pointer-events:none;display:none;box-shadow:0 5px 20px #0002}.prose code{font-size:13px;background:var(--wash);padding:2px 5px;border-radius:4px}details{font-size:13px;margin:20px 28px}summary{cursor:pointer;color:var(--blue)}.screen-only{display:block}
+@media(max-width:760px){main{padding:38px 16px 60px}.hero-inner{grid-template-columns:1fr;padding:26px;gap:12px}.hero h2{font-size:30px}.hero svg{max-width:440px;margin:auto}.hero-foot{padding:16px 26px}.stats{grid-template-columns:1fr 1fr}.stat{padding:16px 18px}.stat strong{font-size:28px}.dek{font-size:19px}.split{grid-template-columns:1fr;gap:8px}.fig-head{padding:21px 18px 8px;flex-direction:column;gap:7px}.fig-title{font-size:19px}.chart{padding:10px 7px 0}.caption{padding:14px 18px}.legend{padding:5px 18px 12px;gap:12px}.reading{margin:10px 18px 18px}.plan{grid-template-columns:1fr}.prose h2{font-size:29px;margin-top:48px}.hand{gap:8px;margin:18px}.suit-card{padding:9px 5px}.table-wrap{margin:10px 18px 20px}header{padding:16px}.meta{font-size:10px}footer{margin:0 16px;flex-direction:column}.hero-title{font-size:47px}.controls{margin-top:0}.replay-controls{padding:12px 18px;gap:8px}.replay-controls output{min-width:85px;font-size:10px}}
+@media(prefers-color-scheme:dark){:root{--paper:#111820;--ink:#e7edf3;--muted:#a0b0bd;--panel:#19232e;--line:#2f3c49;--wash:#263342;--blue:#80b3ff;--teal:#6bd1c5;--coral:#f29a82}.dek,.lead{color:#bbc8d4}.reading{color:#d3deea}.hero{background:#0b2338}.suit-card{background:#14202b}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media screen and (max-width:760px){.chart{overflow-x:auto;scrollbar-width:thin}.chart svg{min-width:760px}.split .chart svg{min-width:420px}.chart::after{content:'Swipe chart ↔';display:block;position:sticky;left:0;width:max-content;font-size:11px;color:var(--muted);padding:9px 12px}.hero svg{min-width:0}}
+@media print{header,.controls,.presets,.replay-controls,.screen-only{display:none}.panel{break-inside:avoid;box-shadow:none}main{padding:0}.hero{color:#181b20;background:#eee}.hero p{color:#555}}
+
+.league{max-width:1100px;margin:auto;padding:48px 20px}h1{font:normal clamp(38px,7vw,78px)/1.06 var(--serif);letter-spacing:-.04em}
+.league>p{max-width:74ch}.league figcaption{padding:14px 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+.league figure img{display:block}.league details{margin:22px 0}.league summary{font-weight:600}
+.bonus-pools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.bonus-state{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.handline{display:grid;grid-template-columns:65px 1fr 70px;gap:8px;padding:9px 0;align-items:center}
+.handline .cards-held{color:var(--teal);letter-spacing:3px;font-family:monospace;font-size:18px}
+.handline small{text-align:right;color:var(--muted)}#bonus-case{max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.card strong{display:block;font-size:34px;color:var(--blue)}
+.notice{padding:20px;border-left:3px solid var(--coral);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+figure img{width:100%;height:auto}.table-wrap{overflow-x:auto}h2{margin-top:52px}
+.chart svg{min-width:0!important}.chart{overflow:visible}.chart::after{content:none!important}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.seat{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.schedule{padding:24px;border:1px solid var(--line);border-radius:16px;margin:24px 0}
+select{font:inherit;color:var(--ink);background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:600px){.cards,.bonus-pools{grid-template-columns:1fr}.league{padding:28px 16px}}
+</style></head><body><main class="league"><p class="eyebrow">FIGGIEBENCH / Completed exploratory league</p>
+<h1>Six agents.<br>A ten-dollar question.</h1>
+<p class="byline">Chrystian Schutz · October 2026 · exploratory research alpha</p>
+<p>Can affordable models make good market decisions — and can we compare them without
+mistaking a cheap token rate for a cheap game?</p>
+<p><a href="figgiebench.html">Earlier field report</a> · <a href="../assisted-league.md">Frozen study design</a>
+· <a href="assisted-data.json">Curated evidence</a></p>
+<div class="cards"><div class="card"><strong>6</strong>distinct model treatments</div>
+<div class="card"><strong>40</strong>completed seat games per model</div>
+<div class="card"><strong>10</strong>completed independent deal seeds</div></div>
+<div class="notice">Known charges across retained phases: <strong>$3.780125</strong>.
+11 calls still have unknown charges, reserved at
+$0.950000. First-stage allowance: $10; current execution
+cap $8.40 includes all staged qualifications. Measured preflight forecast: $1.654661 final, $4.435272 including all qualifications and a 1.5 safety factor.</div>
+<h2>A ten-chip card can change settlement by sixty</h2>
+<p>The most common suit has 12 cards and pays nothing; its same-color partner is
+the goal suit. Each goal card pays 10 chips, but the player with the most also takes
+the remaining pot, shared in a tie. The value of the next card can jump when it
+changes who wins that bonus.</p>
+<div class="schedule"><label for="bonus-case">Explore one-card transfers in a ten-card goal suit </label>
+<select id="bonus-case"><option value="0">3/3/2/2: break the tie</option>
+<option value="1">4/2/2/2: already the sole winner</option>
+<option value="2">2/4/2/2: reach a tie</option>
+<option value="3">3/4/2/1: take the whole bonus</option></select>
+<div id="bonus-pools" class="bonus-pools"></div><p id="bonus-gain" aria-live="polite"></p>
+<p>Illustration, conditional on known goal holdings; no observed match and no
+recommended trade price. Real players cannot see these hidden hands.
+<a href="assets/assisted-majority-example.png">Export the 60-chip example</a>.</p></div>
+<h2>What exactly plays?</h2>
+<p>GPT-6 Luna, Muse Spark Contributor, DeepSeek V4.1 Flash and GLM 5.3 Flash
+generate JSON actions with reasoning enabled. Jev 1.13 and Solar Decide use the native
+<a href="https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request">Decisions API</a>
+to choose from a fixed legal menu. All six receive the same calculator built from
+their own hand and the visible market; none sees another player's hidden cards.</p>
+<p>This is a comparison of model-and-scaffold treatments, including routes and quantization.
+The menu itself is a difference: it offers at most 26 legal options, with fixed-price
+quotes distributed across assets, immediate trades and cancellations. It contains no
+posterior or recommended move. We retain both the raw probabilities and any bounded
+rounding normalization used for belief scoring.</p>
+<h2>Four decision models, one qualification protocol</h2>
+<p>Each model played eight rotated games on two shared independent seeds against the
+same three free bots. Jev was selected before inspecting profits; Mercury Decide
+qualified but free quota blocked launch; both Mercury models remain outside this league.
+Solar replaces MiMo after the first attempted league stopped on a thinking-only response
+despite its full published output allowance; neither failed league profits nor diagnostic
+profits were used to select the replacement, and a fresh qualification precedes new games.
+Two seeds establish a small operational
+qualification, not superiority at trading.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Usable / calls</th><th>USD / call</th>
+<th>USD / 12-call game</th><th>p95 latency</th></tr></thead><tbody><tr><td>Jev 1.13</td><td>96/96</td><td>$0.000154</td><td>$0.001846</td><td>0.69s</td></tr><tr><td>Solar Decide</td><td>96/96</td><td>$0.000187</td><td>$0.002246</td><td>29.41s</td></tr><tr><td>Mercury Decide (free)</td><td>96/96</td><td>$0.000000</td><td>$0.000000</td><td>24.93s</td></tr><tr><td>Pplx Decider 27B</td><td>96/96</td><td>$0.000146</td><td>$0.001750</td><td>0.28s</td></tr></tbody></table></div>
+<p>Stability: 2880/2880 final calls were usable; the largest model p95 was 308.5s. Earlier failed Mercury 2.5 probes remain in costs and are excluded from the final ranking.</p>
+<h2>Buy comparisons, not duplicate evidence</h2>
+<p>Each of ten seeds is played at two tables, each containing three models and the
+free Bayesian bot. Full rotation gives every model every starting hand. All ten
+complementary partitions give every model 40 games; each pair shares four independent
+deal seeds and 16 games. Four rotations of one deal remain dependent.</p>
+<div class="schedule"><label for="partition">Explore a table partition </label><select id="partition" aria-label="Table partition"></select><div id="table-pools" aria-live="polite"></div><p>Each partition uses one independent deal. Four rotations let every agent hold every starting hand; they do not turn one deal into four independent observations.</p></div>
+<figure class="panel"><a href="assets/assisted-coverage.svg"><img src="assets/assisted-coverage.svg" alt="Shared independent deal seeds; rotations add no independence." loading="lazy"></a><figcaption>Shared independent deal seeds; rotations add no independence. <a href="assets/assisted-coverage.png">Export PNG</a></figcaption></figure>
+<h2>Profit first. Rating second.</h2><figure class="panel"><a href="assets/assisted-profit.svg"><img src="assets/assisted-profit.svg" alt="Mean chip profit and 95% intervals resampled by whole deal seeds, across both tables." loading="lazy"></a><figcaption>Mean chip profit and 95% intervals resampled by whole deal seeds, across both tables. <a href="assets/assisted-profit.png">Export PNG</a></figcaption></figure><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Mean chips</th><th>95% deal interval</th><th>Games</th><th>First place</th></tr></thead><tbody><tr><td>Muse Spark Contributor</td><td>+22.93</td><td>[+9.05, +34.60]</td><td>40</td><td>35.0%</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>+21.77</td><td>[+11.72, +31.10]</td><td>40</td><td>37.5%</td></tr><tr><td>GPT-6 Luna</td><td>+3.40</td><td>[-9.10, +15.95]</td><td>40</td><td>32.5%</td></tr><tr><td>GLM 5.3 Flash</td><td>-2.10</td><td>[-18.27, +12.30]</td><td>40</td><td>30.0%</td></tr><tr><td>Bayesian bot</td><td>-4.41</td><td>[-15.29, +4.34]</td><td>80</td><td>15.0%</td></tr><tr><td>Jev 1.13</td><td>-10.40</td><td>[-27.15, +4.58]</td><td>40</td><td>27.5%</td></tr><tr><td>Solar Decide</td><td>-26.77</td><td>[-38.23, -15.72]</td><td>40</td><td>7.5%</td></tr></tbody></table></div><p>Muse averaged +22.93 chips per game; DeepSeek averaged +21.77. Their direct profit-difference interval spans zero, so this sample does not resolve a winner between them. Mean profit and the secondary Elo scale can order them differently because winning more often and winning more chips are different objectives.</p><h2>Trading cash flow is only one part of the game</h2><p>Jev held 34.9% of goal cards at settlement, versus Muse&#x27;s 23.6%, yet averaged -10.40 chips. Its accounting was -31.65 market cash flow + 32.50 card payout + 38.75 majority bonus, less the 50-chip stake. Accumulating valuable inventory does not by itself make a profitable policy; the interval still leaves Jev&#x27;s mean uncertain.</p><figure class="panel"><a href="assets/assisted-settlement.svg"><img src="assets/assisted-settlement.svg" alt="Cash flow, card payout and majority bonus; cash spent acquiring inventory is not itself realized trading loss." loading="lazy"></a><figcaption>Cash flow, card payout and majority bonus; cash spent acquiring inventory is not itself realized trading loss. <a href="assets/assisted-settlement.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-beliefs.svg"><img src="assets/assisted-beliefs.svg" alt="Descriptive checkpoint belief scores; the uniform reference is 0.75, not an optimal trading policy." loading="lazy"></a><figcaption>Descriptive checkpoint belief scores; the uniform reference is 0.75, not an optimal trading policy. <a href="assets/assisted-beliefs.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-value.svg"><img src="assets/assisted-value.svg" alt="Measured cost against primary profit, with whole-deal uncertainty; no fictitious profit-per-dollar for free calls." loading="lazy"></a><figcaption>Measured cost against primary profit, with whole-deal uncertainty; no fictitious profit-per-dollar for free calls. <a href="assets/assisted-value.png">Export PNG</a></figcaption></figure><h2>The shape of a trading policy</h2><figure class="panel"><a href="assets/assisted-inventory.svg"><img src="assets/assisted-inventory.svg" alt="Settlement inventory is descriptive: holding more goal cards can earn a bonus, but its acquisition price also matters." loading="lazy"></a><figcaption>Settlement inventory is descriptive: holding more goal cards can earn a bonus, but its acquisition price also matters. <a href="assets/assisted-inventory.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-execution.svg"><img src="assets/assisted-execution.svg" alt="Quotes supply liquidity; aggressor trades take existing quotes. Activity counts alone do not establish profitability." loading="lazy"></a><figcaption>Quotes supply liquidity; aggressor trades take existing quotes. Activity counts alone do not establish profitability. <a href="assets/assisted-execution.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-distribution.svg"><img src="assets/assisted-distribution.svg" alt="Observed per-game profit quantiles include hand and opponent variation; they are not uncertainty intervals for the model&#x27;s mean." loading="lazy"></a><figcaption>Observed per-game profit quantiles include hand and opponent variation; they are not uncertainty intervals for the model&#x27;s mean. <a href="assets/assisted-distribution.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-ratings.svg"><img src="assets/assisted-ratings.svg" alt="Secondary Elo scale; free Bayesian bot anchored at 1,000." loading="lazy"></a><figcaption>Secondary Elo scale; free Bayesian bot anchored at 1,000. <a href="assets/assisted-ratings.png">Export PNG</a></figcaption></figure><figure class="panel"><a href="assets/assisted-pairs.svg"><img src="assets/assisted-pairs.svg" alt="Direct pair score depends on the other players at the table. Four independent deal seeds per model pair; ten against the bot." loading="lazy"></a><figcaption>Direct pair score depends on the other players at the table. Four independent deal seeds per model pair; ten against the bot. <a href="assets/assisted-pairs.png">Export PNG</a></figcaption></figure><p>The direct point scores form a small cycle: Luna over Muse, Muse over Jev, and Jev over Luna, each 9/16. Each edge has only four independent seeds and different other opponents; this is a reason to inspect the match graph, not proof of persistent nontransitivity. A single Elo number cannot preserve every observed head-to-head ordering.</p><p>10 independent deals give an exploratory comparison. Overlapping intervals and opponent effects prevent a precise universal leaderboard.</p><p>All 80 final games were replayed from stored actions: final cash and cards matched, every settlement was zero-sum, and the complete schedule matched its frozen plan.</p>
+<h2>The bill for a decision. The bill for a game.</h2>
+<p>A model seat-game contains 12 decisions. Each final table contains three model
+seats; the bot costs no inference. Completed final games have
+actual measured means, while short or interrupted diagnostics below show normalized
+12-call equivalents. Final game prices include failed and replayed attempts, amortized
+over completed games; qualification charges are shown separately.</p>
+<p>The admitted league cost <strong>$1.539679</strong> in total: <strong>$0.019246 per whole table</strong>, containing three model seats. Preparation and failed attempts cost <strong>$2.240446</strong> known; those are separate from the model game prices below.</p><figure class="panel"><a href="assets/assisted-bill.svg"><img src="assets/assisted-bill.svg" alt="Known preparation and final bills; the hatched older unknown-charge reserve is a spending safeguard, not a confirmed provider invoice." loading="lazy"></a><figcaption>Known preparation and final bills; the hatched older unknown-charge reserve is a spending safeguard, not a confirmed provider invoice. <a href="assets/assisted-bill.png">Export PNG</a></figcaption></figure>
+<div class="seg" role="group" aria-label="Cost unit"><button data-unit="1" aria-pressed="true">One decision</button>
+<button data-unit="12" aria-pressed="false">One model game</button><button data-unit="1200" aria-pressed="false">100 model games</button></div>
+<div id="price-chart" class="chart"></div>
+<figure class="panel"><a href="assets/assisted-cost.svg"><img src="assets/assisted-cost.svg" alt="Final costs include all phase charges divided by completed model games; diagnostic costs are 12-call equivalents. Zero means a verified charge." loading="lazy"></a><figcaption>Final costs include all phase charges divided by completed model games; diagnostic costs are 12-call equivalents. Zero means a verified charge. <a href="assets/assisted-cost.png">Export PNG</a></figcaption></figure>
+<details><summary>Audit every phase: qualification, failed attempts and final calls</summary>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Route</th><th>Phase</th><th>Usable / all</th>
+<th>USD / call</th><th>USD / usable answer</th><th>USD / game or 12-call equivalent</th></tr></thead><tbody><tr><td>GPT-6 Luna</td><td>openai</td><td>alternate-route-smoke</td><td>4/4</td><td>$0.001003</td><td>$0.001003</td><td>$0.012033</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>alternate-route-smoke</td><td>4/4</td><td>$0.001512</td><td>$0.001512</td><td>$0.018145</td></tr><tr><td>GLM 5.3 Flash</td><td>friendli</td><td>alternate-route-smoke</td><td>4/4</td><td>$0.004369</td><td>$0.004369</td><td>$0.052423</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-six-100-preflight</td><td>0/6</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>cheap-league-six-100-preflight</td><td>0/4</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-six-100-preflight</td><td>0/5</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>deepinfra/fp8</td><td>cheap-league-six-100-preflight</td><td>0/2</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>GLM 5.3 Flash</td><td>deepinfra/fp4</td><td>cheap-league-six-100-preflight</td><td>0/1</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-six-100-preflight</td><td>0/1</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-six-100-preflight</td><td>15/15</td><td>$0.000865</td><td>$0.000865</td><td>$0.010386</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>cheap-league-six-100-preflight</td><td>15/15</td><td>$0.000451</td><td>$0.000451</td><td>$0.005417</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-six-100-preflight</td><td>16/16</td><td>$0.000774</td><td>$0.000774</td><td>$0.009282</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>deepinfra/fp8</td><td>cheap-league-six-100-preflight</td><td>4/4</td><td>$0.004025</td><td>$0.004025</td><td>$0.048306</td></tr><tr><td>GLM 5.3 Flash</td><td>deepinfra/fp4</td><td>cheap-league-six-100-preflight</td><td>0/3</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-six-100-preflight</td><td>2/2</td><td>$0.000500</td><td>$0.000500</td><td>$0.005994</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-six-100-preflight</td><td>27/27</td><td>$0.000716</td><td>$0.000716</td><td>$0.008592</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>cheap-league-six-100-preflight</td><td>25/29</td><td>unknown</td><td>unknown</td><td>unknown</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-six-100-preflight</td><td>31/31</td><td>$0.000717</td><td>$0.000717</td><td>$0.008604</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>cheap-league-six-100-preflight</td><td>4/4</td><td>$0.001193</td><td>$0.001193</td><td>$0.014319</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>cheap-league-six-100-preflight</td><td>3/4</td><td>$0.002947</td><td>$0.003929</td><td>$0.035361</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-six-100-preflight</td><td>4/4</td><td>$0.001041</td><td>$0.001041</td><td>$0.012488</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-six-80-preflight</td><td>4/4</td><td>$0.000734</td><td>$0.000734</td><td>$0.008814</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>cheap-league-six-80-preflight</td><td>2/3</td><td>unknown</td><td>unknown</td><td>unknown</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-six-80-preflight</td><td>4/5</td><td>$0.000606</td><td>$0.000757</td><td>$0.007269</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>cheap-league-six-80-preflight</td><td>2/2</td><td>$0.002195</td><td>$0.002195</td><td>$0.026340</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>cheap-league-six-80-preflight</td><td>1/1</td><td>$0.001042</td><td>$0.001042</td><td>$0.012508</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-six-80-preflight</td><td>1/1</td><td>$0.002862</td><td>$0.002862</td><td>$0.034345</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>typed-decision-qualification</td><td>76/96</td><td>$0.000193</td><td>$0.000244</td><td>$0.002317</td></tr><tr><td>Solar Decide</td><td>upstage/zdr</td><td>typed-decision-qualification</td><td>0/10</td><td>$0.000000</td><td>unknown</td><td>$0.000000</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>typed-decision-qualification-menu-v2</td><td>96/96</td><td>$0.000154</td><td>$0.000154</td><td>$0.001846</td></tr><tr><td>Solar Decide</td><td>upstage/zdr</td><td>typed-decision-qualification-menu-v2</td><td>96/96</td><td>$0.000187</td><td>$0.000187</td><td>$0.002246</td></tr><tr><td>Mercury Decide (free)</td><td>inception</td><td>typed-decision-qualification-menu-v2</td><td>96/96</td><td>$0.000000</td><td>$0.000000</td><td>$0.000000</td></tr><tr><td>Pplx Decider 27B</td><td>perplexity</td><td>typed-decision-qualification-menu-v2</td><td>96/96</td><td>$0.000146</td><td>$0.000146</td><td>$0.001750</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>full-output-deepseek-mimo-qualification</td><td>144/144</td><td>$0.001446</td><td>$0.001446</td><td>$0.017346</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>full-output-deepseek-mimo-qualification</td><td>143/144</td><td>$0.001858</td><td>$0.001871</td><td>$0.022295</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>paid-jev-route-health-after-free-quota</td><td>4/4</td><td>$0.000153</td><td>$0.000153</td><td>$0.001842</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-seven-assisted-56-preflight</td><td>16/16</td><td>$0.000350</td><td>$0.000350</td><td>$0.004198</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>cheap-league-seven-assisted-56-preflight</td><td>15/18</td><td>unknown</td><td>unknown</td><td>unknown</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>cheap-league-seven-assisted-56-preflight</td><td>16/16</td><td>$0.001112</td><td>$0.001112</td><td>$0.013341</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>144/144</td><td>$0.000333</td><td>$0.000333</td><td>$0.003999</td></tr><tr><td>Mercury Decide (free)</td><td>inception</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>144/144</td><td>$0.000000</td><td>$0.000000</td><td>$0.000000</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>123/123</td><td>$0.000656</td><td>$0.000656</td><td>$0.007873</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>143/144</td><td>$0.001388</td><td>$0.001398</td><td>$0.016660</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>123/123</td><td>$0.000614</td><td>$0.000614</td><td>$0.007365</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>119/124</td><td>$0.001654</td><td>$0.001723</td><td>$0.019846</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>cheap-league-seven-assisted-v2-56-preflight</td><td>123/123</td><td>$0.000154</td><td>$0.000154</td><td>$0.001851</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>cheap-league-six-assisted-v4-40</td><td>122/122</td><td>$0.000333</td><td>$0.000333</td><td>$0.004000</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>cheap-league-six-assisted-v4-40</td><td>124/124</td><td>$0.000654</td><td>$0.000654</td><td>$0.007851</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>cheap-league-six-assisted-v4-40</td><td>89/89</td><td>$0.001163</td><td>$0.001163</td><td>$0.013955</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>cheap-league-six-assisted-v4-40</td><td>102/102</td><td>$0.000738</td><td>$0.000738</td><td>$0.008857</td></tr><tr><td>MiMo V2.6 Flash</td><td>xiaomi/fp8</td><td>cheap-league-six-assisted-v4-40</td><td>121/122</td><td>$0.001429</td><td>$0.001440</td><td>$0.017142</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>cheap-league-six-assisted-v4-40</td><td>92/92</td><td>$0.000154</td><td>$0.000154</td><td>$0.001854</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>Final league</td><td>480/480</td><td>$0.000325</td><td>$0.000325</td><td>$0.003898</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>Final league</td><td>480/480</td><td>$0.000646</td><td>$0.000646</td><td>$0.007757</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>decart/fp4</td><td>Final league</td><td>480/480</td><td>$0.001258</td><td>$0.001258</td><td>$0.015092</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>Final league</td><td>480/480</td><td>$0.000636</td><td>$0.000636</td><td>$0.007637</td></tr><tr><td>Solar Decide</td><td>upstage/zdr</td><td>Final league</td><td>480/480</td><td>$0.000188</td><td>$0.000188</td><td>$0.002255</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>Final league</td><td>480/480</td><td>$0.000154</td><td>$0.000154</td><td>$0.001853</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>mercury-json-object-assisted-smoke</td><td>14/16</td><td>unknown</td><td>unknown</td><td>unknown</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>glm-muse-jev-complete-population-qualification</td><td>86/86</td><td>$0.000588</td><td>$0.000588</td><td>$0.007059</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>glm-muse-jev-complete-population-qualification</td><td>86/87</td><td>$0.000643</td><td>$0.000651</td><td>$0.007718</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>glm-muse-jev-complete-population-qualification</td><td>84/84</td><td>$0.000154</td><td>$0.000154</td><td>$0.001852</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>glm-muse-jev-recovered-qualification</td><td>144/144</td><td>$0.000653</td><td>$0.000653</td><td>$0.007841</td></tr><tr><td>GLM 5.3 Flash</td><td>z-ai/fp8</td><td>glm-muse-jev-recovered-qualification</td><td>144/144</td><td>$0.000673</td><td>$0.000673</td><td>$0.008079</td></tr><tr><td>Jev 1.13</td><td>typesafe</td><td>glm-muse-jev-recovered-qualification</td><td>144/144</td><td>$0.000154</td><td>$0.000154</td><td>$0.001853</td></tr><tr><td>GPT-6 Luna</td><td>openai</td><td>six-route-smoke-20261004</td><td>6/6</td><td>$0.000723</td><td>$0.000723</td><td>$0.008679</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>six-route-smoke-20261004</td><td>7/8</td><td>unknown</td><td>unknown</td><td>unknown</td></tr><tr><td>Muse Spark Contributor</td><td>meta</td><td>six-route-smoke-20261004</td><td>7/7</td><td>$0.000852</td><td>$0.000852</td><td>$0.010225</td></tr><tr><td>Mercury 2.5</td><td>inception</td><td>mercury-stream-assisted-smoke</td><td>12/12</td><td>$0.000468</td><td>$0.000468</td><td>$0.005610</td></tr><tr><td>Solar Decide</td><td>upstage/zdr</td><td>solar-decide-exact-three-deal-qualification</td><td>144/144</td><td>$0.000187</td><td>$0.000187</td><td>$0.002248</td></tr></tbody></table></div>
+</details>
+<h2>Thinking can reverse the price list</h2>
+<p>A lower output-token rate can cost more per playable decision when a model emits
+many more reasoning tokens. Prices must be measured at the frozen route and settings:
+older GLM and DeepSeek samples used other versions, providers or efforts, so their
+bills do not predict this league. Reported zero reasoning tokens also do not prove
+that a provider did no internal computation.</p>
+<p>DeepSeek cost 3.87 times as much per game as Luna. It reported an average 5588 reasoning tokens per call, against Luna&#x27;s 388; total output was 6240 versus 422. Output volume helps explain why a cheaper output-token rate need not mean a cheaper game; input rates and caching also affect the bill. This is observed accounting, not an experiment isolating the effect of reasoning.</p>
+<figure class="panel"><a href="assets/assisted-thinking.svg"><img src="assets/assisted-thinking.svg" alt="Reasoning telemetry can omit internal work; excluding reasoning text does not remove its charge." loading="lazy"></a><figcaption>Reasoning telemetry can omit internal work; excluding reasoning text does not remove its charge. <a href="assets/assisted-thinking.png">Export PNG</a></figcaption></figure>
+<h2>One rating cannot describe every opponent</h2>
+<p>Elo-scale Bradley–Terry fits profit ordering within each multiplayer game. Shared
+deal seeds are bootstrapped together; direct pair scores stay visible because
+opponent interactions can be nontransitive. <a href="https://arxiv.org/abs/1903.01373">Alpha-Rank</a>
+studies that problem. A scalar rating is an exploratory view of this schedule,
+not a claim that one agent wins in every population.</p>
+<h2>The next expensive move is a bridge</h2>
+<p>Sol will play the same market against the bot, Luna and Muse on ten new independent
+deals, fully rotated: 40 final Sol games plus a separate preflight. The preflight
+measures its real bill before more spending; no Sol result or price is inferred from
+this run. The campaign ceiling stays $50. Larger spending requires evidence that
+the extra comparison will answer a worthwhile question.</p>
+<p>All real phases have private numbered run notes and frozen configurations. Public
+exports contain no raw answers, prompts, secrets or account identifiers. Source,
+config and journal hashes retain the audit trail. <a href="../../RESEARCH.md">Study overview</a>.</p>
+</main><script id="evidence" type="application/json">{
+  "names": [
+    "luna",
+    "muse",
+    "deepseek",
+    "glm",
+    "solar",
+    "jev"
+  ],
+  "coverage": [
+    [
+      10,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      10,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      10,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      10,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      10,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      4,
+      10
+    ]
+  ],
+  "coverage_is_planned": false,
+  "experiments": [
+    {
+      "name": "alternate-route-smoke",
+      "id": "_league-20261004/alternate-smoke",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "5ae13797f2e98b0e7e3ec5b2876d4cc086b35bf900c3b4cc684597105ab65d0d",
+      "journal_sha256": "12b49ea3f46354fcffbcbe1b7437c15a2aee263c2da3e81acd8e14e4103765f4",
+      "completed_games": 4,
+      "void_games": 0,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.004010985,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00100274625,
+          "usd_per_usable": 0.00100274625,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.012032955,
+          "usd_per_12_calls": 0.012032955,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1869.5,
+          "mean_reasoning_tokens": 1810.75,
+          "p95_seconds": 21.10130852999864,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00604818,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.001512045,
+          "usd_per_usable": 0.001512045,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.01814454,
+          "usd_per_12_calls": 0.01814454,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 7439.5,
+          "mean_reasoning_tokens": 5952.75,
+          "p95_seconds": 152.69436217500476,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "friendli"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.01747425,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0043685625,
+          "usd_per_usable": 0.0043685625,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.052422750000000004,
+          "usd_per_12_calls": 0.052422750000000004,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 8283.75,
+          "mean_reasoning_tokens": 6494.0,
+          "p95_seconds": 178.31092800499172,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "951204d9affa0156d223f8e743e29a21b50516e4",
+      "git_dirty": false,
+      "config_hash": "aa45332b8d63f1a4a9f83dfaa7d41f9b299ec175359d7ff2caf494dcc6c4c1a7",
+      "journal_sha256": "c6acab4d39433b49b8d3d87f41d55bfb127917a3b57eaef358162cccdb9b9fc7",
+      "completed_games": 16,
+      "void_games": 16,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 6,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.2059540250338614,
+          "outcomes": {
+            "provider_error": 6
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.183691860010731,
+          "outcomes": {
+            "provider_error": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 5,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.1805752400076017,
+          "outcomes": {
+            "provider_error": 5
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 2,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.766323085030308,
+          "outcomes": {
+            "provider_error": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7366994000039995,
+          "outcomes": {
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 1,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.7307861999724992,
+          "outcomes": {
+            "provider_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v2/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "243e4c4b4cdd6fa3a0e1e7d2f49238dda3602619",
+      "git_dirty": false,
+      "config_hash": "e2bf47502ce3834883b58c0fc73966c0673c453e80c3b6fe1cf66a7009dea15d",
+      "journal_sha256": "2ad001273b761edbf2f3fe9e515606769b4b16cbd8ccb9ba6cb2b2a800ee3c01",
+      "completed_games": 16,
+      "void_games": 16,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.012982025,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0008654683333333333,
+          "usd_per_usable": 0.0008654683333333333,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.010385619999999998,
+          "usd_per_12_calls": 0.010385619999999998,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1553.3333333333333,
+          "mean_reasoning_tokens": 1500.5333333333333,
+          "p95_seconds": 24.57650939996818,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 15,
+          "usable": 15,
+          "known_cost_usd": 0.00677077,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00045138466666666663,
+          "usd_per_usable": 0.00045138466666666663,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.005416615999999999,
+          "usd_per_12_calls": 0.005416615999999999,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2573.0,
+          "mean_reasoning_tokens": 2489.0666666666666,
+          "p95_seconds": 8.581982099992455,
+          "outcomes": {
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 16,
+          "usable": 16,
+          "known_cost_usd": 0.012376326,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.000773520375,
+          "usd_per_usable": 0.000773520375,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0092822445,
+          "usd_per_12_calls": 0.0092822445,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2986.0625,
+          "mean_reasoning_tokens": 2924.75,
+          "p95_seconds": 69.47533277502225,
+          "outcomes": {
+            "ok": 16
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "deepinfra/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0161018816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0040254704,
+          "usd_per_usable": 0.0040254704,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0483056448,
+          "usd_per_12_calls": 0.0483056448,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 9235.0,
+          "mean_reasoning_tokens": 9149.75,
+          "p95_seconds": 84.80164375001331,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "deepinfra/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 3,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 2.116521550016478,
+          "outcomes": {
+            "rate_limited": 3
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00099904,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00049952,
+          "usd_per_usable": 0.00049952,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0059942400000000005,
+          "usd_per_12_calls": 0.0059942400000000005,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1024.0,
+          "mean_reasoning_tokens": 972.0,
+          "p95_seconds": 20.67870363499096,
+          "outcomes": {
+            "ok": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-100-preflight",
+      "id": "league-six-100-v3/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "6aa5df73bf03c7a54773837cdfeb772da8e62418",
+      "git_dirty": false,
+      "config_hash": "c201266ec9e762983f0e53fcc0609c8fc2c6967e4fa0a4ece6d467ca3547e1b1",
+      "journal_sha256": "2b9409b282edc19b51f6fc727322da58b9f14de5d61407227c8d0df93cc2ccd7",
+      "completed_games": 16,
+      "void_games": 16,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 27,
+          "usable": 27,
+          "known_cost_usd": 0.019331675,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007159879629629629,
+          "usd_per_usable": 0.0007159879629629629,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.008591855555555555,
+          "usd_per_12_calls": 0.008591855555555555,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1307.2592592592594,
+          "mean_reasoning_tokens": 1266.4814814814815,
+          "p95_seconds": 24.32975878002471,
+          "outcomes": {
+            "ok": 27
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 29,
+          "usable": 25,
+          "known_cost_usd": 0.011268828,
+          "unknown_cost_calls": 4,
+          "usd_per_call": null,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": null,
+          "usd_per_12_calls": null,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2212.6206896551726,
+          "mean_reasoning_tokens": 2148.9310344827586,
+          "p95_seconds": 120.26476319999202,
+          "outcomes": {
+            "ok": 25,
+            "malformed_json": 4
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 31,
+          "usable": 31,
+          "known_cost_usd": 0.022226304,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007169775483870967,
+          "usd_per_usable": 0.0007169775483870967,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.00860373058064516,
+          "usd_per_12_calls": 0.00860373058064516,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2739.7741935483873,
+          "mean_reasoning_tokens": 2693.032258064516,
+          "p95_seconds": 65.52714754999033,
+          "outcomes": {
+            "ok": 31
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00477288,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00119322,
+          "usd_per_usable": 0.00119322,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.01431864,
+          "usd_per_12_calls": 0.01431864,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 5681.25,
+          "mean_reasoning_tokens": 4890.25,
+          "p95_seconds": 94.5499021800031,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 3,
+          "known_cost_usd": 0.01178702,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002946755,
+          "usd_per_usable": 0.003929006666666667,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.03536106,
+          "usd_per_12_calls": 0.03536106,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 5543.5,
+          "mean_reasoning_tokens": 5483.75,
+          "p95_seconds": 225.34646545002465,
+          "outcomes": {
+            "ok": 3,
+            "timeout": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0041625416,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0010406354,
+          "usd_per_usable": 0.0010406354,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0124876248,
+          "usd_per_12_calls": 0.0124876248,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 3121.0,
+          "mean_reasoning_tokens": 3058.5,
+          "p95_seconds": 48.89212970999942,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-80-preflight",
+      "id": "league-six-80/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "40a82becdc8689302a0d5b8ae0399d68b0773390",
+      "git_dirty": false,
+      "config_hash": "ef7a70837002b85ed611c16689794edecfb9e2693456b1aed8236f511ab980b1",
+      "journal_sha256": "7991bcd2877a03e746f044f121deac60a427d0a7b70076701bf8457d644e3f6c",
+      "completed_games": 16,
+      "void_games": 16,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.00293785,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007344625,
+          "usd_per_usable": 0.0007344625,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.00881355,
+          "usd_per_12_calls": 0.00881355,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1434.75,
+          "mean_reasoning_tokens": 1376.0,
+          "p95_seconds": 15.365613225003472,
+          "outcomes": {
+            "ok": 4
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 3,
+          "usable": 2,
+          "known_cost_usd": 0.00093302,
+          "unknown_cost_calls": 1,
+          "usd_per_call": null,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": null,
+          "usd_per_12_calls": null,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1786.0,
+          "mean_reasoning_tokens": 1721.0,
+          "p95_seconds": 109.28318102002376,
+          "outcomes": {
+            "ok": 2,
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 5,
+          "usable": 4,
+          "known_cost_usd": 0.0030285999999999998,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006057199999999999,
+          "usd_per_usable": 0.0007571499999999999,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.007268639999999999,
+          "usd_per_12_calls": 0.007268639999999999,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2322.4,
+          "mean_reasoning_tokens": 2265.8,
+          "p95_seconds": 52.37427647999721,
+          "outcomes": {
+            "ok": 4,
+            "unavailable_model": 1
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 2,
+          "usable": 2,
+          "known_cost_usd": 0.00438993,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.002194965,
+          "usd_per_usable": 0.002194965,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.02633958,
+          "usd_per_12_calls": 0.02633958,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 11240.0,
+          "mean_reasoning_tokens": 9094.0,
+          "p95_seconds": 195.71347997001138,
+          "outcomes": {
+            "ok": 2
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.00104232,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00104232,
+          "usd_per_usable": 0.00104232,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.01250784,
+          "usd_per_12_calls": 0.01250784,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1635.0,
+          "mean_reasoning_tokens": 1565.0,
+          "p95_seconds": 15.308303300000262,
+          "outcomes": {
+            "ok": 1
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 1,
+          "usable": 1,
+          "known_cost_usd": 0.0028620816,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0028620816,
+          "usd_per_usable": 0.0028620816,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0343449792,
+          "usd_per_12_calls": 0.0343449792,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 10183.0,
+          "mean_reasoning_tokens": 10127.0,
+          "p95_seconds": 150.05002379999496,
+          "outcomes": {
+            "ok": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "typed-decision-qualification",
+      "id": "_league-20261004-continuation/decider-smoke",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "dcb83ddf13d9ccc77bf004da0ac4a9631dac2ea2",
+      "git_dirty": false,
+      "config_hash": "3c55bf19472c9d45866c4a9c6c2596c35f860a7020597b45fd897b1342b0c6ab",
+      "journal_sha256": "77ea038717c048ae912320d70082243ef17829768fe2fcd9e9a3d25b1b8d232b",
+      "completed_games": 16,
+      "void_games": 8,
+      "call_reservation_usd": 0.01,
+      "models": [
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v1",
+          "calls": 96,
+          "usable": 76,
+          "known_cost_usd": 0.018532248,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00019304425000000002,
+          "usd_per_usable": 0.00024384536842105264,
+          "completed_seat_games": 8,
+          "usd_per_game": 0.002316531,
+          "usd_per_12_calls": 0.002316531,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 670.9791666666666,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.751677225009189,
+          "outcomes": {
+            "ok": 76,
+            "malformed_json": 20
+          }
+        },
+        {
+          "agent_id": "solar",
+          "label": "Solar Decide",
+          "model": "upstage/solar-decide",
+          "route": [
+            "upstage/zdr"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v1",
+          "calls": 10,
+          "usable": 0,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 0.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 1.666666374981287,
+          "outcomes": {
+            "provider_error": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "typed-decision-qualification-menu-v2",
+      "id": "_league-20261004-continuation/decider-smoke-v2",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "6ef359dc94b05fdee731a60a72e24141c8accc6c",
+      "git_dirty": false,
+      "config_hash": "a42c371db18e5007e70873cda0b03a70df835a625b6c82894767381194079b23",
+      "journal_sha256": "1b24934d5e87ffdf03bface3b16c48eada502834df3b259d27a56acccf17203c",
+      "completed_games": 32,
+      "void_games": 0,
+      "call_reservation_usd": 0.01,
+      "models": [
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 96,
+          "usable": 96,
+          "known_cost_usd": 0.014768124,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00015383462500000001,
+          "usd_per_usable": 0.00015383462500000001,
+          "completed_seat_games": 8,
+          "usd_per_game": 0.0018460155,
+          "usd_per_12_calls": 0.0018460155,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 315.4479166666667,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.6926701499760384,
+          "outcomes": {
+            "ok": 96
+          }
+        },
+        {
+          "agent_id": "solar",
+          "label": "Solar Decide",
+          "model": "upstage/solar-decide",
+          "route": [
+            "upstage/zdr"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 96,
+          "usable": 96,
+          "known_cost_usd": 0.01796895,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0001871765625,
+          "usd_per_usable": 0.0001871765625,
+          "completed_seat_games": 8,
+          "usd_per_game": 0.00224611875,
+          "usd_per_12_calls": 0.00224611875,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 7.135416666666667,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 29.413713049973012,
+          "outcomes": {
+            "ok": 96
+          }
+        },
+        {
+          "agent_id": "mercury_decide",
+          "label": "Mercury Decide (free)",
+          "model": "inception/mercury-decide:free",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 96,
+          "usable": 96,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": 0.0,
+          "completed_seat_games": 8,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 3.15625,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 24.92799552498036,
+          "outcomes": {
+            "ok": 96
+          }
+        },
+        {
+          "agent_id": "pplx",
+          "label": "Pplx Decider 27B",
+          "model": "perplexity/pplx-decider-v1-27b",
+          "route": [
+            "perplexity"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 96,
+          "usable": 96,
+          "known_cost_usd": 0.01399748,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00014580708333333334,
+          "usd_per_usable": 0.00014580708333333334,
+          "completed_seat_games": 8,
+          "usd_per_game": 0.001749685,
+          "usd_per_12_calls": 0.001749685,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1.1666666666666667,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.2778243500069948,
+          "outcomes": {
+            "ok": 96
+          }
+        }
+      ]
+    },
+    {
+      "name": "full-output-deepseek-mimo-qualification",
+      "id": "_league-20261004-continuation/full-output-qualification",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "106508665c3f9220b24158f758ad0b1302d3f300",
+      "git_dirty": false,
+      "config_hash": "93979783141f06a3aa99da602b8b9de82c42a08caeef026bd048bc6422f6c2d9",
+      "journal_sha256": "cdd96313411ae0d7689fd609c0929914ce01c3a3fb8648206c893028308e8bd6",
+      "completed_games": 24,
+      "void_games": 0,
+      "call_reservation_usd": 0.12,
+      "models": [
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.208154772,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00144551925,
+          "usd_per_usable": 0.00144551925,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.017346231,
+          "usd_per_12_calls": 0.017346231,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 7307.402777777777,
+          "mean_reasoning_tokens": 6485.361111111111,
+          "p95_seconds": 177.2089481550181,
+          "outcomes": {
+            "ok": 144
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 143,
+          "known_cost_usd": 0.26754336,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00185794,
+          "usd_per_usable": 0.0018709325874125874,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.02229528,
+          "usd_per_12_calls": 0.02229528,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 5348.736111111111,
+          "mean_reasoning_tokens": 4426.979166666667,
+          "p95_seconds": 384.60213942499536,
+          "outcomes": {
+            "ok": 143,
+            "malformed_json": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "paid-jev-route-health-after-free-quota",
+      "id": "_league-20261004-continuation/jev-paid-health",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "4eb3e10280307b1ec4cc7dedc98fefc9935b3487",
+      "git_dirty": false,
+      "config_hash": "fa354d8c864100e47e37bbe2619422121a5548bfb43ab476e5ec16b64237f532",
+      "journal_sha256": "43319446fe806bfd440716e894d055c3bb92e3ee7a7a11f14421697c18e8421b",
+      "completed_games": 4,
+      "void_games": 0,
+      "call_reservation_usd": 0.01,
+      "models": [
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 4,
+          "usable": 4,
+          "known_cost_usd": 0.0006139979999999999,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00015349949999999998,
+          "usd_per_usable": 0.00015349949999999998,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.0018419939999999998,
+          "usd_per_12_calls": 0.0018419939999999998,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 360.0,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.3203319900057977,
+          "outcomes": {
+            "ok": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-seven-assisted-56-preflight",
+      "id": "main/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "6ef359dc94b05fdee731a60a72e24141c8accc6c",
+      "git_dirty": false,
+      "config_hash": "478eed9d5fad6020872fab67c3a0ed778acb919d2ebd4f610daf2a4f1a9244ab",
+      "journal_sha256": "e1d5e1e877a11fc277712abf28bce1a5e37afcc17f1580838e66721d8635d867",
+      "completed_games": 8,
+      "void_games": 8,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 16,
+          "usable": 16,
+          "known_cost_usd": 0.005597635,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0003498521875,
+          "usd_per_usable": 0.0003498521875,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.00419822625,
+          "usd_per_12_calls": 0.00419822625,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 401.6875,
+          "mean_reasoning_tokens": 358.8125,
+          "p95_seconds": 6.847758250019979,
+          "outcomes": {
+            "ok": 16
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 18,
+          "usable": 15,
+          "known_cost_usd": 0.00721721,
+          "unknown_cost_calls": 3,
+          "usd_per_call": null,
+          "usd_per_usable": null,
+          "completed_seat_games": 0,
+          "usd_per_game": null,
+          "usd_per_12_calls": null,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2103.277777777778,
+          "mean_reasoning_tokens": 2045.611111111111,
+          "p95_seconds": 120.76309180498646,
+          "outcomes": {
+            "timeout": 3,
+            "ok": 15
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 16,
+          "usable": 16,
+          "known_cost_usd": 0.017787942,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.001111746375,
+          "usd_per_usable": 0.001111746375,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.0133409565,
+          "usd_per_12_calls": 0.0133409565,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 5163.1875,
+          "mean_reasoning_tokens": 4520.6875,
+          "p95_seconds": 258.93479909999587,
+          "outcomes": {
+            "ok": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-seven-assisted-v2-56-preflight",
+      "id": "main-v2/preflight",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "d563ba9e78f82e65686e75c877510c4d9515c9f8",
+      "git_dirty": false,
+      "config_hash": "576b1440fa0b4d848e3a12ce51d8e0cbe0b0ea96f7e13e8e656a8f92e6a70ea3",
+      "journal_sha256": "651e45dda8a92d62b2b0e32064b1ff409cf2e99da14ab4187f1d545b322e8ead",
+      "completed_games": 24,
+      "void_games": 5,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.04798847,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00033325326388888887,
+          "usd_per_usable": 0.00033325326388888887,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.003999039166666666,
+          "usd_per_12_calls": 0.003999039166666666,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 437.94444444444446,
+          "mean_reasoning_tokens": 404.0625,
+          "p95_seconds": 8.695994875006727,
+          "outcomes": {
+            "ok": 144
+          }
+        },
+        {
+          "agent_id": "mercury_decide",
+          "label": "Mercury Decide (free)",
+          "model": "inception/mercury-decide:free",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0,
+          "usd_per_usable": 0.0,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.0,
+          "usd_per_12_calls": 0.0,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 3.2291666666666665,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 3.7333985150005895,
+          "outcomes": {
+            "ok": 144
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 123,
+          "usable": 123,
+          "known_cost_usd": 0.080694382,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006560518861788618,
+          "usd_per_usable": 0.0006560518861788618,
+          "completed_seat_games": 7,
+          "usd_per_game": 0.007872622634146342,
+          "usd_per_12_calls": 0.007872622634146342,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1981.959349593496,
+          "mean_reasoning_tokens": 1942.5772357723577,
+          "p95_seconds": 70.84345637001678,
+          "outcomes": {
+            "ok": 123
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 143,
+          "known_cost_usd": 0.1999179,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00138831875,
+          "usd_per_usable": 0.0013980272727272729,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.016659825,
+          "usd_per_12_calls": 0.016659825,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 7007.152777777777,
+          "mean_reasoning_tokens": 6246.583333333333,
+          "p95_seconds": 193.44451906000032,
+          "outcomes": {
+            "ok": 143,
+            "truncated": 1
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 123,
+          "usable": 123,
+          "known_cost_usd": 0.07549417,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006137737398373983,
+          "usd_per_usable": 0.0006137737398373983,
+          "completed_seat_games": 7,
+          "usd_per_game": 0.00736528487804878,
+          "usd_per_12_calls": 0.00736528487804878,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 888.040650406504,
+          "mean_reasoning_tokens": 813.6666666666666,
+          "p95_seconds": 49.03047613999806,
+          "outcomes": {
+            "ok": 123
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 124,
+          "usable": 119,
+          "known_cost_usd": 0.2050755,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0016538346774193548,
+          "usd_per_usable": 0.0017233235294117646,
+          "completed_seat_games": 7,
+          "usd_per_game": 0.019846016129032258,
+          "usd_per_12_calls": 0.019846016129032258,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 4639.1612903225805,
+          "mean_reasoning_tokens": 4610.25,
+          "p95_seconds": 431.40134668503885,
+          "outcomes": {
+            "ok": 119,
+            "truncated": 4,
+            "timeout": 1
+          }
+        },
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 123,
+          "usable": 123,
+          "known_cost_usd": 0.018969846,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00015422639024390242,
+          "usd_per_usable": 0.00015422639024390242,
+          "completed_seat_games": 7,
+          "usd_per_game": 0.0018507166829268289,
+          "usd_per_12_calls": 0.0018507166829268289,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 321.5934959349593,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.39752732996712437,
+          "outcomes": {
+            "ok": 123
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-assisted-v4-40",
+      "id": "_league-20261004-continuation/main-v4",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "4eb3e10280307b1ec4cc7dedc98fefc9935b3487",
+      "git_dirty": false,
+      "config_hash": "4f14567ca3e58289879bf4ab9e1f876fc3c3f8a1b065b14c6f9ac140daed8360",
+      "journal_sha256": "c63b7e9476382fed2fd6438759fa4373c6a8dc1d51e26dce0ee52fc9c06e26f8",
+      "completed_games": 23,
+      "void_games": 16,
+      "call_reservation_usd": 0.12,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 122,
+          "usable": 122,
+          "known_cost_usd": 0.040663255,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00033330536885245904,
+          "usd_per_usable": 0.00033330536885245904,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.003999664426229508,
+          "usd_per_12_calls": 0.003999664426229508,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 434.3114754098361,
+          "mean_reasoning_tokens": 399.1885245901639,
+          "p95_seconds": 9.55723865998443,
+          "outcomes": {
+            "ok": 122
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 124,
+          "usable": 124,
+          "known_cost_usd": 0.081122944,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006542172903225807,
+          "usd_per_usable": 0.0006542172903225807,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.007850607483870968,
+          "usd_per_12_calls": 0.007850607483870968,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1964.7983870967741,
+          "mean_reasoning_tokens": 1925.4193548387098,
+          "p95_seconds": 67.1933435000159,
+          "outcomes": {
+            "ok": 124
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 89,
+          "usable": 89,
+          "known_cost_usd": 0.10350095399999999,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0011629320674157303,
+          "usd_per_usable": 0.0011629320674157303,
+          "completed_seat_games": 0,
+          "usd_per_game": 0.013955184808988764,
+          "usd_per_12_calls": 0.013955184808988764,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 5681.168539325843,
+          "mean_reasoning_tokens": 5043.224719101124,
+          "p95_seconds": 246.68558904002418,
+          "outcomes": {
+            "ok": 89
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 102,
+          "usable": 102,
+          "known_cost_usd": 0.07528316,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007380701960784313,
+          "usd_per_usable": 0.0007380701960784313,
+          "completed_seat_games": 7,
+          "usd_per_game": 0.008856842352941176,
+          "usd_per_12_calls": 0.008856842352941176,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1110.2745098039215,
+          "mean_reasoning_tokens": 1048.9117647058824,
+          "p95_seconds": 92.24224885500716,
+          "outcomes": {
+            "ok": 102
+          }
+        },
+        {
+          "agent_id": "mimo",
+          "label": "MiMo V2.6 Flash",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "route": [
+            "xiaomi/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 122,
+          "usable": 121,
+          "known_cost_usd": 0.17427788,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.001428507213114754,
+          "usd_per_usable": 0.0014403130578512396,
+          "completed_seat_games": 3,
+          "usd_per_game": 0.017142086557377048,
+          "usd_per_12_calls": 0.017142086557377048,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 3818.9836065573772,
+          "mean_reasoning_tokens": 3789.22131147541,
+          "p95_seconds": 249.59403476002598,
+          "outcomes": {
+            "ok": 121,
+            "truncated": 1
+          }
+        },
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 92,
+          "usable": 92,
+          "known_cost_usd": 0.014212716,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00015448604347826088,
+          "usd_per_usable": 0.00015448604347826088,
+          "completed_seat_games": 3,
+          "usd_per_game": 0.0018538325217391306,
+          "usd_per_12_calls": 0.0018538325217391306,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 322.8695652173913,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.42058378997899126,
+          "outcomes": {
+            "ok": 92
+          }
+        }
+      ]
+    },
+    {
+      "name": "cheap-league-six-assisted-v5-solar-40",
+      "id": "_league-20261004-continuation/main-v5",
+      "is_final": true,
+      "status": "completed",
+      "source_commit": "66b45306724c5b4c599777cd1418ded17105e4da",
+      "git_dirty": false,
+      "config_hash": "34129fd45474873d90ee5a73120a35c48d759139b035ba826b8812f0831b3701",
+      "journal_sha256": "06fe9034ed941923830c657310bced55a4256ac74c5423d872e5a0bc51584b15",
+      "completed_games": 80,
+      "void_games": 0,
+      "call_reservation_usd": 0.12,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.155925325,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00032484442708333335,
+          "usd_per_usable": 0.00032484442708333335,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.003898133125,
+          "usd_per_12_calls": 0.003898133125,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 422.4125,
+          "mean_reasoning_tokens": 388.49583333333334,
+          "p95_seconds": 9.684291915025094,
+          "outcomes": {
+            "ok": 480
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.310282682,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006464222541666666,
+          "usd_per_usable": 0.0006464222541666666,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.007757067049999999,
+          "usd_per_12_calls": 0.007757067049999998,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 1942.7520833333333,
+          "mean_reasoning_tokens": 1904.5416666666667,
+          "p95_seconds": 73.67504353492403,
+          "outcomes": {
+            "ok": 480
+          }
+        },
+        {
+          "agent_id": "deepseek",
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "route": [
+            "decart/fp4"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.603660204,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0012576254249999999,
+          "usd_per_usable": 0.0012576254249999999,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.0150915051,
+          "usd_per_12_calls": 0.0150915051,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 6239.695833333333,
+          "mean_reasoning_tokens": 5588.452083333334,
+          "p95_seconds": 308.45945073500036,
+          "outcomes": {
+            "ok": 480
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.30546761,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006363908541666667,
+          "usd_per_usable": 0.0006363908541666667,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.00763669025,
+          "usd_per_12_calls": 0.00763669025,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 917.9145833333333,
+          "mean_reasoning_tokens": 853.70625,
+          "p95_seconds": 57.15420975998851,
+          "outcomes": {
+            "ok": 480
+          }
+        },
+        {
+          "agent_id": "solar",
+          "label": "Solar Decide",
+          "model": "upstage/solar-decide",
+          "route": [
+            "upstage/zdr"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.09021085,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00018793927083333333,
+          "usd_per_usable": 0.00018793927083333333,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.00225527125,
+          "usd_per_12_calls": 0.00225527125,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 7.164583333333334,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 17.195819889975244,
+          "outcomes": {
+            "ok": 480
+          }
+        },
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 480,
+          "usable": 480,
+          "known_cost_usd": 0.074132646,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0001544430125,
+          "usd_per_usable": 0.0001544430125,
+          "completed_seat_games": 40,
+          "usd_per_game": 0.0018533161499999999,
+          "usd_per_12_calls": 0.0018533161499999999,
+          "game_cost_basis": "all phase charges / completed seat games",
+          "mean_output_tokens": 320.14166666666665,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.4372315699874889,
+          "outcomes": {
+            "ok": 480
+          }
+        }
+      ]
+    },
+    {
+      "name": "mercury-json-object-assisted-smoke",
+      "id": "_league-20261004-continuation/mercury-json-object",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "6ef359dc94b05fdee731a60a72e24141c8accc6c",
+      "git_dirty": false,
+      "config_hash": "381539a663f756fa3202297d4591121b3b5241c32eb8b1b978f8de3a540aaf08",
+      "journal_sha256": "14afa4b6f877adbd3b88422ac3a71d126e2c9248e481bd5e97ad9ff661e13fbd",
+      "completed_games": 3,
+      "void_games": 2,
+      "call_reservation_usd": 0.025,
+      "models": [
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 16,
+          "usable": 14,
+          "known_cost_usd": 0.006793288,
+          "unknown_cost_calls": 2,
+          "usd_per_call": null,
+          "usd_per_usable": null,
+          "completed_seat_games": 1,
+          "usd_per_game": null,
+          "usd_per_12_calls": null,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2307.375,
+          "mean_reasoning_tokens": 2218.1875,
+          "p95_seconds": 120.26796692500648,
+          "outcomes": {
+            "ok": 14,
+            "timeout": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "glm-muse-jev-complete-population-qualification",
+      "id": "_league-20261004-continuation/shared-qualification",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "2ce98151f2694e22503a0f81782065b71a19fb84",
+      "git_dirty": false,
+      "config_hash": "30a3c8243e2893f7bfef11508fe1d541f368656aa7bebbecfbb81db7e3a697bd",
+      "journal_sha256": "ae8cfe2ce4617d9a7f4e567ad33aeb584f7a7fa5171521697119a9a69612b3ca",
+      "completed_games": 9,
+      "void_games": 8,
+      "call_reservation_usd": 0.12,
+      "models": [
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 86,
+          "usable": 86,
+          "known_cost_usd": 0.050588086,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0005882335581395349,
+          "usd_per_usable": 0.0005882335581395349,
+          "completed_seat_games": 1,
+          "usd_per_game": 0.0070588026976744185,
+          "usd_per_12_calls": 0.0070588026976744185,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1689.0581395348838,
+          "mean_reasoning_tokens": 1649.8953488372092,
+          "p95_seconds": 47.1954719999776,
+          "outcomes": {
+            "ok": 86
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 87,
+          "usable": 86,
+          "known_cost_usd": 0.05595905,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006432074712643678,
+          "usd_per_usable": 0.0006506866279069768,
+          "completed_seat_games": 1,
+          "usd_per_game": 0.007718489655172414,
+          "usd_per_12_calls": 0.007718489655172414,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 940.1494252873563,
+          "mean_reasoning_tokens": 873.2873563218391,
+          "p95_seconds": 79.04354981000073,
+          "outcomes": {
+            "ok": 86,
+            "provider_error": 1
+          }
+        },
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 84,
+          "usable": 84,
+          "known_cost_usd": 0.012963594,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0001543285,
+          "usd_per_usable": 0.0001543285,
+          "completed_seat_games": 1,
+          "usd_per_game": 0.001851942,
+          "usd_per_12_calls": 0.001851942,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 322.4761904761905,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.44193764000374347,
+          "outcomes": {
+            "ok": 84
+          }
+        }
+      ]
+    },
+    {
+      "name": "glm-muse-jev-recovered-qualification",
+      "id": "_league-20261004-continuation/shared-qualification-v2",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "891e0f836119386c306a9aeb0e12f99b6c52074a",
+      "git_dirty": false,
+      "config_hash": "5539de4959852fd63019a7d084068513a67cb14225101c1614466cd4baf4c663",
+      "journal_sha256": "cec87949663faacf513546eb8d0751344d4497a57f682416e0d51377bac8c04a",
+      "completed_games": 12,
+      "void_games": 0,
+      "call_reservation_usd": 0.12,
+      "models": [
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.09409346,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006534268055555556,
+          "usd_per_usable": 0.0006534268055555556,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.007841121666666666,
+          "usd_per_12_calls": 0.007841121666666666,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2000.5208333333333,
+          "mean_reasoning_tokens": 1962.298611111111,
+          "p95_seconds": 65.69179571004057,
+          "outcomes": {
+            "ok": 144
+          }
+        },
+        {
+          "agent_id": "glm",
+          "label": "GLM 5.3 Flash",
+          "model": "z-ai/glm-5.3-flash",
+          "route": [
+            "z-ai/fp8"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.09695307,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0006732852083333334,
+          "usd_per_usable": 0.0006732852083333334,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.0080794225,
+          "usd_per_12_calls": 0.0080794225,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1004.0833333333334,
+          "mean_reasoning_tokens": 939.8194444444445,
+          "p95_seconds": 63.39976696002995,
+          "outcomes": {
+            "ok": 144
+          }
+        },
+        {
+          "agent_id": "jev",
+          "label": "Jev 1.13",
+          "model": "typesafe/jev-1.13",
+          "route": [
+            "typesafe"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.0222348,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00015440833333333332,
+          "usd_per_usable": 0.00015440833333333332,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.0018528999999999998,
+          "usd_per_12_calls": 0.0018528999999999998,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 319.86805555555554,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 0.39948273499321657,
+          "outcomes": {
+            "ok": 144
+          }
+        }
+      ]
+    },
+    {
+      "name": "six-route-smoke-20261004",
+      "id": "_league-20261004-continuation/smoke",
+      "is_final": false,
+      "status": "stopped",
+      "source_commit": "660ad2f6656196831dd2ad765c38c9743279584a",
+      "git_dirty": false,
+      "config_hash": "7281d2cc5eeb65bf1886c46349bbddc112c34dd1dfdcd228c0f207341fe59270",
+      "journal_sha256": "c6ba17a737a1b212a98a4ddf80329eb6db358a3226ea7adb5396e80ce6db4227",
+      "completed_games": 3,
+      "void_games": 2,
+      "call_reservation_usd": 0.1,
+      "models": [
+        {
+          "agent_id": "luna",
+          "label": "GPT-6 Luna",
+          "model": "openai/gpt-6-luna",
+          "route": [
+            "openai"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 6,
+          "usable": 6,
+          "known_cost_usd": 0.004339465,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0007232441666666666,
+          "usd_per_usable": 0.0007232441666666666,
+          "completed_seat_games": 1,
+          "usd_per_game": 0.00867893,
+          "usd_per_12_calls": 0.00867893,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 1205.0,
+          "mean_reasoning_tokens": 1161.0,
+          "p95_seconds": 19.183343074982986,
+          "outcomes": {
+            "ok": 6
+          }
+        },
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 8,
+          "usable": 7,
+          "known_cost_usd": 0.00308329,
+          "unknown_cost_calls": 1,
+          "usd_per_call": null,
+          "usd_per_usable": null,
+          "completed_seat_games": 1,
+          "usd_per_game": null,
+          "usd_per_12_calls": null,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2173.875,
+          "mean_reasoning_tokens": 2119.625,
+          "p95_seconds": 81.22927846500237,
+          "outcomes": {
+            "ok": 7,
+            "timeout": 1
+          }
+        },
+        {
+          "agent_id": "muse",
+          "label": "Muse Spark Contributor",
+          "model": "meta/muse-spark-1.3-contributor",
+          "route": [
+            "meta"
+          ],
+          "protocol": "openrouter",
+          "track": "rules_only",
+          "action_menu": null,
+          "calls": 7,
+          "usable": 7,
+          "known_cost_usd": 0.0059643000000000005,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.0008520428571428572,
+          "usd_per_usable": 0.0008520428571428572,
+          "completed_seat_games": 1,
+          "usd_per_game": 0.010224514285714286,
+          "usd_per_12_calls": 0.010224514285714286,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 3370.5714285714284,
+          "mean_reasoning_tokens": 3322.714285714286,
+          "p95_seconds": 110.7571063500014,
+          "outcomes": {
+            "ok": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "mercury-stream-assisted-smoke",
+      "id": "_league-20261004-continuation/smoke-stream",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "dcb83ddf13d9ccc77bf004da0ac4a9631dac2ea2",
+      "git_dirty": false,
+      "config_hash": "84ffba36ffa74ed3b04de8aec63e8629bab619464ddf208c686e7abcabac34cb",
+      "journal_sha256": "1b72d96232cc77c10304f2b9ff9b526a0b93c3be314b89fd20f4e4b9176273f9",
+      "completed_games": 4,
+      "void_games": 0,
+      "call_reservation_usd": 0.025,
+      "models": [
+        {
+          "agent_id": "mercury",
+          "label": "Mercury 2.5",
+          "model": "inception/mercury-2.5",
+          "route": [
+            "inception"
+          ],
+          "protocol": "openrouter",
+          "track": "assisted",
+          "action_menu": null,
+          "calls": 12,
+          "usable": 12,
+          "known_cost_usd": 0.00561034,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00046752833333333336,
+          "usd_per_usable": 0.00046752833333333336,
+          "completed_seat_games": 4,
+          "usd_per_game": 0.00561034,
+          "usd_per_12_calls": 0.00561034,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 2470.0,
+          "mean_reasoning_tokens": 2404.1666666666665,
+          "p95_seconds": 7.953553849985473,
+          "outcomes": {
+            "ok": 12
+          }
+        }
+      ]
+    },
+    {
+      "name": "solar-decide-exact-three-deal-qualification",
+      "id": "_league-20261004-continuation/solar-qualification",
+      "is_final": false,
+      "status": "completed",
+      "source_commit": "5b353c39c07df9742e5024142936d40893d4b86b",
+      "git_dirty": false,
+      "config_hash": "e4111868a2325253c4aca6a064dbbb611e1a2562cee637ce59d32650a99f8e03",
+      "journal_sha256": "89ca86e1df8c982c844486f60eca2fbd7ab60b680cdd3964cc96e60ed1f5c9e0",
+      "completed_games": 12,
+      "void_games": 0,
+      "call_reservation_usd": 0.01,
+      "models": [
+        {
+          "agent_id": "solar",
+          "label": "Solar Decide",
+          "model": "upstage/solar-decide",
+          "route": [
+            "upstage/zdr"
+          ],
+          "protocol": "openrouter_decisions",
+          "track": "assisted",
+          "action_menu": "market_grid_v2",
+          "calls": 144,
+          "usable": 144,
+          "known_cost_usd": 0.0269738,
+          "unknown_cost_calls": 0,
+          "usd_per_call": 0.00018731805555555556,
+          "usd_per_usable": 0.00018731805555555556,
+          "completed_seat_games": 12,
+          "usd_per_game": 0.002247816666666667,
+          "usd_per_12_calls": 0.002247816666666667,
+          "game_cost_basis": "12-call equivalent",
+          "mean_output_tokens": 7.076388888888889,
+          "mean_reasoning_tokens": 0.0,
+          "p95_seconds": 16.244673420023172,
+          "outcomes": {
+            "ok": 144
+          }
+        }
+      ]
+    }
+  ],
+  "quality_passed": true,
+  "quality": {
+    "passed": true,
+    "failures": [],
+    "models": {
+      "luna": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 9684.291915025093,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.155925325
+      },
+      "deepseek": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 308459.45073500037,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.6036602040000001
+      },
+      "glm": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 57154.20975998851,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.30546761
+      },
+      "muse": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 73675.04353492403,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.310282682
+      },
+      "jev": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 437.2315699874889,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.074132646
+      },
+      "solar": {
+        "calls": 480,
+        "usable": 480,
+        "valid_call_rate": 1.0,
+        "truncated": 0,
+        "p95_latency_ms": 17195.819889975246,
+        "unknown_cost_calls": 0,
+        "known_cost_usd": 0.09021084999999998
+      }
+    },
+    "criteria": {
+      "min_valid_call_rate": 0.95,
+      "min_calls_per_model": 100,
+      "max_p95_latency_ms": 900000.0,
+      "require_known_cost": true
+    },
+    "config_hash": "34129fd45474873d90ee5a73120a35c48d759139b035ba826b8812f0831b3701",
+    "provenance": {
+      "source_sha256": "e5298f845f1bd9a6984a0328697a63a63403d56a53f46ac53e68da51c9e82834",
+      "benchmark_version": "0.4",
+      "package_version": "0.4.0",
+      "python": "3.13",
+      "dependencies": {
+        "numpy": "2.5.2",
+        "scipy": "1.18.1",
+        "pyarrow": "25.0.1",
+        "polars": "1.44.1",
+        "pydantic": "2.13.5",
+        "httpx": "0.28.1",
+        "tenacity": "9.1.4",
+        "PyYAML": "6.0.3",
+        "orjson": "3.12.0",
+        "anthropic": "1.4.0"
+      },
+      "prompt_files": {
+        "assisted.md": "a22812a6fbb0299023609a85e202e438fb5c0f13fe880294100e4c0de5fbd115",
+        "memory.md": "9eaa01e42c3ca49a4a4422dd1d9139fa193f03d434a1488cb19282be45aecad5",
+        "response.md": "af7ac74b95f8ed085059f27ace94a01664bb5fd814c6d54dde678616a08ebba2",
+        "rules_discovery.md": "b836cc8324b69552e71d9833a60823d93fadfc928275d096ee0e13245fc99906",
+        "rules_standard.md": "1d29b3e7107ccadf31567da5fe0da056d158054f8fb36d0b1d4c1af168d40458",
+        "strategy.md": "28b9e189990ca1830cc18c5800cd4a4e6b6b577a051b89d18426eb4c9f91724f"
+      },
+      "custom_pricing": {}
+    },
+    "archived_void_games": 0,
+    "call_denominator": "all lifetime calls, including archived and unfinished games",
+    "note": "A gate validates this sample; it cannot guarantee future API reliability."
+  },
+  "known_call_cost_usd": 3.7801252638,
+  "unknown_cost_calls": 11,
+  "unknown_cost_reserved_usd": 0.9500000000000001,
+  "design": {
+    "models": 6,
+    "independent_deals": 10,
+    "table_games": 80,
+    "seat_games_per_model": 40,
+    "final_calls": 2880
+  },
+  "source_config_hash": "34129fd45474873d90ee5a73120a35c48d759139b035ba826b8812f0831b3701",
+  "partitions": [
+    {
+      "name": "split-00-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "muse",
+        "deepseek"
+      ],
+      "deal_indices": [
+        0
+      ]
+    },
+    {
+      "name": "split-00-b",
+      "models": [
+        "fundamentalist",
+        "glm",
+        "solar",
+        "jev"
+      ],
+      "deal_indices": [
+        0
+      ]
+    },
+    {
+      "name": "split-01-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "muse",
+        "glm"
+      ],
+      "deal_indices": [
+        1
+      ]
+    },
+    {
+      "name": "split-01-b",
+      "models": [
+        "fundamentalist",
+        "deepseek",
+        "solar",
+        "jev"
+      ],
+      "deal_indices": [
+        1
+      ]
+    },
+    {
+      "name": "split-02-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "muse",
+        "solar"
+      ],
+      "deal_indices": [
+        2
+      ]
+    },
+    {
+      "name": "split-02-b",
+      "models": [
+        "fundamentalist",
+        "deepseek",
+        "glm",
+        "jev"
+      ],
+      "deal_indices": [
+        2
+      ]
+    },
+    {
+      "name": "split-03-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "muse",
+        "jev"
+      ],
+      "deal_indices": [
+        3
+      ]
+    },
+    {
+      "name": "split-03-b",
+      "models": [
+        "fundamentalist",
+        "deepseek",
+        "glm",
+        "solar"
+      ],
+      "deal_indices": [
+        3
+      ]
+    },
+    {
+      "name": "split-04-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "deepseek",
+        "glm"
+      ],
+      "deal_indices": [
+        4
+      ]
+    },
+    {
+      "name": "split-04-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "solar",
+        "jev"
+      ],
+      "deal_indices": [
+        4
+      ]
+    },
+    {
+      "name": "split-05-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "deepseek",
+        "solar"
+      ],
+      "deal_indices": [
+        5
+      ]
+    },
+    {
+      "name": "split-05-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "glm",
+        "jev"
+      ],
+      "deal_indices": [
+        5
+      ]
+    },
+    {
+      "name": "split-06-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "deepseek",
+        "jev"
+      ],
+      "deal_indices": [
+        6
+      ]
+    },
+    {
+      "name": "split-06-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "glm",
+        "solar"
+      ],
+      "deal_indices": [
+        6
+      ]
+    },
+    {
+      "name": "split-07-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "glm",
+        "solar"
+      ],
+      "deal_indices": [
+        7
+      ]
+    },
+    {
+      "name": "split-07-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "deepseek",
+        "jev"
+      ],
+      "deal_indices": [
+        7
+      ]
+    },
+    {
+      "name": "split-08-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "glm",
+        "jev"
+      ],
+      "deal_indices": [
+        8
+      ]
+    },
+    {
+      "name": "split-08-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "deepseek",
+        "solar"
+      ],
+      "deal_indices": [
+        8
+      ]
+    },
+    {
+      "name": "split-09-a",
+      "models": [
+        "fundamentalist",
+        "luna",
+        "solar",
+        "jev"
+      ],
+      "deal_indices": [
+        9
+      ]
+    },
+    {
+      "name": "split-09-b",
+      "models": [
+        "fundamentalist",
+        "muse",
+        "deepseek",
+        "glm"
+      ],
+      "deal_indices": [
+        9
+      ]
+    }
+  ],
+  "allowance_usd": 10,
+  "primary_metric": "seat-rotated mean chip profit; Elo-scale ratings secondary",
+  "summary": {
+    "games": 80,
+    "blocks": 20,
+    "independent_deals": 10,
+    "resampling_unit": "deal_seed",
+    "populations": [
+      "split-00-a",
+      "split-00-b",
+      "split-01-a",
+      "split-01-b",
+      "split-02-a",
+      "split-02-b",
+      "split-03-a",
+      "split-03-b",
+      "split-04-a",
+      "split-04-b",
+      "split-05-a",
+      "split-05-b",
+      "split-06-a",
+      "split-06-b",
+      "split-07-a",
+      "split-07-b",
+      "split-08-a",
+      "split-08-b",
+      "split-09-a",
+      "split-09-b"
+    ],
+    "confidence_level": 0.95,
+    "warnings": [
+      "deal seeds are reused across populations (10 unique seeds for 20 rotation blocks): bootstrap resamples whole deal-seed clusters across populations; rotation blocks are not independent deals",
+      "only 10 independent deals (20 rotation blocks): treat every interval as exploratory, not as a model-performance claim (see docs/methodology.md)",
+      "agents did not all face the same opponent populations, so the pooled paired P&L column is not a like-for-like ranking; read the per-population table and the pairwise differences instead"
+    ],
+    "excluded": {
+      "void_games": 0,
+      "void_kinds": {},
+      "incomplete_blocks": 0,
+      "incomplete_block_games": 0
+    },
+    "market": {
+      "trades_per_game": 9.4625,
+      "mean_trade_price": 10.8217,
+      "goal_premium_early": 2.4467,
+      "goal_premium_late": 2.3092,
+      "price_volatility": 4.6616,
+      "mean_spread": 9.3328,
+      "two_sided_fraction": 0.0789,
+      "extreme_prints": 0
+    },
+    "agents": [
+      {
+        "agent_id": "muse",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-a",
+          "split-01-a",
+          "split-02-a",
+          "split-03-a",
+          "split-04-b",
+          "split-05-b",
+          "split-06-b",
+          "split-07-b",
+          "split-08-b",
+          "split-09-b"
+        ],
+        "paired_profit": {
+          "point": 22.925,
+          "low": 9.0494,
+          "high": 34.6,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.001
+        },
+        "mean_profit": 22.925,
+        "median_profit": 13.5,
+        "profit_sd": 63.0748,
+        "profit_quantiles": {
+          "p05": -63.0,
+          "p25": -27.25,
+          "p75": 65.75,
+          "p95": 119.3
+        },
+        "first_place_rate": 0.35,
+        "mean_rank": 2.15,
+        "decomposition": {
+          "trading_pnl": 19.925,
+          "card_payout": 22.0,
+          "majority_share": 31.0,
+          "majority_win_rate": 0.325
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0,
+          "rejections": {},
+          "quotes_posted": 8.05,
+          "aggressor_share": 0.5686
+        },
+        "inventory": {
+          "turnover": 0.6375,
+          "dead_inventory": 6.575,
+          "goal_card_share": 0.2362,
+          "spend_per_terminal_dollar": 0.4392
+        },
+        "beliefs": {
+          "predictions": 80,
+          "brier": 0.6566,
+          "log_loss": 1.2246,
+          "accuracy": 0.4875,
+          "ece": 0.0841,
+          "belief_regret": -0.0769,
+          "time_to_confidence": null,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 1.8564,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 7,
+              "mean_confidence": 0.2955,
+              "accuracy": 0.4286
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 43,
+              "mean_confidence": 0.3609,
+              "accuracy": 0.3953
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 22,
+              "mean_confidence": 0.4605,
+              "accuracy": 0.5455
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 7,
+              "mean_confidence": 0.5633,
+              "accuracy": 0.8571
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 1,
+              "mean_confidence": 0.6091,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 322,
+          "trades_scored": 145,
+          "mean_quote_edge_chips": 6.0664,
+          "mean_trade_edge_chips": 6.1857,
+          "negative_trade_edge_rate": 0.1724
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 1237071,
+          "output_tokens": 932521,
+          "cost_usd": 0.310283,
+          "mean_latency_ms": 36017.486,
+          "profit_per_dollar": 2955.3696
+        },
+        "robustness": {
+          "by_population": {
+            "split-01-a": 9.5,
+            "split-02-a": 24.0,
+            "split-03-a": 27.0,
+            "split-00-a": 39.5,
+            "split-04-b": 39.25,
+            "split-05-b": 40.0,
+            "split-06-b": 44.5,
+            "split-07-b": -21.75,
+            "split-08-b": 31.5,
+            "split-09-b": -4.25
+          },
+          "worst_population": {
+            "population": "split-07-b",
+            "mean_profit": -21.75
+          }
+        }
+      },
+      {
+        "agent_id": "deepseek",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-a",
+          "split-01-b",
+          "split-02-b",
+          "split-03-b",
+          "split-04-a",
+          "split-05-a",
+          "split-06-a",
+          "split-07-b",
+          "split-08-b",
+          "split-09-b"
+        ],
+        "paired_profit": {
+          "point": 21.775,
+          "low": 11.725,
+          "high": 31.1,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.0001
+        },
+        "mean_profit": 21.775,
+        "median_profit": 15.0,
+        "profit_sd": 52.7245,
+        "profit_quantiles": {
+          "p05": -46.65,
+          "p25": -23.5,
+          "p75": 62.75,
+          "p95": 110.8
+        },
+        "first_place_rate": 0.375,
+        "mean_rank": 2.1,
+        "decomposition": {
+          "trading_pnl": 11.7,
+          "card_payout": 24.75,
+          "majority_share": 35.325,
+          "majority_win_rate": 0.425
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0,
+          "rejections": {},
+          "quotes_posted": 8.425,
+          "aggressor_share": 0.5478
+        },
+        "inventory": {
+          "turnover": 0.575,
+          "dead_inventory": 7.675,
+          "goal_card_share": 0.2619,
+          "spend_per_terminal_dollar": 0.4465
+        },
+        "beliefs": {
+          "predictions": 80,
+          "brier": 0.6946,
+          "log_loss": 1.2876,
+          "accuracy": 0.375,
+          "ece": 0.0862,
+          "belief_regret": -0.014,
+          "time_to_confidence": null,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 1.8908,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 16,
+              "mean_confidence": 0.2903,
+              "accuracy": 0.125
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 48,
+              "mean_confidence": 0.3772,
+              "accuracy": 0.4167
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 10,
+              "mean_confidence": 0.461,
+              "accuracy": 0.5
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 4,
+              "mean_confidence": 0.5465,
+              "accuracy": 0.25
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 2,
+              "mean_confidence": 0.6091,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 338,
+          "trades_scored": 125,
+          "mean_quote_edge_chips": 5.4314,
+          "mean_trade_edge_chips": 6.4196,
+          "negative_trade_edge_rate": 0.224
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 562706,
+          "output_tokens": 2995054,
+          "cost_usd": 0.60366,
+          "mean_latency_ms": 98940.2366,
+          "profit_per_dollar": 1442.8647
+        },
+        "robustness": {
+          "by_population": {
+            "split-01-b": 15.25,
+            "split-00-a": 16.25,
+            "split-02-b": 44.0,
+            "split-03-b": 30.0,
+            "split-04-a": 37.25,
+            "split-05-a": 30.0,
+            "split-06-a": 18.5,
+            "split-07-b": -6.0,
+            "split-08-b": 34.25,
+            "split-09-b": -1.75
+          },
+          "worst_population": {
+            "population": "split-07-b",
+            "mean_profit": -6.0
+          }
+        }
+      },
+      {
+        "agent_id": "luna",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-a",
+          "split-01-a",
+          "split-02-a",
+          "split-03-a",
+          "split-04-a",
+          "split-05-a",
+          "split-06-a",
+          "split-07-a",
+          "split-08-a",
+          "split-09-a"
+        ],
+        "paired_profit": {
+          "point": 3.4,
+          "low": -9.1,
+          "high": 15.95,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.60794
+        },
+        "mean_profit": 3.4,
+        "median_profit": -0.5,
+        "profit_sd": 57.9287,
+        "profit_quantiles": {
+          "p05": -82.0,
+          "p25": -39.25,
+          "p75": 39.0,
+          "p95": 107.6
+        },
+        "first_place_rate": 0.325,
+        "mean_rank": 2.4,
+        "decomposition": {
+          "trading_pnl": -5.35,
+          "card_payout": 25.0,
+          "majority_share": 33.75,
+          "majority_win_rate": 0.425
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0021,
+          "rejections": {
+            "not_an_improvement": 1
+          },
+          "quotes_posted": 8.2,
+          "aggressor_share": 0.4888
+        },
+        "inventory": {
+          "turnover": 0.5575,
+          "dead_inventory": 8.325,
+          "goal_card_share": 0.2687,
+          "spend_per_terminal_dollar": 0.5779
+        },
+        "beliefs": {
+          "predictions": 80,
+          "brier": 0.6906,
+          "log_loss": 1.2737,
+          "accuracy": 0.4,
+          "ece": 0.0953,
+          "belief_regret": -0.0279,
+          "time_to_confidence": null,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 1.8922,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 14,
+              "mean_confidence": 0.2896,
+              "accuracy": 0.1429
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 50,
+              "mean_confidence": 0.3727,
+              "accuracy": 0.44
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 12,
+              "mean_confidence": 0.471,
+              "accuracy": 0.5
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 2,
+              "mean_confidence": 0.5366,
+              "accuracy": 0.0
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 2,
+              "mean_confidence": 0.609,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 332,
+          "trades_scored": 106,
+          "mean_quote_edge_chips": 3.4259,
+          "mean_trade_edge_chips": 5.8893,
+          "negative_trade_edge_rate": 0.1981
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 365293,
+          "output_tokens": 202758,
+          "cost_usd": 0.155925,
+          "mean_latency_ms": 5538.0798,
+          "profit_per_dollar": 872.2124
+        },
+        "robustness": {
+          "by_population": {
+            "split-01-a": -5.0,
+            "split-02-a": 40.5,
+            "split-03-a": 22.75,
+            "split-00-a": -28.0,
+            "split-04-a": -13.75,
+            "split-05-a": -21.5,
+            "split-07-a": 16.5,
+            "split-06-a": 15.0,
+            "split-08-a": 0.0,
+            "split-09-a": 7.5
+          },
+          "worst_population": {
+            "population": "split-00-a",
+            "mean_profit": -28.0
+          }
+        }
+      },
+      {
+        "agent_id": "glm",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-b",
+          "split-01-a",
+          "split-02-b",
+          "split-03-b",
+          "split-04-a",
+          "split-05-b",
+          "split-06-b",
+          "split-07-a",
+          "split-08-a",
+          "split-09-b"
+        ],
+        "paired_profit": {
+          "point": -2.1,
+          "low": -18.275,
+          "high": 12.3012,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.79232
+        },
+        "mean_profit": -2.1,
+        "median_profit": -15.0,
+        "profit_sd": 60.5677,
+        "profit_quantiles": {
+          "p05": -79.5,
+          "p25": -59.25,
+          "p75": 47.75,
+          "p95": 105.1
+        },
+        "first_place_rate": 0.3,
+        "mean_rank": 2.55,
+        "decomposition": {
+          "trading_pnl": -8.1,
+          "card_payout": 25.5,
+          "majority_share": 30.5,
+          "majority_win_rate": 0.35
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0125,
+          "rejections": {
+            "no_resting_offer": 2,
+            "not_an_improvement": 3,
+            "no_resting_bid": 1
+          },
+          "quotes_posted": 8.2,
+          "aggressor_share": 0.5551
+        },
+        "inventory": {
+          "turnover": 0.5675,
+          "dead_inventory": 8.325,
+          "goal_card_share": 0.27,
+          "spend_per_terminal_dollar": 0.6362
+        },
+        "beliefs": {
+          "predictions": 480,
+          "brier": 0.6968,
+          "log_loss": 1.289,
+          "accuracy": 0.3979,
+          "ece": 0.1114,
+          "belief_regret": -0.0126,
+          "time_to_confidence": null,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 1.8894,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 86,
+              "mean_confidence": 0.2899,
+              "accuracy": 0.1395
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 298,
+              "mean_confidence": 0.3759,
+              "accuracy": 0.4597
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 67,
+              "mean_confidence": 0.471,
+              "accuracy": 0.4328
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 17,
+              "mean_confidence": 0.5506,
+              "accuracy": 0.0588
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 12,
+              "mean_confidence": 0.6108,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 335,
+          "trades_scored": 122,
+          "mean_quote_edge_chips": 2.9808,
+          "mean_trade_edge_chips": 5.1549,
+          "negative_trade_edge_rate": 0.2049
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 403589,
+          "output_tokens": 440599,
+          "cost_usd": 0.305468,
+          "mean_latency_ms": 25162.4336,
+          "profit_per_dollar": -274.9882
+        },
+        "robustness": {
+          "by_population": {
+            "split-00-b": -29.75,
+            "split-01-a": 4.5,
+            "split-02-b": -0.75,
+            "split-03-b": -55.5,
+            "split-05-b": 21.25,
+            "split-04-a": 3.75,
+            "split-07-a": -9.25,
+            "split-06-b": 35.5,
+            "split-08-a": -8.0,
+            "split-09-b": 17.25
+          },
+          "worst_population": {
+            "population": "split-03-b",
+            "mean_profit": -55.5
+          }
+        }
+      },
+      {
+        "agent_id": "fundamentalist",
+        "agent_kind": "fundamentalist",
+        "games": 80,
+        "populations": [
+          "split-00-a",
+          "split-00-b",
+          "split-01-a",
+          "split-01-b",
+          "split-02-a",
+          "split-02-b",
+          "split-03-a",
+          "split-03-b",
+          "split-04-a",
+          "split-04-b",
+          "split-05-a",
+          "split-05-b",
+          "split-06-a",
+          "split-06-b",
+          "split-07-a",
+          "split-07-b",
+          "split-08-a",
+          "split-08-b",
+          "split-09-a",
+          "split-09-b"
+        ],
+        "paired_profit": {
+          "point": -4.4125,
+          "low": -15.2875,
+          "high": 4.3375,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.38596
+        },
+        "mean_profit": -4.4125,
+        "median_profit": -15.0,
+        "profit_sd": 43.6478,
+        "profit_quantiles": {
+          "p05": -61.2,
+          "p25": -29.5,
+          "p75": 12.25,
+          "p95": 93.0
+        },
+        "first_place_rate": 0.15,
+        "mean_rank": 2.575,
+        "decomposition": {
+          "trading_pnl": 12.5375,
+          "card_payout": 18.5,
+          "majority_share": 14.55,
+          "majority_win_rate": 0.225
+        },
+        "execution": {
+          "actions": 960,
+          "illegal_action_rate": 0.0,
+          "rejections": {},
+          "quotes_posted": 7.95,
+          "aggressor_share": 0.1721
+        },
+        "inventory": {
+          "turnover": 0.385,
+          "dead_inventory": 6.375,
+          "goal_card_share": 0.1947,
+          "spend_per_terminal_dollar": 0.3211
+        },
+        "beliefs": {
+          "predictions": 960,
+          "brier": 0.7203,
+          "log_loss": 1.3371,
+          "accuracy": 0.3417,
+          "ece": 0.0769,
+          "belief_regret": 0.0356,
+          "time_to_confidence": 0.6111,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 1.8199,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 81,
+              "mean_confidence": 0.2802,
+              "accuracy": 0.2346
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 443,
+              "mean_confidence": 0.3541,
+              "accuracy": 0.3047
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 251,
+              "mean_confidence": 0.4433,
+              "accuracy": 0.3546
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 131,
+              "mean_confidence": 0.5401,
+              "accuracy": 0.3969
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 26,
+              "mean_confidence": 0.6389,
+              "accuracy": 0.5
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 20,
+              "mean_confidence": 0.7371,
+              "accuracy": 0.6
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 8,
+              "mean_confidence": 0.8819,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 636,
+          "trades_scored": 53,
+          "mean_quote_edge_chips": 3.7476,
+          "mean_trade_edge_chips": 10.3762,
+          "negative_trade_edge_rate": 0.0377
+        },
+        "cost": {
+          "model_calls": 0,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": null,
+          "valid_response_rate": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": null,
+          "mean_latency_ms": 0.0,
+          "profit_per_dollar": null
+        },
+        "robustness": {
+          "by_population": {
+            "split-00-b": 32.75,
+            "split-01-a": -9.0,
+            "split-02-a": -11.75,
+            "split-01-b": 8.5,
+            "split-03-a": -3.0,
+            "split-00-a": -27.75,
+            "split-04-b": 14.25,
+            "split-02-b": -27.0,
+            "split-03-b": 32.25,
+            "split-05-b": 0.75,
+            "split-04-a": -27.25,
+            "split-05-a": 16.25,
+            "split-07-a": 17.0,
+            "split-06-b": -46.0,
+            "split-06-a": -38.75,
+            "split-08-a": -1.25,
+            "split-09-a": -1.0,
+            "split-07-b": 3.75,
+            "split-08-b": -9.75,
+            "split-09-b": -11.25
+          },
+          "worst_population": {
+            "population": "split-06-b",
+            "mean_profit": -46.0
+          }
+        }
+      },
+      {
+        "agent_id": "jev",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-b",
+          "split-01-b",
+          "split-02-b",
+          "split-03-a",
+          "split-04-b",
+          "split-05-b",
+          "split-06-a",
+          "split-07-b",
+          "split-08-a",
+          "split-09-a"
+        ],
+        "paired_profit": {
+          "point": -10.4,
+          "low": -27.15,
+          "high": 4.5756,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.20438
+        },
+        "mean_profit": -10.4,
+        "median_profit": -20.5,
+        "profit_sd": 55.6642,
+        "profit_quantiles": {
+          "p05": -95.7,
+          "p25": -51.25,
+          "p75": 41.0,
+          "p95": 71.35
+        },
+        "first_place_rate": 0.275,
+        "mean_rank": 2.575,
+        "decomposition": {
+          "trading_pnl": -31.65,
+          "card_payout": 32.5,
+          "majority_share": 38.75,
+          "majority_win_rate": 0.475
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0,
+          "rejections": {},
+          "quotes_posted": 3.225,
+          "aggressor_share": 0.5548
+        },
+        "inventory": {
+          "turnover": 0.365,
+          "dead_inventory": 9.55,
+          "goal_card_share": 0.3494,
+          "spend_per_terminal_dollar": 0.5288
+        },
+        "beliefs": {
+          "predictions": 80,
+          "brier": 1.0227,
+          "log_loss": 4.8162,
+          "accuracy": 0.375,
+          "ece": 0.5038,
+          "belief_regret": 3.5146,
+          "time_to_confidence": 0.0472,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 0.5422,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 3,
+              "mean_confidence": 0.5567,
+              "accuracy": 0.0
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 3,
+              "mean_confidence": 0.6333,
+              "accuracy": 0.0
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 13,
+              "mean_confidence": 0.7431,
+              "accuracy": 0.2308
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 16,
+              "mean_confidence": 0.8586,
+              "accuracy": 0.3125
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 45,
+              "mean_confidence": 0.9631,
+              "accuracy": 0.4889
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 129,
+          "trades_scored": 81,
+          "mean_quote_edge_chips": 3.3831,
+          "mean_trade_edge_chips": 0.6919,
+          "negative_trade_edge_rate": 0.4815
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 1765063,
+          "output_tokens": 153668,
+          "cost_usd": 0.074133,
+          "mean_latency_ms": 324.3078,
+          "profit_per_dollar": -5611.5628
+        },
+        "robustness": {
+          "by_population": {
+            "split-00-b": 7.25,
+            "split-01-b": -23.0,
+            "split-03-a": -46.75,
+            "split-04-b": -12.0,
+            "split-02-b": -16.25,
+            "split-05-b": -62.0,
+            "split-06-a": 5.25,
+            "split-08-a": 9.25,
+            "split-09-a": 10.25,
+            "split-07-b": 24.0
+          },
+          "worst_population": {
+            "population": "split-05-b",
+            "mean_profit": -62.0
+          }
+        }
+      },
+      {
+        "agent_id": "solar",
+        "agent_kind": "llm",
+        "games": 40,
+        "populations": [
+          "split-00-b",
+          "split-01-b",
+          "split-02-a",
+          "split-03-b",
+          "split-04-b",
+          "split-05-a",
+          "split-06-b",
+          "split-07-a",
+          "split-08-b",
+          "split-09-a"
+        ],
+        "paired_profit": {
+          "point": -26.775,
+          "low": -38.225,
+          "high": -15.725,
+          "level": 0.95,
+          "blocks": 10,
+          "p_value": 0.0001
+        },
+        "mean_profit": -26.775,
+        "median_profit": -30.0,
+        "profit_sd": 40.1117,
+        "profit_quantiles": {
+          "p05": -86.1,
+          "p25": -43.0,
+          "p75": -15.5,
+          "p95": 41.3
+        },
+        "first_place_rate": 0.075,
+        "mean_rank": 3.025,
+        "decomposition": {
+          "trading_pnl": -11.6,
+          "card_payout": 21.25,
+          "majority_share": 13.575,
+          "majority_win_rate": 0.2
+        },
+        "execution": {
+          "actions": 480,
+          "illegal_action_rate": 0.0,
+          "rejections": {},
+          "quotes_posted": 0.375,
+          "aggressor_share": 0.936
+        },
+        "inventory": {
+          "turnover": 0.3125,
+          "dead_inventory": 8.0,
+          "goal_card_share": 0.2244,
+          "spend_per_terminal_dollar": 0.7531
+        },
+        "beliefs": {
+          "predictions": 80,
+          "brier": 1.091,
+          "log_loss": 2.9578,
+          "accuracy": 0.2625,
+          "ece": 0.5135,
+          "belief_regret": 1.6563,
+          "time_to_confidence": 0.1154,
+          "confidence_threshold": 0.75,
+          "mean_entropy_bits": 0.8165,
+          "bins": [
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 3,
+              "mean_confidence": 0.3662,
+              "accuracy": 0.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 16,
+              "mean_confidence": 0.4525,
+              "accuracy": 0.0625
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 4,
+              "mean_confidence": 0.5543,
+              "accuracy": 0.25
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 6,
+              "mean_confidence": 0.6528,
+              "accuracy": 0.1667
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 7,
+              "mean_confidence": 0.7478,
+              "accuracy": 0.1429
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 8,
+              "mean_confidence": 0.8743,
+              "accuracy": 0.25
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 36,
+              "mean_confidence": 0.9828,
+              "accuracy": 0.4167
+            }
+          ]
+        },
+        "pricing": {
+          "reference": "hand-only Bayesian marginal valuation; not an oracle",
+          "quotes_scored": 15,
+          "trades_scored": 117,
+          "mean_quote_edge_chips": -3.1628,
+          "mean_trade_edge_chips": -0.7522,
+          "negative_trade_edge_rate": 0.4615
+        },
+        "cost": {
+          "model_calls": 480,
+          "model_failures": 0,
+          "provider_failures": 0,
+          "valid_call_rate": 1.0,
+          "valid_response_rate": 1.0,
+          "input_tokens": 1804217,
+          "output_tokens": 3439,
+          "cost_usd": 0.090211,
+          "mean_latency_ms": 13507.9198,
+          "profit_per_dollar": -11872.1861
+        },
+        "robustness": {
+          "by_population": {
+            "split-00-b": -10.25,
+            "split-02-a": -52.75,
+            "split-01-b": -0.75,
+            "split-04-b": -41.5,
+            "split-03-b": -6.75,
+            "split-05-a": -24.75,
+            "split-07-a": -24.25,
+            "split-06-b": -34.0,
+            "split-09-a": -16.75,
+            "split-08-b": -56.0
+          },
+          "worst_population": {
+            "population": "split-08-b",
+            "mean_profit": -56.0
+          }
+        }
+      }
+    ],
+    "pairwise": [
+      {
+        "left": "deepseek",
+        "right": "fundamentalist",
+        "point": 29.875,
+        "low": 12.6494,
+        "high": 47.1006,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.0003,
+        "p_holm": 0.0051
+      },
+      {
+        "left": "deepseek",
+        "right": "glm",
+        "point": 36.1875,
+        "low": -3.0625,
+        "high": 72.5,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.06559,
+        "p_holm": 0.91831
+      },
+      {
+        "left": "deepseek",
+        "right": "jev",
+        "point": 20.4375,
+        "low": -12.9375,
+        "high": 49.25,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.24238,
+        "p_holm": 1.0
+      },
+      {
+        "left": "deepseek",
+        "right": "luna",
+        "point": 37.5625,
+        "low": 15.375,
+        "high": 51.25,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.0001,
+        "p_holm": 0.0021
+      },
+      {
+        "left": "deepseek",
+        "right": "muse",
+        "point": -0.5625,
+        "low": -16.75,
+        "high": 12.4375,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.81202,
+        "p_holm": 1.0
+      },
+      {
+        "left": "deepseek",
+        "right": "solar",
+        "point": 49.4375,
+        "low": 25.6875,
+        "high": 76.875,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.0001,
+        "p_holm": 0.0021
+      },
+      {
+        "left": "fundamentalist",
+        "right": "glm",
+        "point": -1.8,
+        "low": -29.9256,
+        "high": 28.775,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.90661,
+        "p_holm": 1.0
+      },
+      {
+        "left": "fundamentalist",
+        "right": "jev",
+        "point": 9.3,
+        "low": -10.4756,
+        "high": 28.8756,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.35606,
+        "p_holm": 1.0
+      },
+      {
+        "left": "fundamentalist",
+        "right": "luna",
+        "point": -12.05,
+        "low": -28.4262,
+        "high": 3.775,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.13859,
+        "p_holm": 1.0
+      },
+      {
+        "left": "fundamentalist",
+        "right": "muse",
+        "point": -32.9,
+        "low": -51.6,
+        "high": -14.6244,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.0008,
+        "p_holm": 0.0128
+      },
+      {
+        "left": "fundamentalist",
+        "right": "solar",
+        "point": 32.025,
+        "low": 18.9,
+        "high": 43.15,
+        "level": 0.95,
+        "blocks": 10,
+        "p_value": 0.0001,
+        "p_holm": 0.0021
+      },
+      {
+        "left": "glm",
+        "right": "jev",
+        "point": 11.125,
+        "low": -27.125,
+        "high": 58.125,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.66123,
+        "p_holm": 1.0
+      },
+      {
+        "left": "glm",
+        "right": "luna",
+        "point": -1.6875,
+        "low": -16.9375,
+        "high": 13.5,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.88541,
+        "p_holm": 1.0
+      },
+      {
+        "left": "glm",
+        "right": "muse",
+        "point": -2.8125,
+        "low": -15.3125,
+        "high": 13.875,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.69443,
+        "p_holm": 1.0
+      },
+      {
+        "left": "glm",
+        "right": "solar",
+        "point": 4.0625,
+        "low": -34.125,
+        "high": 47.25,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.87541,
+        "p_holm": 1.0
+      },
+      {
+        "left": "jev",
+        "right": "luna",
+        "point": -16.8125,
+        "low": -51.4375,
+        "high": 6.0,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.33227,
+        "p_holm": 1.0
+      },
+      {
+        "left": "jev",
+        "right": "muse",
+        "point": -45.3125,
+        "low": -89.3125,
+        "high": 15.875,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.06619,
+        "p_holm": 0.91831
+      },
+      {
+        "left": "jev",
+        "right": "solar",
+        "point": 12.9375,
+        "low": -9.9375,
+        "high": 28.25,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.24548,
+        "p_holm": 1.0
+      },
+      {
+        "left": "luna",
+        "right": "muse",
+        "point": -17.4375,
+        "low": -51.6875,
+        "high": 8.75,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.28607,
+        "p_holm": 1.0
+      },
+      {
+        "left": "luna",
+        "right": "solar",
+        "point": 40.375,
+        "low": 12.625,
+        "high": 76.0,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.0045,
+        "p_holm": 0.06749
+      },
+      {
+        "left": "muse",
+        "right": "solar",
+        "point": 80.875,
+        "low": 77.625,
+        "high": 85.25,
+        "level": 0.95,
+        "blocks": 4,
+        "p_value": 0.0001,
+        "p_holm": 0.0021
+      }
+    ]
+  },
+  "ratings": {
+    "method": "Bradley-Terry on within-game profit ordering, Elo scale (400/log(10))",
+    "primary_metric": "seat-rotated mean net profit; ratings are secondary",
+    "anchor": "fundamentalist",
+    "anchor_rating": 1000,
+    "regularization": "one virtual draw per observed pair; no fictitious graph edges",
+    "independent_deals": 10,
+    "bootstrap_unit": "deal seed across all tables",
+    "bootstrap_samples": 1000,
+    "valid_bootstrap_samples": 1000,
+    "level": 0.95,
+    "ratings": [
+      {
+        "agent_id": "deepseek",
+        "rating": 1090.588861426546,
+        "low": 1035.3606531327275,
+        "high": 1148.008067585943,
+        "games": 40
+      },
+      {
+        "agent_id": "muse",
+        "rating": 1080.2370489769696,
+        "low": 1031.5357446089456,
+        "high": 1144.2091395563657,
+        "games": 40
+      },
+      {
+        "agent_id": "luna",
+        "rating": 1032.2642731303167,
+        "low": 968.8146818000995,
+        "high": 1096.4827518449208,
+        "games": 40
+      },
+      {
+        "agent_id": "fundamentalist",
+        "rating": 1000.0,
+        "low": 1000.0,
+        "high": 1000.0,
+        "games": 80
+      },
+      {
+        "agent_id": "glm",
+        "rating": 999.9393557942024,
+        "low": 903.4824428076386,
+        "high": 1091.1623976495732,
+        "games": 40
+      },
+      {
+        "agent_id": "jev",
+        "rating": 994.9609409497147,
+        "low": 886.8684379893398,
+        "high": 1095.0997025974764,
+        "games": 40
+      },
+      {
+        "agent_id": "solar",
+        "rating": 904.8782020576741,
+        "low": 829.6024305238763,
+        "high": 978.3089997943702,
+        "games": 40
+      }
+    ],
+    "coverage": [
+      {
+        "left": "deepseek",
+        "right": "fundamentalist",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.65
+      },
+      {
+        "left": "deepseek",
+        "right": "glm",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.6875
+      },
+      {
+        "left": "deepseek",
+        "right": "jev",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5625
+      },
+      {
+        "left": "deepseek",
+        "right": "luna",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.625
+      },
+      {
+        "left": "deepseek",
+        "right": "muse",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.53125
+      },
+      {
+        "left": "deepseek",
+        "right": "solar",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.6875
+      },
+      {
+        "left": "fundamentalist",
+        "right": "glm",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.5
+      },
+      {
+        "left": "fundamentalist",
+        "right": "jev",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.55
+      },
+      {
+        "left": "fundamentalist",
+        "right": "luna",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.475
+      },
+      {
+        "left": "fundamentalist",
+        "right": "muse",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.3
+      },
+      {
+        "left": "fundamentalist",
+        "right": "solar",
+        "games": 40,
+        "deal_seeds": 10,
+        "score_rate": 0.675
+      },
+      {
+        "left": "glm",
+        "right": "jev",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.53125
+      },
+      {
+        "left": "glm",
+        "right": "luna",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.4375
+      },
+      {
+        "left": "glm",
+        "right": "muse",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5625
+      },
+      {
+        "left": "glm",
+        "right": "solar",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5
+      },
+      {
+        "left": "jev",
+        "right": "luna",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5625
+      },
+      {
+        "left": "jev",
+        "right": "muse",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.4375
+      },
+      {
+        "left": "jev",
+        "right": "solar",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5
+      },
+      {
+        "left": "luna",
+        "right": "muse",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.5625
+      },
+      {
+        "left": "luna",
+        "right": "solar",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.75
+      },
+      {
+        "left": "muse",
+        "right": "solar",
+        "games": 16,
+        "deal_seeds": 4,
+        "score_rate": 0.9375
+      }
+    ],
+    "limitations": "Exploratory composite likelihood; multiplayer and opponent effects can be nontransitive. Intervals are conditional on this schedule and regularization. Unplayed models have no measured rating.",
+    "config_hashes": [
+      "34129fd45474873d90ee5a73120a35c48d759139b035ba826b8812f0831b3701"
+    ],
+    "provenance": {
+      "source_sha256": "e5298f845f1bd9a6984a0328697a63a63403d56a53f46ac53e68da51c9e82834",
+      "benchmark_version": "0.4",
+      "package_version": "0.4.0",
+      "python": "3.13",
+      "dependencies": {
+        "numpy": "2.5.2",
+        "scipy": "1.18.1",
+        "pyarrow": "25.0.1",
+        "polars": "1.44.1",
+        "pydantic": "2.13.5",
+        "httpx": "0.28.1",
+        "tenacity": "9.1.4",
+        "PyYAML": "6.0.3",
+        "orjson": "3.12.0",
+        "anthropic": "1.4.0"
+      },
+      "prompt_files": {
+        "assisted.md": "a22812a6fbb0299023609a85e202e438fb5c0f13fe880294100e4c0de5fbd115",
+        "memory.md": "9eaa01e42c3ca49a4a4422dd1d9139fa193f03d434a1488cb19282be45aecad5",
+        "response.md": "af7ac74b95f8ed085059f27ace94a01664bb5fd814c6d54dde678616a08ebba2",
+        "rules_discovery.md": "b836cc8324b69552e71d9833a60823d93fadfc928275d096ee0e13245fc99906",
+        "rules_standard.md": "1d29b3e7107ccadf31567da5fe0da056d158054f8fb36d0b1d4c1af168d40458",
+        "strategy.md": "28b9e189990ca1830cc18c5800cd4a4e6b6b577a051b89d18426eb4c9f91724f"
+      },
+      "custom_pricing": {}
+    }
+  },
+  "cost_projection": {
+    "models": {
+      "luna": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.0003332532638888889,
+        "projected_final_cost_usd": 0.1599615666666667
+      },
+      "deepseek": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.00144551925,
+        "projected_final_cost_usd": 0.69384924
+      },
+      "glm": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.0006732852083333333,
+        "projected_final_cost_usd": 0.32317689999999993
+      },
+      "muse": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.0006534268055555556,
+        "projected_final_cost_usd": 0.3136448666666667
+      },
+      "jev": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.00015440833333333332,
+        "projected_final_cost_usd": 0.074116
+      },
+      "solar": {
+        "planned_calls": 480,
+        "observed_mean_call_usd": 0.00018731805555555556,
+        "projected_final_cost_usd": 0.08991266666666667
+      }
+    },
+    "expected_final_cost_usd": 1.65466124,
+    "preflight_cost_usd": 1.95328,
+    "guarded_total_cost_usd": 4.43527186,
+    "safety_factor": 1.5,
+    "ceiling_usd": 8.1,
+    "passed": true,
+    "note": "Planning estimate, not a guaranteed future price; hard budget still applies."
+  },
+  "audit": {
+    "replayed_games": 80,
+    "zero_sum_games": 80,
+    "independent_deals": 10,
+    "completed_seat_games": {
+      "solar": 40,
+      "jev": 40,
+      "fundamentalist": 80,
+      "glm": 40,
+      "luna": 40,
+      "muse": 40,
+      "deepseek": 40
+    },
+    "manifest_sha256": "f4698609b83ecc27658a81b58dc0133d1b651cd9c2f22ad01eb43caca31a1478",
+    "games_sha256": "1b53fa8e857a43607636d74c3c432e89e8679fc0e82fa523c9c94e7f096a5ac4",
+    "journal_sha256": "06fe9034ed941923830c657310bced55a4256ac74c5423d872e5a0bc51584b15"
+  }
+}</script>
+<script>
+const D=JSON.parse(document.getElementById('evidence').textContent);
+const preferred=D.experiments.filter(e=>e.is_final);
+const samples=preferred.length?preferred:D.experiments.filter(e=>e.name==='typed-decision-qualification-menu-v2');
+const rows=samples.flatMap(e=>e.models).filter(m=>m.usd_per_call!==null);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bonusCases=[[3,3,2,2],[4,2,2,2],[2,4,2,2],[3,4,2,1]];
+function settlement(hand){const most=Math.max(...hand),ties=hand.filter(n=>n===most).length;return hand.map(n=>n*10+(n===most?100/ties:0));}
+function showBonus(){const before=bonusCases[Number(document.getElementById('bonus-case').value)],after=[before[0]+1,before[1]-1,...before.slice(2)];
+const first=settlement(before),last=settlement(after);
+document.getElementById('bonus-pools').innerHTML=[before,after].map((hand,k)=>'<div class="bonus-state"><strong>'+(k?'After: B gives A one goal card':'Before the transfer')+'</strong>'+hand.map((n,i)=>'<div class="handline"><span>Player '+String.fromCharCode(65+i)+'</span><span class="cards-held" aria-label="'+n+' goal cards">'+('●'.repeat(n))+'</span><small>'+(k?last:first)[i]+' chips</small></div>').join('')+'</div>').join('');
+const gain=last[0]-first[0];document.getElementById('bonus-gain').innerHTML='The buyer gains <strong>'+gain+' chips</strong> of settlement value: 10 from the card and '+(gain-10)+' from the majority bonus, before paying for the trade.';}
+document.getElementById('bonus-case').addEventListener('change',showBonus);showBonus();
+const modelNames=Object.fromEntries(D.experiments.flatMap(e=>e.models).map(m=>[m.agent_id,m.label]));modelNames.fundamentalist='Bayesian bot';
+const select=document.getElementById('partition');
+for(let i=0;i<D.partitions.length;i+=2){const option=document.createElement('option');option.value=i;option.textContent='Partition '+(i/2+1)+' / '+(D.partitions.length/2);select.appendChild(option);}
+function showPartition(){const i=Number(select.value);document.getElementById('table-pools').innerHTML=D.partitions.slice(i,i+2).map((p,j)=>'<p><strong>Table '+(j?'B':'A')+'</strong></p><div class="seats">'+p.models.map(id=>'<span class="seat">'+esc(modelNames[id]||id)+'</span>').join('')+'</div>').join('');}
+select.addEventListener('change',showPartition);showPartition();
+const price=(m,unit)=>unit===1?m.usd_per_call:m.usd_per_game*(unit/12);
+function draw(unit){const max=Math.max(.000001,...rows.map(m=>price(m,unit)));
+const mobile=innerWidth<650, step=mobile?72:52, width=mobile?480:900;
+document.getElementById('price-chart').innerHTML='<svg viewBox="0 0 '+width+' '+(rows.length*step+20)+'" role="img" aria-label="Price per selected unit">'+rows.map((m,i)=>
+'<text x="0" y="'+(i*step+(mobile?18:26))+'" fill="var(--ink)" font-size="'+(mobile?17:13)+'">'+esc(m.label)+'</text><rect x="'+(mobile?0:270)+'" y="'+(i*step+(mobile?29:10))+'" height="26" width="'+(price(m,unit)/max*440)+'" rx="5" fill="var(--blue)"/><text x="'+(mobile?480:280+price(m,unit)/max*440)+'" text-anchor="'+(mobile?'end':'start')+'" y="'+(i*step+(mobile?18:28))+'" fill="var(--ink)" font-size="'+(mobile?17:14)+'">$'+price(m,unit).toFixed(6)+'</text>').join('')+'</svg>';}
+document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-unit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(Number(b.dataset.unit));}));draw(1);
+</script></body></html>

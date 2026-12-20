@@ -1,0 +1,143 @@
+# A small mixed game: OpenAI models through `codex exec`, Anthropic models through
+# `claude -p`, one OpenRouter model, and the Bayesian anchor at every table.
+#
+#   uv run figgiebench run configs/examples/cli-openrouter-mini.yaml \
+#       -o results/cli-openrouter-mini
+#
+# Two tables x one deal x four seatings = 8 games, 16 decisions per game (4 per seat).
+# Subscription seats: 16 calls each for gpt-5.6-sol / terra / luna, claude opus / sonnet.
+# OpenRouter seat: 16 calls for about a cent. This is a plumbing-and-behaviour check,
+# not a ranking: one deal per table.
+#
+# Every subscription seat names its model explicitly -- never the CLI default -- and
+# runs one position per invocation (`batch_size: 1`), so the task matches an API call.
+# Codex runs with the user's config ignored; Claude runs with no tools and no Claude
+# Code system prompt. Per-call cost of subscription seats is unknown, not zero.
+
+name: cli-openrouter-mini
+seed_start: 20260915
+deals: 1
+seat_rotation: true
+concurrency: 8
+
+notes: >
+  Mixed-provider smoke game: GPT-5.6 Sol, Terra and Luna via Codex CLI, Claude Opus and
+  Sonnet via Claude Code, Muse Spark 1.3 via OpenRouter on Meta's endpoint, and the
+  exact Bayesian fundamentalist at both tables.
+
+market:
+  scheduler: round_robin
+  # 16 decisions over 4 seats is four rounds of the table, spread over the 240s round.
+  round_robin_interval_ms: 15000
+  max_decisions: 16
+  recent_events_window: 8
+
+agents:
+  - id: gpt-5.6-sol
+    type: llm
+    params: &codex
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      reasoning_effort: medium
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-5.6-sol
+        batch_size: 1
+        concurrency: 3
+        timeout_s: 600
+
+  - id: gpt-5.6-terra
+    type: llm
+    params:
+      <<: *codex
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-5.6-terra
+        batch_size: 1
+        concurrency: 3
+        timeout_s: 600
+
+  - id: gpt-5.6-luna
+    type: llm
+    params:
+      <<: *codex
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-5.6-luna
+        batch_size: 1
+        concurrency: 3
+        timeout_s: 600
+
+  - id: claude-opus
+    type: llm
+    params:
+      <<: *codex
+      provider:
+        type: subscription
+        backend: claude
+        model: opus
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 600
+
+  - id: claude-sonnet
+    type: llm
+    params:
+      <<: *codex
+      provider:
+        type: subscription
+        backend: claude
+        model: sonnet
+        batch_size: 1
+        concurrency: 2
+        timeout_s: 600
+
+  - id: muse-spark-1.3-contributor
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: checkpoints
+      belief_checkpoints: [0.0, 0.5]
+      event_window: 8
+      max_output_tokens: 32000
+      temperature: null
+      provider:
+        type: openrouter
+        model: meta/muse-spark-1.3-contributor
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_schema
+        timeout_s: 240
+        retry_attempts: 2
+        retry_timeouts: false
+        extra_body:
+          reasoning: {effort: medium, exclude: true}
+          provider: {only: [meta], allow_fallbacks: false, data_collection: allow}
+        extra_headers:
+          HTTP-Referer: https://github.com/ChrystianSchutz/FiggieBench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: fundamentalist
+    type: fundamentalist
+
+populations:
+  - name: flagships
+    agents: [gpt-5.6-sol, claude-opus, muse-spark-1.3-contributor, fundamentalist]
+  - name: smaller
+    agents: [gpt-5.6-terra, claude-sonnet, gpt-5.6-luna, fundamentalist]
+
+evaluation:
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  belief_checkpoints: [0.0, 0.5]
+
+budget:
+  # Only the OpenRouter seat is priced; subscription calls count towards max_calls.
+  max_cost_usd: 0.25
+  max_calls: 110
+  max_consecutive_provider_failures: 6

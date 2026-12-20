@@ -1,0 +1,91 @@
+# High-throughput run: current positions from many independent games are packed into
+# large Codex and Claude CLI prompts. OpenRouter requests remain ordinary concurrent
+# HTTP calls because each response is individually metered and low-overhead.
+#
+# This is a throughput experiment. batch_size > 1 changes the task, so its results are
+# deliberately marked as not comparable with one-position API/CLI runs.
+
+name: codex-claude-openrouter-bulk
+seed_start: 20260905
+deals: 16
+seat_rotation: true
+# At least batch_size games must be in flight or a full CLI batch cannot form.
+concurrency: 64
+
+notes: >
+  Bulk subscription run. Each Codex or Claude invocation receives up to 32 independent
+  current positions from different games. Never combine sequential turns from one game:
+  later observations depend on trades produced by earlier decisions.
+
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 500
+  max_decisions: 32
+  recent_events_window: 8
+
+agents:
+  - id: codex_cli_bulk
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 700
+      provider:
+        type: subscription
+        backend: codex
+        model: gpt-5.6-terra
+        batch_size: 32
+        batch_wait_s: 1.0
+        concurrency: 2
+        timeout_s: 900
+
+  - id: claude_cli_bulk
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 700
+      provider:
+        type: subscription
+        backend: claude
+        model: sonnet
+        batch_size: 32
+        batch_wait_s: 1.0
+        concurrency: 2
+        timeout_s: 900
+
+  - id: openrouter_auto
+    type: llm
+    params:
+      track: rules_only
+      belief_mode: always
+      max_output_tokens: 700
+      provider:
+        type: openrouter
+        model: openrouter/auto
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        structured_output: json_object
+        timeout_s: 180
+        retry_attempts: 2
+        extra_headers:
+          HTTP-Referer: https://github.com/chrystianschutz/figgiebench
+          X-OpenRouter-Title: FiggieBench
+
+  - id: fundamentalist
+    type: fundamentalist
+    params:
+      valuation: reference
+
+populations:
+  - name: bulk-three-provider
+    agents: [codex_cli_bulk, claude_cli_bulk, openrouter_auto, fundamentalist]
+
+evaluation:
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+
+budget:
+  # 64 games * 32 decisions * 3/4 model-backed seats = 1,536 answers at most.
+  max_calls: 1536
+  max_games: 64

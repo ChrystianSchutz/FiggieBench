@@ -1,0 +1,69 @@
+name: contest-fit
+seed_start: 81217001
+deals: 32
+seat_rotation: true
+concurrency: 1
+require_clean_git: true
+market:
+  scheduler: round_robin
+  round_robin_interval_ms: 5000
+  max_decisions: 32
+  recent_events_window: 8
+agents:
+  - {id: consensus, type: consensus_trader}
+  - {id: rival, type: contest}
+  - {id: hybrid, type: hybrid, params: {gate: online, flow_weight: 0.0}}
+  - {id: f00, type: flow_contest, params: {strength: 1, bid_scale: 1, sale_pressure: 1, offer_weight: 0}}
+  - {id: f01, type: flow_contest, params: {strength: 1, bid_scale: 1, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f02, type: flow_contest, params: {strength: 1, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f03, type: flow_contest, params: {strength: 1, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: f04, type: flow_contest, params: {strength: 1, bid_scale: 0.78, sale_pressure: 1, offer_weight: 0}}
+  - {id: f05, type: flow_contest, params: {strength: 1, bid_scale: 0.78, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f06, type: flow_contest, params: {strength: 1, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f07, type: flow_contest, params: {strength: 1, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: f08, type: flow_contest, params: {strength: 1.8, bid_scale: 1, sale_pressure: 1, offer_weight: 0}}
+  - {id: f09, type: flow_contest, params: {strength: 1.8, bid_scale: 1, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f10, type: flow_contest, params: {strength: 1.8, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f11, type: flow_contest, params: {strength: 1.8, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: f12, type: flow_contest, params: {strength: 1.8, bid_scale: 0.78, sale_pressure: 1, offer_weight: 0}}
+  - {id: f13, type: flow_contest, params: {strength: 1.8, bid_scale: 0.78, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f14, type: flow_contest, params: {strength: 1.8, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f15, type: flow_contest, params: {strength: 1.8, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: f16, type: flow_contest, params: {strength: 2.6, bid_scale: 1, sale_pressure: 1, offer_weight: 0}}
+  - {id: f17, type: flow_contest, params: {strength: 2.6, bid_scale: 1, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f18, type: flow_contest, params: {strength: 2.6, bid_scale: 1, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f19, type: flow_contest, params: {strength: 2.6, bid_scale: 1, sale_pressure: 0.25, offer_weight: 1.25}}
+  - {id: f20, type: flow_contest, params: {strength: 2.6, bid_scale: 0.78, sale_pressure: 1, offer_weight: 0}}
+  - {id: f21, type: flow_contest, params: {strength: 2.6, bid_scale: 0.78, sale_pressure: 1, offer_weight: 1.25}}
+  - {id: f22, type: flow_contest, params: {strength: 2.6, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 0}}
+  - {id: f23, type: flow_contest, params: {strength: 2.6, bid_scale: 0.78, sale_pressure: 0.25, offer_weight: 1.25}}
+populations:
+  - {name: table-f00, agents: [f00, consensus, rival, hybrid]}
+  - {name: table-f01, agents: [f01, consensus, rival, hybrid]}
+  - {name: table-f02, agents: [f02, consensus, rival, hybrid]}
+  - {name: table-f03, agents: [f03, consensus, rival, hybrid]}
+  - {name: table-f04, agents: [f04, consensus, rival, hybrid]}
+  - {name: table-f05, agents: [f05, consensus, rival, hybrid]}
+  - {name: table-f06, agents: [f06, consensus, rival, hybrid]}
+  - {name: table-f07, agents: [f07, consensus, rival, hybrid]}
+  - {name: table-f08, agents: [f08, consensus, rival, hybrid]}
+  - {name: table-f09, agents: [f09, consensus, rival, hybrid]}
+  - {name: table-f10, agents: [f10, consensus, rival, hybrid]}
+  - {name: table-f11, agents: [f11, consensus, rival, hybrid]}
+  - {name: table-f12, agents: [f12, consensus, rival, hybrid]}
+  - {name: table-f13, agents: [f13, consensus, rival, hybrid]}
+  - {name: table-f14, agents: [f14, consensus, rival, hybrid]}
+  - {name: table-f15, agents: [f15, consensus, rival, hybrid]}
+  - {name: table-f16, agents: [f16, consensus, rival, hybrid]}
+  - {name: table-f17, agents: [f17, consensus, rival, hybrid]}
+  - {name: table-f18, agents: [f18, consensus, rival, hybrid]}
+  - {name: table-f19, agents: [f19, consensus, rival, hybrid]}
+  - {name: table-f20, agents: [f20, consensus, rival, hybrid]}
+  - {name: table-f21, agents: [f21, consensus, rival, hybrid]}
+  - {name: table-f22, agents: [f22, consensus, rival, hybrid]}
+  - {name: table-f23, agents: [f23, consensus, rival, hybrid]}
+notes: >
+  CPU-only training grid. Rank candidates by average net chips over 32 deals
+  with four rotations per deal. Select the best mean, breaking ties by ID.
+  Require a fresh paired holdout against f00 before using the fitted policy.
+  Keep all training games out of Astra evaluation.

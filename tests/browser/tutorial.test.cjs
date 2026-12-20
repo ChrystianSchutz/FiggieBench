@@ -1,0 +1,35 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+require("../../table/market.js");
+require("../../table/tutorial.js");
+
+test("guided round uses the real book, rejects wrong actions and settles to the taught result", () => {
+  const {Market, Tutorial, tutorialHands, tutorialSteps} = Figgie;
+  const game = new Market(tutorialHands), guide = new Tutorial();
+  const advance = (seat, action) => { game.apply(seat, action); game.turn++; };
+  assert.throws(() => guide.play({kind:"noop"}, advance));
+  guide.select(2);
+  assert.equal(guide.step,0);
+  guide.select(0);
+  assert.throws(() => guide.play({kind:"bid",suit:0,price:8},advance));
+  assert.equal(game.turn,0);
+  guide.play({kind:"bid",suit:0,price:5},advance);
+  assert.equal(game.cash[0],295);
+  assert.equal(game.hands[0][0],4);
+  assert.equal(game.book[0].bid,null);
+  assert.deepEqual(game.book[2].bid,{owner:2,price:7});
+  guide.select(2);
+  guide.play({kind:"sell",suit:2},advance);
+  guide.play({kind:"offer",suit:2,price:9},advance);
+  assert.deepEqual(game.book[2].ask,{owner:0,price:9});
+  guide.play({kind:"cancel"},advance);
+  assert.equal(game.book[2].ask,null);
+  guide.select(3);
+  guide.play({kind:"buy",suit:3},advance);
+  guide.play({kind:"noop"},advance);
+  assert.equal(guide.done,true);
+  assert.equal(guide.step,tutorialSteps);
+  const result = game.settle();
+  assert.equal(result.goal,0);
+  assert.deepEqual(result.rows[0],{seat:0,cards:4,payout:40,share:100,cash:299,profit:89});
+});

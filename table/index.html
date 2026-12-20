@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12382c" />
+    <title>Figgie Table · FiggieBench</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="table.css" />
+    <script defer src="market.js"></script>
+    <script defer src="suits.js"></script>
+    <script defer src="valuation.js"></script>
+    <script defer src="bots.js"></script>
+    <script defer src="hints.js"></script>
+    <script defer src="tutorial.js"></script>
+    <script defer src="course.js"></script>
+    <script defer src="table.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">♠</span> FiggieBench
+        </div>
+        <div>
+          <button id="tutorial-button" class="outline">Tutorial</button>
+          <button id="rules-button" class="outline">Rules</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="intro" hidden aria-labelledby="intro-title">
+        <div class="headline">
+          <h1 id="intro-title">Figgie in one minute<span>.</span></h1>
+        </div>
+        <article class="panel overview">
+          <p class="lead">
+            Finish with more chips than the other three players. You can see
+            your ten cards. The prize depends on a suit nobody knows yet. Trade
+            while you work out which suit it is.
+          </p>
+          <h2>What pays?</h2>
+          <p>
+            The 40-card deck has suits of 12, 10, 10 and 8 cards. The suit of 12
+            points to its partner of the same color. In this example, clubs are
+            longest, so <strong>spades pay</strong>.
+          </p>
+          <div class="deck-example" aria-label="Example deck">
+            <div>♠ Spades <b>8</b></div>
+            <div>♣ Clubs <b>12</b></div>
+            <div>♥ Hearts <b>10</b></div>
+            <div>♦ Diamonds <b>10</b></div>
+          </div>
+          <h2>What do I do on my turn?</h2>
+          <p>
+            Buy cards you think will pay and sell cards you think others are
+            overpricing. A <b>bid</b> names your buying price. An
+            <b>offer</b> names your selling price. <b>Buy</b> or
+            <b>Sell</b> takes someone’s existing price for one card. Each player
+            has 24 turns and can also pass.
+          </p>
+          <p>
+            <strong>One trade clears every bid and ask in all four suits.</strong>
+            Suppose you bid 8 for a diamond. If two bots trade a club first,
+            your bid disappears. You keep your chips and your hand stays the same.
+          </p>
+          <h2>Why can one card be worth more than 10?</h2>
+          <p>
+            Each player puts 50 of their starting 350 chips into a 200-chip pot.
+            At the end, every paying card earns 10. Whoever holds the most
+            paying cards gets the rest of the pot. Tied leaders share it.
+          </p>
+          <p>
+            Here eight spades pay out 80 chips, leaving
+            <strong>120 for the majority</strong>. Buying one spade that breaks
+            a two-way tie could turn half that bonus into the whole 120. If a
+            different suit pays, your spade earns zero. The same card can be
+            worth much more to one player than another. That is why both might
+            want the trade.
+          </p>
+          <p>
+            <strong>Your result</strong> is the cash you kept, plus card payouts
+            and any majority bonus, minus the 350 chips you started with.
+          </p>
+          <div class="overview-actions">
+            <button id="intro-table">Take a seat</button
+            ><button id="intro-guide" class="plain">Try a guided deal</button
+            ><button id="intro-course" class="link">
+              Read the full guide →
+            </button>
+          </div>
+        </article>
+      </section>
+      <section id="academy" hidden aria-label="Figgie course">
+        <div class="headline">
+          <div>
+            <p class="label" id="course-progress"></p>
+            <h1>Learn Figgie<span>.</span></h1>
+          </div>
+          <div>
+            <button class="link" id="overview-button">Game overview</button>
+            <button class="plain" id="back-game">Return to my game</button>
+          </div>
+        </div>
+        <div class="course-layout">
+          <nav id="course-nav" aria-label="Course chapters"></nav>
+          <article class="panel exercise">
+            <p class="label" id="chapter-label"></p>
+            <h2 id="chapter-title"></h2>
+            <p id="chapter-body"></p>
+            <dl id="diagram"></dl>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+            <div class="ticket-foot">
+              <button class="plain" id="previous-course">← Previous</button
+              ><button id="continue-course">Continue →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div id="play-area">
+        <div class="headline">
+          <h1>The trading table<span>.</span></h1>
+          <button id="setup-button" class="plain">
+            New deal <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <section id="coach" hidden aria-label="Interactive tutorial">
+          <div>
+            <span class="label" id="lesson-count"></span>
+            <h2 id="lesson-title"></h2>
+            <p id="lesson-text" aria-live="polite"></p>
+          </div>
+          <button id="leave-lesson" class="plain">Return to my game</button>
+        </section>
+        <div class="layout">
+          <div>
+            <section class="felt" aria-label="Market">
+              <div class="felt-head">
+                <h2>Live market</h2>
+                <span id="turn"></span>
+              </div>
+              <div id="players" class="players"></div>
+              <div id="market" class="market" aria-label="Select a suit"></div>
+              <div class="felt-foot">
+                <span>Pot <strong>200</strong></span>
+                <span id="trade-flash" role="status" aria-atomic="true"></span>
+                <span id="trade-count"></span>
+              </div>
+            </section>
+            <section id="ticket" class="panel ticket">
+              <div class="ticket-head">
+                <h2 id="ticket-title">Trade</h2>
+                <span class="chip-balance">
+                  <span class="chip-coin" aria-hidden="true">🪙</span>
+                  <span id="cash"></span>
+                  <span>chips available</span>
+                </span>
+              </div>
+              <div class="ticket-row">
+                <div class="orders">
+                  <label for="price">Your price</label>
+                  <div class="order-buttons">
+                    <input
+                      id="price"
+                      type="number"
+                      min="1"
+                      max="1000"
+                      step="1"
+                    />
+                    <button id="bid">Bid</button
+                    ><button id="offer">Offer</button>
+                  </div>
+                </div>
+                <div class="take">
+                  <span class="label">Trade at market</span>
+                  <div class="order-buttons">
+                    <button id="buy">Buy</button><button id="sell">Sell</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-foot">
+                <button id="cancel" class="link">Cancel my orders</button
+                ><button id="pass" class="plain">Pass turn →</button>
+              </div>
+              <p id="notice" role="status" aria-live="polite"></p>
+            </section>
+            <section
+              class="panel"
+              id="result"
+              hidden
+              aria-live="polite"
+            ></section>
+          </div>
+          <aside>
+            <section class="panel hand">
+              <h2>Your hand</h2>
+              <div id="holdings"></div>
+            </section>
+            <section class="panel tape">
+              <div class="tape-head">
+                <h2>Market tape</h2>
+                <span>Latest first</span>
+              </div>
+              <ol id="events"></ol>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <dialog id="rules">
+      <h2>How to play</h2>
+      <p>
+        Finish with the most chips. Each seat starts with 350, pays 50 into the
+        pot and receives ten cards. The four suits have 12, 10, 10 and 8 cards
+        in a hidden order.
+      </p>
+      <p>
+        The other suit of the same color as the 12-card suit pays. If clubs are
+        most common, spades pay. Each paying card earns 10 chips. Whoever holds
+        the most splits the remaining bonus with any tied leaders.
+      </p>
+      <p>
+        Select a suit. <b>Bid</b> to name your buying price or <b>Offer</b> to
+        name your selling price for one card. <b>Buy</b> takes the best ask and
+        <b>Sell</b> takes the best bid. A crossing order trades immediately at
+        the resting price. Every trade clears all quotes.
+      </p>
+      <p>
+        You have 24 turns. After each move, the other seats act in order. Take
+        as much time as you like on your turn.
+      </p>
+      <form method="dialog">
+        <button>Back to table</button>
+        <button type="button" id="learn" class="plain">Start tutorial</button>
+      </form>
+    </dialog>
+    <dialog id="setup">
+      <form id="setup-form">
+        <h2>Deal a new table</h2>
+        <p>
+          Play against Consensus Trader, Counterparty Maker and Hybrid. A new
+          deal replaces the current round.
+        </p>
+        <label for="seat">Your seat</label
+        ><select id="seat">
+          <option value="0">Seat 1 · first to act</option>
+          <option value="1">Seat 2</option>
+          <option value="2">Seat 3</option>
+          <option value="3" selected>Seat 4 · last to act</option>
+        </select>
+        <div class="dialog-actions">
+          <button type="button" id="keep" class="plain">Back</button
+          ><button type="submit">Deal cards</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
